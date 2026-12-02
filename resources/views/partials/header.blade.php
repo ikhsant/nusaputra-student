@@ -155,16 +155,16 @@
                         </button>
 
                         <div class="absolute top-full left-0 w-80 bg-white text-dark-text shadow-xl rounded-b-2xl border border-slate-100 p-2.5 opacity-0 invisible translate-y-2 group-hover/units:opacity-100 group-hover/units:visible group-hover/units:translate-y-0 transition-all duration-200 pointer-events-none group-hover/units:pointer-events-auto">
-                            <a href="{{ route('home') }}#units" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                            <a href="{{ route('units.scau') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
                                 {{ __('student.nav.units_menu.scau') }}
                             </a>
-                            <a href="{{ route('home') }}#units" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                            <a href="{{ route('units.csu') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
                                 {{ __('student.nav.units_menu.csu') }}
                             </a>
-                            <a href="{{ route('home') }}#units" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                            <a href="{{ route('units.aru') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
                                 {{ __('student.nav.units_menu.aru') }}
                             </a>
-                            <a href="{{ route('home') }}#units" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                            <a href="{{ route('units.icu') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
                                 {{ __('student.nav.units_menu.icu') }}
                             </a>
                             <a href="{{ route('home') }}#units" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
@@ -194,13 +194,13 @@
                         </button>
 
                         <div class="absolute top-full left-0 w-56 bg-white text-dark-text shadow-xl rounded-b-2xl border border-slate-100 p-2.5 opacity-0 invisible translate-y-2 group-hover/info:opacity-100 group-hover/info:visible group-hover/info:translate-y-0 transition-all duration-200 pointer-events-none group-hover/info:pointer-events-auto">
-                            <a href="{{ route('home') }}#announcements" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                            <a href="{{ route('announcements') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
                                 {{ __('student.nav.info_menu.announcements') }}
                             </a>
-                            <a href="{{ route('home') }}#schedule" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                            <a href="{{ route('events') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
                                 {{ __('student.nav.info_menu.schedule') }}
                             </a>
-                            <a href="{{ route('home') }}#news" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                            <a href="{{ route('news') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
                                 {{ __('student.nav.info_menu.news') }}
                             </a>
                         </div>
@@ -279,10 +279,10 @@
             <!-- Unit Center Submenu on Mobile -->
             <div class="space-y-1.5 pt-2 border-t border-white/10">
                 <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold px-2">{{ __('student.nav.unit_center') }}</span>
-                <a href="{{ route('home') }}#units" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.scau') }}</a>
-                <a href="{{ route('home') }}#units" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.csu') }}</a>
-                <a href="{{ route('home') }}#units" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.aru') }}</a>
-                <a href="{{ route('home') }}#units" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.icu') }}</a>
+                <a href="{{ route('units.scau') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.scau') }}</a>
+                <a href="{{ route('units.csu') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.csu') }}</a>
+                <a href="{{ route('units.aru') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.aru') }}</a>
+                <a href="{{ route('units.icu') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.icu') }}</a>
                 <a href="{{ route('home') }}#units" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.scu') }}</a>
                 <a href="{{ route('home') }}#units" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.eu') }}</a>
             </div>
@@ -291,9 +291,9 @@
             <div class="space-y-1.5 pt-2 border-t border-white/10">
                 <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold px-2">{{ __('student.nav.information') }}</span>
                 <div class="grid grid-cols-3 gap-1.5">
-                    <a href="{{ route('home') }}#announcements" @click="mobileDrawerOpen = false" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-center text-white/90">{{ __('student.nav.info_menu.announcements') }}</a>
-                    <a href="{{ route('home') }}#schedule" @click="mobileDrawerOpen = false" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-center text-white/90">{{ __('student.nav.info_menu.schedule') }}</a>
-                    <a href="{{ route('home') }}#news" @click="mobileDrawerOpen = false" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-center text-white/90">{{ __('student.nav.info_menu.news') }}</a>
+                    <a href="{{ route('announcements') }}" @click="mobileDrawerOpen = false" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-center text-white/90">{{ __('student.nav.info_menu.announcements') }}</a>
+                    <a href="{{ route('events') }}" @click="mobileDrawerOpen = false" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-center text-white/90">{{ __('student.nav.info_menu.schedule') }}</a>
+                    <a href="{{ route('news') }}" @click="mobileDrawerOpen = false" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-center text-white/90">{{ __('student.nav.info_menu.news') }}</a>
                 </div>
             </div>
 

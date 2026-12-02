@@ -43,7 +43,17 @@
                         </div>
 
                         <h3 class="text-xl font-serif font-bold text-dark-text group-hover:text-brand-maroon transition-colors leading-snug">
-                            {{ $unit['title'] }}
+                            @if($key === 'scau')
+                                <a href="{{ route('units.scau') }}" class="hover:underline">{{ $unit['title'] }}</a>
+                            @elseif($key === 'csu')
+                                <a href="{{ route('units.csu') }}" class="hover:underline">{{ $unit['title'] }}</a>
+                            @elseif($key === 'aru')
+                                <a href="{{ route('units.aru') }}" class="hover:underline">{{ $unit['title'] }}</a>
+                            @elseif($key === 'icu')
+                                <a href="{{ route('units.icu') }}" class="hover:underline">{{ $unit['title'] }}</a>
+                            @else
+                                {{ $unit['title'] }}
+                            @endif
                         </h3>
 
                         <p class="text-sm text-muted-text leading-relaxed">

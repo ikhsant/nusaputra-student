@@ -1,9 +1,16 @@
 <?php
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\AnnouncementsController;
+use App\Http\Controllers\AruController;
 use App\Http\Controllers\AttributesController;
+use App\Http\Controllers\CsuController;
+use App\Http\Controllers\EventsController;
 use App\Http\Controllers\GuidelinesController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\IcuController;
+use App\Http\Controllers\NewsController;
+use App\Http\Controllers\ScauController;
 use Illuminate\Support\Facades\Route;
 
 // Redirect root to active session locale or default 'id'
@@ -25,6 +32,13 @@ Route::prefix('{locale}')
         Route::get('/about', AboutController::class)->name('about');
         Route::get('/attributes', AttributesController::class)->name('attributes');
         Route::get('/guidelines', GuidelinesController::class)->name('guidelines');
+        Route::get('/units/scau', ScauController::class)->name('units.scau');
+        Route::get('/units/csu', CsuController::class)->name('units.csu');
+        Route::get('/units/aru', AruController::class)->name('units.aru');
+        Route::get('/units/icu', IcuController::class)->name('units.icu');
+        Route::get('/announcements', AnnouncementsController::class)->name('announcements');
+        Route::get('/events', EventsController::class)->name('events');
+        Route::get('/news', NewsController::class)->name('news');
     });
 
 // Dynamic Robots.txt matching active environment domain

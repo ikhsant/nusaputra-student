@@ -69,7 +69,7 @@
                     <li><a href="{{ route('home') }}#units" class="text-white/90 hover:text-brand-gold transition-colors block">{{ __('student.nav.unit_center') }}</a></li>
                     <li><a href="{{ route('attributes') }}" class="text-white/90 hover:text-brand-gold transition-colors block">{{ __('student.nav.attributes') }}</a></li>
                     <li><a href="{{ route('guidelines') }}" class="text-white/90 hover:text-brand-gold transition-colors block">{{ __('student.nav.guidelines') }}</a></li>
-                    <li><a href="{{ route('home') }}#news" class="text-white/90 hover:text-brand-gold transition-colors block">{{ __('student.nav.information') }}</a></li>
+                    <li><a href="{{ route('news') }}" class="text-white/90 hover:text-brand-gold transition-colors block">{{ __('student.nav.information') }}</a></li>
                 </ul>
             </div>
 

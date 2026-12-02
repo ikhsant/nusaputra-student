@@ -55,6 +55,366 @@ class FoundationTest extends TestCase
             ->assertSee('Student Affairs Guidelines');
     }
 
+    public function test_news_page_renders_live_api_articles(): void
+    {
+        config(['portals.media' => 'https://media.nusaputra.ac.id']);
+
+        $scauArticles = collect(range(1, 9))->map(fn (int $index) => [
+            'id' => 100 + $index,
+            'title' => "Kegiatan Kreativitas SCAU #{$index}",
+            'url' => "https://media.nusaputra.ac.id/news/kegiatan-scau-{$index}",
+            'excerpt' => 'Program pembinaan minat bakat bersama SCAU.',
+            'category' => 'SCAU',
+            'published_at_formatted' => '01 Dec 2026',
+            'read_time' => '3 menit baca',
+            'byline' => 'SCAU',
+        ])->all();
+
+        Http::fake([
+            '*/api/v1/news*category=*' => Http::response([
+                'data' => $scauArticles,
+            ], 200),
+            '*/api/v1/news*' => Http::response([
+                'data' => [
+                    [
+                        'id' => 1,
+                        'title' => 'Berita Terbaru Prestasi Mahasiswa Nusa Putra',
+                        'url' => 'https://media.nusaputra.ac.id/news/berita-terbaru-prestasi',
+                        'excerpt' => 'Liputan terbaru capaian mahasiswa Universitas Nusa Putra.',
+                        'category' => 'Kemahasiswaan',
+                        'published_at_formatted' => '02 Dec 2026',
+                        'read_time' => '2 menit baca',
+                        'byline' => 'SAAC',
+                    ],
+                ],
+            ], 200),
+        ]);
+
+        $this->get('/id/news')
+            ->assertStatus(200)
+            ->assertSee('Berita Terbaru')
+            ->assertSee('Berita Terbaru Prestasi Mahasiswa Nusa Putra')
+            ->assertSee('Student Creativity and Activity Unit (SCAU)')
+            ->assertSee('Kegiatan Kreativitas SCAU #1')
+            ->assertSee('Kegiatan Kreativitas SCAU #8')
+            ->assertDontSee('Kegiatan Kreativitas SCAU #9')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->get('/id/news?page=2')
+            ->assertStatus(200)
+            ->assertSee('Kegiatan Kreativitas SCAU #9')
+            ->assertDontSee('Kegiatan Kreativitas SCAU #1');
+
+        $this->get('/en/news')
+            ->assertStatus(200)
+            ->assertSee('Latest News')
+            ->assertSee('Student Creativity and Activity Unit (SCAU) News');
+    }
+
+    public function test_announcements_page_filters_pengumuman_and_scau_with_pagination(): void
+    {
+        config(['portals.media' => 'https://media.nusaputra.ac.id']);
+
+        $scauAnnouncements = collect(range(1, 9))->map(fn (int $index) => [
+            'id' => 200 + $index,
+            'title' => "Pengumuman Resmi SCAU #{$index}",
+            'url' => "https://media.nusaputra.ac.id/news/pengumuman-scau-{$index}",
+            'excerpt' => 'Pengumuman resmi kegiatan mahasiswa di bawah unit SCAU.',
+            'category' => 'Pengumuman',
+            'published_at_formatted' => '02 Dec 2026',
+            'byline' => 'SCAU',
+        ])->all();
+
+        Http::fake([
+            '*/api/v1/news*category=pengumuman*department=scau*strict=1*' => Http::response([
+                'data' => $scauAnnouncements,
+            ], 200),
+            '*/api/v1/news*' => Http::response([
+                'data' => [
+                    [
+                        'id' => 999,
+                        'title' => 'Berita Umum Non-Pengumuman',
+                        'url' => 'https://media.nusaputra.ac.id/news/berita-umum',
+                        'category' => 'Artikel',
+                    ],
+                ],
+            ], 200),
+        ]);
+
+        $this->get('/id/announcements')
+            ->assertStatus(200)
+            ->assertSee('Pengumuman Resmi SCAU')
+            ->assertSee('Pengumuman Resmi SCAU #1')
+            ->assertSee('Pengumuman Resmi SCAU #8')
+            ->assertDontSee('Pengumuman Resmi SCAU #9')
+            ->assertDontSee('Berita Umum Non-Pengumuman')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->get('/id/announcements?page=2')
+            ->assertStatus(200)
+            ->assertSee('Pengumuman Resmi SCAU #9')
+            ->assertDontSee('Pengumuman Resmi SCAU #1');
+
+        $this->get('/en/announcements')
+            ->assertStatus(200)
+            ->assertSee('Official SCAU Announcements');
+    }
+
+    public function test_events_page_filters_scau_category_with_pagination(): void
+    {
+        config(['portals.event' => 'https://event.nusaputra.ac.id']);
+
+        $scauEvents = collect(range(1, 9))->map(fn (int $index) => [
+            'id' => 300 + $index,
+            'title' => "Agenda Kegiatan SCAU #{$index}",
+            'url' => "https://event.nusaputra.ac.id/events/agenda-scau-{$index}",
+            'excerpt' => 'Pelatihan kepemimpinan dan kreativitas mahasiswa SCAU.',
+            'category' => 'SCAU',
+            'department_code' => 'SCAU',
+            'event_date_formatted' => '15 Dec 2026',
+            'event_time' => '09:00 WIB',
+            'location' => 'Auditorium Universitas Nusa Putra',
+            'is_upcoming' => true,
+        ])->all();
+
+        Http::fake([
+            '*/api/v1/events*category=scau*' => Http::response([
+                'data' => $scauEvents,
+            ], 200),
+            '*/api/v1/events*' => Http::response([
+                'data' => [
+                    [
+                        'id' => 998,
+                        'title' => 'Simposium Non-SCAU',
+                        'url' => 'https://event.nusaputra.ac.id/events/non-scau',
+                        'category' => 'Symposium',
+                    ],
+                ],
+            ], 200),
+        ]);
+
+        $this->get('/id/events')
+            ->assertStatus(200)
+            ->assertSee('Kalender Kegiatan SCAU')
+            ->assertSee('Agenda Kegiatan SCAU #1')
+            ->assertSee('Agenda Kegiatan SCAU #8')
+            ->assertDontSee('Agenda Kegiatan SCAU #9')
+            ->assertDontSee('Simposium Non-SCAU')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->get('/id/events?page=2')
+            ->assertStatus(200)
+            ->assertSee('Agenda Kegiatan SCAU #9')
+            ->assertDontSee('Agenda Kegiatan SCAU #1');
+
+        $this->get('/en/events')
+            ->assertStatus(200)
+            ->assertSee('SCAU Events Calendar');
+    }
+
+    public function test_scau_unit_page_renders_editorial_sections_and_live_feeds(): void
+    {
+        config([
+            'portals.media' => 'https://media.nusaputra.ac.id',
+            'portals.event' => 'https://event.nusaputra.ac.id',
+        ]);
+
+        Http::fake([
+            '*/api/v1/news*' => Http::response([
+                'data' => [
+                    [
+                        'id' => 401,
+                        'title' => 'Berita Pembinaan ORMAWA SCAU',
+                        'url' => 'https://media.nusaputra.ac.id/news/pembinaan-ormawa-scau',
+                        'category' => 'SCAU',
+                        'published_at_formatted' => '02 Dec 2026',
+                    ],
+                ],
+            ], 200),
+            '*/api/v1/events*' => Http::response([
+                'data' => [
+                    [
+                        'id' => 402,
+                        'title' => 'Workshop Kepemimpinan LKMM SCAU',
+                        'url' => 'https://event.nusaputra.ac.id/events/lkmm-scau',
+                        'event_date_formatted' => '20 Dec 2026',
+                        'location' => 'Auditorium Universitas Nusa Putra',
+                    ],
+                ],
+            ], 200),
+        ]);
+
+        $this->get('/id/units/scau')
+            ->assertStatus(200)
+            ->assertSee('Student Creativity and Activity Unit (SCAU)')
+            ->assertSee('Tanggung Jawab &amp; Tata Kelola SCAU', false)
+            ->assertSee('Struktur Organisasi Kemahasiswaan')
+            ->assertSee('Berita Pembinaan ORMAWA SCAU')
+            ->assertSee('Workshop Kepemimpinan LKMM SCAU')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->get('/en/units/scau')
+            ->assertStatus(200)
+            ->assertSee('Integrated Student Creativity &amp; Organization Development', false)
+            ->assertSee('Student Organization Structure');
+    }
+
+    public function test_csu_unit_page_renders_editorial_sections(): void
+    {
+        config([
+            'portals.media' => 'https://media.nusaputra.ac.id',
+            'portals.event' => 'https://event.nusaputra.ac.id',
+            'portals.karir' => 'https://karir.nusaputra.ac.id',
+        ]);
+
+        Http::fake([
+            '*/api/v1/news*' => Http::response([
+                'data' => [
+                    [
+                        'id' => 501,
+                        'title' => 'Campus Hiring & Job Fair Universitas Nusa Putra',
+                        'url' => 'https://media.nusaputra.ac.id/news/job-fair-csu',
+                        'category' => 'CSU',
+                        'published_at_formatted' => '02 Dec 2026',
+                    ],
+                ],
+            ], 200),
+            '*/api/v1/events*' => Http::response([
+                'data' => [
+                    [
+                        'id' => 502,
+                        'title' => 'Career Preparation & Internship Briefing CSU',
+                        'url' => 'https://event.nusaputra.ac.id/events/career-prep-csu',
+                        'event_date_formatted' => '22 Dec 2026',
+                        'location' => 'Gedung B Universitas Nusa Putra',
+                    ],
+                ],
+            ], 200),
+        ]);
+
+        $this->get('/id/units/csu')
+            ->assertStatus(200)
+            ->assertSee('Career Service Unit (CSU)')
+            ->assertSee('Ruang Lingkup Pekerjaan CSU')
+            ->assertSee('Jalur Internship (Internship Track)')
+            ->assertSee('Internship Dalam Negeri')
+            ->assertSee('Praktek Kerja Lapangan (PKL)')
+            ->assertSee('karir@nusaputra.ac.id')
+            ->assertSee('Campus Hiring &amp; Job Fair Universitas Nusa Putra', false)
+            ->assertSee('Career Preparation &amp; Internship Briefing CSU', false)
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->get('/en/units/csu')
+            ->assertStatus(200)
+            ->assertSee('Bridging Campus Talent with Global Industry')
+            ->assertSee('Core Programs: Internship &amp; Field Work Practice', false)
+            ->assertSee('CSU Scope of Work');
+    }
+
+    public function test_aru_unit_page_renders_editorial_sections(): void
+    {
+        config([
+            'portals.media' => 'https://media.nusaputra.ac.id',
+            'portals.event' => 'https://event.nusaputra.ac.id',
+        ]);
+
+        Http::fake([
+            '*/api/v1/news*' => Http::response([
+                'data' => [
+                    [
+                        'id' => 601,
+                        'title' => 'Temu Alumni & Jejaring Karier ARU',
+                        'url' => 'https://media.nusaputra.ac.id/news/temu-alumni-aru',
+                        'category' => 'ARU',
+                        'published_at_formatted' => '02 Dec 2026',
+                    ],
+                ],
+            ], 200),
+            '*/api/v1/events*' => Http::response([
+                'data' => [
+                    [
+                        'id' => 602,
+                        'title' => 'Homecoming Alumni Universitas Nusa Putra',
+                        'url' => 'https://event.nusaputra.ac.id/events/homecoming-aru',
+                        'event_date_formatted' => '28 Dec 2026',
+                        'location' => 'Auditorium Universitas Nusa Putra',
+                    ],
+                ],
+            ], 200),
+        ]);
+
+        $this->get('/id/units/aru')
+            ->assertStatus(200)
+            ->assertSee('Alumni Relation Unit (ARU)')
+            ->assertSee('Tracer Study Universitas Nusa Putra')
+            ->assertSee('Isi Tracer Study')
+            ->assertSee('Survei Pengguna Lulusan')
+            ->assertSee('Ruang Lingkup Pekerjaan ARU')
+            ->assertSee('Temu Alumni &amp; Jejaring Karier ARU', false)
+            ->assertSee('Homecoming Alumni Universitas Nusa Putra')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->get('/en/units/aru')
+            ->assertStatus(200)
+            ->assertSee('Nusa Putra University Tracer Study')
+            ->assertSee('ARU Scope of Work');
+    }
+
+    public function test_icu_unit_page_renders_editorial_sections_and_partners(): void
+    {
+        config([
+            'portals.media' => 'https://media.nusaputra.ac.id',
+            'portals.event' => 'https://event.nusaputra.ac.id',
+        ]);
+
+        Http::fake([
+            '*/api/v1/news*' => Http::response([
+                'data' => [
+                    [
+                        'id' => 701,
+                        'title' => 'Penandatanganan MoU Strategis ICU',
+                        'url' => 'https://media.nusaputra.ac.id/news/mou-strategis-icu',
+                        'category' => 'ICU',
+                        'published_at_formatted' => '02 Dec 2026',
+                    ],
+                ],
+            ], 200),
+            '*/api/v1/events*' => Http::response([
+                'data' => [
+                    [
+                        'id' => 702,
+                        'title' => 'Forum Kemitraan Industri ICU',
+                        'url' => 'https://event.nusaputra.ac.id/events/forum-kemitraan-icu',
+                        'event_date_formatted' => '30 Dec 2026',
+                        'location' => 'Universitas Nusa Putra',
+                    ],
+                ],
+            ], 200),
+        ]);
+
+        $this->get('/id/units/icu')
+            ->assertStatus(200)
+            ->assertSee('Institution Collaboration Unit (ICU)')
+            ->assertSee('Ruang Lingkup Pekerjaan ICU')
+            ->assertSee('Laporan Kerma Universitas Nusa Putra')
+            ->assertSee('Laporan Kerma Kemdiktisaintek')
+            ->assertSee('Mitra Kerja Sama Institusi &amp; Industri', false)
+            ->assertSee('algohub.com')
+            ->assertSee('Penandatanganan MoU Strategis ICU')
+            ->assertSee('Forum Kemitraan Industri ICU')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->get('/id/units/icu?q=binus')
+            ->assertStatus(200)
+            ->assertSee('binus.ac.id')
+            ->assertDontSee('algohub.com');
+
+        $this->get('/en/units/icu')
+            ->assertStatus(200)
+            ->assertSee('ICU Scope of Work')
+            ->assertSee('Institutional &amp; Industry Partners', false);
+    }
+
     public function test_robots_txt_disallows_editorial_and_auth_routes(): void
     {
         $response = $this->get('/robots.txt');

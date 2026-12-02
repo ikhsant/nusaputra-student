@@ -39,4 +39,8 @@ return [
         'key' => env('NUSA_MEDIA_API_KEY'),
     ],
 
+    'event_api' => [
+        'key' => env('NUSA_EVENT_API_KEY'),
+    ],
+
 ];
