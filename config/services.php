@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'media_api' => [
+        'key' => env('NUSA_MEDIA_API_KEY'),
+    ],
+
 ];

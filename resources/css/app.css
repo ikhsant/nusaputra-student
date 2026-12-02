@@ -1,9 +1,130 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+[x-cloak] {
+    display: none !important;
+}
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Nusa Putra University Official Brand Tokens */
+    --color-brand-maroon: #6A0D3F;
+    --color-brand-maroon-dark: #520a31;
+    --color-brand-maroon-soft: #fdf2f8;
+    --color-brand-gold: #F5C128;
+    --color-brand-gold-dark: #e0b024;
+    --color-brand-navy: #1e293b;
+    --color-hero-dark: #12020b;
+
+    /* Editorial Surface & Typography Tokens */
+    --color-slate-bg: #F8FAFC;
+    --color-surface-card: #FFFFFF;
+    --color-border-hairline: #E2E8F0;
+    --color-dark-text: #1F2937;
+    --color-muted-text: #6B7280;
+
+    /* Typography */
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-serif: "Playfair Display", Georgia, serif;
+
+    /* Geometry */
+    --radius-premium: 14px;
+}
+
+@layer components {
+    .btn-premium-primary {
+        @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand-maroon text-white font-sans font-semibold rounded-premium transition-all duration-300 hover:bg-brand-maroon-dark shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-maroon focus:ring-offset-2;
+    }
+
+    .btn-premium-secondary {
+        @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand-gold text-dark-text font-sans font-semibold rounded-premium transition-all duration-300 hover:bg-brand-gold-dark shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-gold focus:ring-offset-2;
+    }
+
+    .card-editorial {
+        @apply bg-surface-card rounded-premium shadow-xs border border-border-hairline overflow-hidden transition-all duration-300 hover:shadow-md;
+    }
+
+    .editorial-divider {
+        @apply border-t border-border-hairline;
+    }
+}
+
+@layer utilities {
+    main .container-editorial {
+        @apply px-4 sm:px-6 md:px-8 xl:px-[100px] 2xl:px-[160px] mx-auto max-w-[1600px];
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+}
+
+/* Editorial Article & Guide Typography */
+.article-prose {
+    font-family: var(--font-sans);
+    color: #334155;
+    font-size: 1.0625rem;
+    line-height: 1.85;
+}
+
+.article-prose p {
+    margin-bottom: 1.5rem;
+}
+
+.article-prose p.lead {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: #1e293b;
+    margin-bottom: 1.75rem;
+}
+
+.article-prose h2 {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.35;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 0.5rem;
+}
+
+.article-prose h3 {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.4;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.article-prose blockquote {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    line-height: 1.75;
+    font-style: italic;
+    color: #1e293b;
+    border-left: 4px solid var(--color-brand-maroon);
+    background-color: rgba(106, 13, 63, 0.04);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 0.75rem 0.75rem 0;
+    margin: 2rem 0;
+}
+
+.article-prose a {
+    color: var(--color-brand-maroon);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.article-prose a:hover {
+    color: var(--color-brand-gold-dark);
 }

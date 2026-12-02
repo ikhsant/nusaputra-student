@@ -1,7 +1,39 @@
 <?php
 
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
+// Redirect root to active session locale or default 'id'
 Route::get('/', function () {
-    return view('welcome');
+    $locale = session('locale', 'id');
+    if (! in_array($locale, ['id', 'en'], true)) {
+        $locale = 'id';
+    }
+
+    return redirect("/{$locale}");
+});
+
+// Bilingual Public Portal (/id and /en)
+Route::prefix('{locale}')
+    ->whereIn('locale', ['id', 'en'])
+    ->middleware('locale.route')
+    ->group(function (): void {
+        Route::get('/', HomeController::class)->name('home');
+    });
+
+// Dynamic Robots.txt matching active environment domain
+Route::get('/robots.txt', function () {
+    $robots = [
+        'User-agent: *',
+        'Allow: /',
+        'Disallow: /editorial/',
+        'Disallow: /login',
+        'Disallow: /logout',
+        '',
+        'Sitemap: '.url('/sitemap.xml'),
+    ];
+
+    return response(implode("\n", $robots), 200, [
+        'Content-Type' => 'text/plain; charset=utf-8',
+    ]);
 });
