@@ -114,4 +114,53 @@ class MediaApiService
 
         return $paginator->withQueryString();
     }
+
+    /**
+     * Fetch announcements strictly filtered to both pengumuman/announcements and SCAU.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getScauAnnouncements(int $limit = 24): array
+    {
+        foreach (['pengumuman', 'announcements'] as $category) {
+            $strictItems = $this->getLatestNews(
+                limit: $limit,
+                category: $category,
+                department: 'scau',
+                strict: true,
+            );
+
+            if ($strictItems !== []) {
+                return $strictItems;
+            }
+        }
+
+        $pengumumanItems = $this->getLatestNews(limit: $limit, category: 'pengumuman');
+        if ($pengumumanItems === []) {
+            $pengumumanItems = $this->getLatestNews(limit: $limit, category: 'announcements');
+        }
+
+        $scauItems = $this->getLatestNews(limit: $limit, category: 'scau');
+        if ($scauItems === []) {
+            $scauItems = $this->getLatestNews(limit: $limit, category: 'student-creativity-and-activity-unit');
+        }
+
+        if ($pengumumanItems === [] || $scauItems === []) {
+            return [];
+        }
+
+        $scauKeys = [];
+        foreach ($scauItems as $item) {
+            $key = $item['id'] ?? $item['url'] ?? null;
+            if ($key !== null) {
+                $scauKeys[(string) $key] = true;
+            }
+        }
+
+        return array_values(array_filter($pengumumanItems, static function (array $item) use ($scauKeys): bool {
+            $key = $item['id'] ?? $item['url'] ?? null;
+
+            return $key !== null && isset($scauKeys[(string) $key]);
+        }));
+    }
 }

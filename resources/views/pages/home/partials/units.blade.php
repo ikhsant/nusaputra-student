@@ -64,6 +64,13 @@
                             {{ $unit['desc'] }}
                         </p>
                     </div>
+
+                    <div class="pt-4 border-t border-border-hairline">
+                        <a href="{{ route('units.' . $key) }}" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-maroon group-hover:underline">
+                            <span>{{ __('student.home_cta.explore_unit') }}</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </div>
                 </article>
             @endforeach
         </div>

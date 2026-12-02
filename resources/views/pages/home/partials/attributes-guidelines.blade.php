@@ -28,39 +28,55 @@
                         @endforeach
                     </div>
                 </div>
+
+                <div class="pt-6 border-t border-white/15 relative z-10">
+                    <a href="{{ route('attributes') }}" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-gold hover:text-white transition-colors">
+                        <span>{{ __('student.home_cta.all_attributes') }}</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
             </div>
 
             <!-- Right: Pedoman Kemahasiswaan -->
-            <div id="guidelines" class="lg:col-span-7 bg-white rounded-2xl border border-border-hairline p-8 sm:p-10 shadow-sm space-y-6 scroll-mt-24">
-                <div class="space-y-2">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-maroon">
-                        {{ __('student.guidelines.eyebrow') }}
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-dark-text tracking-tight">
-                        {{ __('student.guidelines.title') }}
-                    </h2>
-                    <p class="text-sm text-muted-text leading-relaxed">
-                        {{ __('student.guidelines.subtitle') }}
-                    </p>
+            <div id="guidelines" class="lg:col-span-7 bg-white rounded-2xl border border-border-hairline p-8 sm:p-10 shadow-sm flex flex-col justify-between space-y-6 scroll-mt-24">
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-maroon">
+                            {{ __('student.guidelines.eyebrow') }}
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-serif font-bold text-dark-text tracking-tight">
+                            {{ __('student.guidelines.title') }}
+                        </h2>
+                        <p class="text-sm text-muted-text leading-relaxed">
+                            {{ __('student.guidelines.subtitle') }}
+                        </p>
+                    </div>
+
+                    <div class="divide-y divide-border-hairline border-t border-border-hairline">
+                        @foreach(__('student.guidelines.items') as $guide)
+                            <div class="py-5 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5 group">
+                                <div class="w-9 h-9 rounded-lg bg-brand-maroon-soft text-brand-maroon flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                    </svg>
+                                </div>
+                                <div class="space-y-1">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-maroon">
+                                        {{ $guide['tag'] }}
+                                    </span>
+                                    <h3 class="text-base font-serif font-bold text-dark-text group-hover:text-brand-maroon transition-colors">{{ $guide['title'] }}</h3>
+                                    <p class="text-sm text-muted-text leading-relaxed">{{ $guide['desc'] }}</p>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
 
-                <div class="divide-y divide-border-hairline border-t border-border-hairline">
-                    @foreach(__('student.guidelines.items') as $guide)
-                        <div class="py-5 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5 group">
-                            <div class="w-9 h-9 rounded-lg bg-brand-maroon-soft text-brand-maroon flex items-center justify-center shrink-0 mt-0.5">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                </svg>
-                            </div>
-                            <div class="space-y-1">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-maroon">
-                                    {{ $guide['tag'] }}
-                                </span>
-                                <h3 class="text-base font-serif font-bold text-dark-text group-hover:text-brand-maroon transition-colors">{{ $guide['title'] }}</h3>
-                                <p class="text-sm text-muted-text leading-relaxed">{{ $guide['desc'] }}</p>
-                            </div>
-                        </div>
-                    @endforeach
+                <div class="pt-4 border-t border-border-hairline">
+                    <a href="{{ route('guidelines') }}" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-maroon hover:underline">
+                        <span>{{ __('student.home_cta.all_guidelines') }}</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
                 </div>
             </div>
         </div>

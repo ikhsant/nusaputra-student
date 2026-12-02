@@ -127,6 +127,8 @@
 
     @include('partials.scroll-to-top')
 
+    @include('partials.floating-badges')
+
     @stack('scripts')
 </body>
 </html>

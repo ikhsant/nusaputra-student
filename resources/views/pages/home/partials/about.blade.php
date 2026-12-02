@@ -32,6 +32,12 @@
                     <p class="text-base text-muted-text leading-relaxed">
                         {{ __('student.about.body') }}
                     </p>
+                    <div class="pt-1">
+                        <a href="{{ route('about') }}" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-maroon hover:underline">
+                            <span>{{ __('student.home_cta.about_more') }}</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </div>
                 </div>
 
                 @php

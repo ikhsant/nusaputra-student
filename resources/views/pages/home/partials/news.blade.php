@@ -37,37 +37,105 @@
             </div>
         </div>
 
-        <!-- Tab 1: Pengumuman -->
-        <div x-show="activeTab === 'announcements'" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            @foreach(__('student.info.announcements') as $item)
-                <article class="card-editorial p-6 flex flex-col justify-between space-y-4 border-l-4 border-l-brand-maroon">
-                    <div class="space-y-2">
-                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-maroon">
-                            {{ $item['date'] }}
-                        </span>
-                        <h3 class="text-lg font-serif font-bold text-dark-text leading-snug">{{ $item['title'] }}</h3>
-                        <p class="text-sm text-muted-text leading-relaxed">{{ $item['desc'] }}</p>
-                    </div>
-                </article>
-            @endforeach
+        <!-- Tab 1: Pengumuman (Live SCAU Announcements with Fallback) -->
+        <div x-show="activeTab === 'announcements'" class="space-y-6">
+            @if(!empty($scauAnnouncements))
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    @foreach($scauAnnouncements as $item)
+                        <article class="card-editorial p-6 flex flex-col justify-between space-y-4 border-l-4 border-l-brand-maroon">
+                            <div class="space-y-2">
+                                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-maroon">
+                                    {{ $item['published_at_formatted'] ?? 'SCAU' }}
+                                </span>
+                                <h3 class="text-lg font-serif font-bold text-dark-text leading-snug">
+                                    <a href="{{ $item['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" class="hover:text-brand-maroon transition-colors">
+                                        {{ $item['title'] ?? '' }}
+                                    </a>
+                                </h3>
+                                @if(!empty($item['excerpt']))
+                                    <p class="text-sm text-muted-text line-clamp-3 leading-relaxed">{{ $item['excerpt'] }}</p>
+                                @endif
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            @else
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    @foreach(__('student.info.announcements') as $item)
+                        <article class="card-editorial p-6 flex flex-col justify-between space-y-4 border-l-4 border-l-brand-maroon">
+                            <div class="space-y-2">
+                                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-maroon">
+                                    {{ $item['date'] }}
+                                </span>
+                                <h3 class="text-lg font-serif font-bold text-dark-text leading-snug">{{ $item['title'] }}</h3>
+                                <p class="text-sm text-muted-text leading-relaxed">{{ $item['desc'] }}</p>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            @endif
+
+            <div class="pt-2">
+                <a href="{{ route('announcements') }}" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-maroon hover:underline">
+                    <span>{{ __('student.home_cta.all_announcements') }}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+            </div>
         </div>
 
-        <!-- Tab 2: Jadwal Kegiatan -->
-        <div x-show="activeTab === 'schedule'" x-cloak class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            @foreach(__('student.info.schedules') as $item)
-                <article class="card-editorial p-6 flex items-center justify-between gap-4">
-                    <div class="space-y-1">
-                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-maroon-soft text-[11px] font-bold uppercase tracking-widest text-brand-maroon">
-                            {{ $item['period'] }}
-                        </span>
-                        <h3 class="text-lg font-serif font-bold text-dark-text">{{ $item['title'] }}</h3>
-                        <p class="text-xs font-medium text-muted-text">{{ $item['place'] }}</p>
-                    </div>
-                    <svg class="w-5 h-5 text-brand-maroon/50 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
-                </article>
-            @endforeach
+        <!-- Tab 2: Jadwal Kegiatan (Live SCAU Events with Fallback) -->
+        <div x-show="activeTab === 'schedule'" x-cloak class="space-y-6">
+            @if(!empty($upcomingEvents))
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    @foreach($upcomingEvents as $event)
+                        @php
+                            $eventLink = $event['url'] ?? $event['event_url'] ?? '#';
+                        @endphp
+                        <article class="card-editorial p-6 flex items-center justify-between gap-4">
+                            <div class="space-y-1">
+                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-maroon-soft text-[11px] font-bold uppercase tracking-widest text-brand-maroon">
+                                    {{ $event['event_date_formatted'] ?? 'SCAU' }}
+                                </span>
+                                <h3 class="text-lg font-serif font-bold text-dark-text">
+                                    <a href="{{ $eventLink }}" target="_blank" rel="noopener noreferrer" class="hover:text-brand-maroon transition-colors">
+                                        {{ $event['title'] ?? '' }}
+                                    </a>
+                                </h3>
+                                @if(!empty($event['location']))
+                                    <p class="text-xs font-medium text-muted-text">{{ $event['location'] }}</p>
+                                @endif
+                            </div>
+                            <svg class="w-5 h-5 text-brand-maroon/50 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </article>
+                    @endforeach
+                </div>
+            @else
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    @foreach(__('student.info.schedules') as $item)
+                        <article class="card-editorial p-6 flex items-center justify-between gap-4">
+                            <div class="space-y-1">
+                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-maroon-soft text-[11px] font-bold uppercase tracking-widest text-brand-maroon">
+                                    {{ $item['period'] }}
+                                </span>
+                                <h3 class="text-lg font-serif font-bold text-dark-text">{{ $item['title'] }}</h3>
+                                <p class="text-xs font-medium text-muted-text">{{ $item['place'] }}</p>
+                            </div>
+                            <svg class="w-5 h-5 text-brand-maroon/50 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </article>
+                    @endforeach
+                </div>
+            @endif
+
+            <div class="pt-2">
+                <a href="{{ route('events') }}" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-maroon hover:underline">
+                    <span>{{ __('student.home_cta.all_events') }}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+            </div>
         </div>
 
         <!-- Tab 3: Berita Kemahasiswaan (Live API nusaputra-media with Editorial Fallback) -->
@@ -106,6 +174,13 @@
                     </div>
                 </div>
             @endif
+
+            <div class="pt-2">
+                <a href="{{ route('news') }}" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-maroon hover:underline">
+                    <span>{{ __('student.home_cta.all_news') }}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+            </div>
         </div>
     </div>
 </section>

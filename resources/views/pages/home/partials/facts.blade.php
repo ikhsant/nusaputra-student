@@ -23,14 +23,5 @@
                 <p class="text-xs sm:text-sm font-medium text-muted-text">{{ __('student.facts.achievements') }}</p>
             </div>
         </div>
-
-        <!-- Institutional Recognition Strip -->
-        <div class="mt-10 pt-8 border-t border-border-hairline flex flex-wrap items-center justify-center gap-8 sm:gap-12 opacity-80">
-            <img src="{{ asset('assets/logo/logo_unggul.png') }}" alt="Akreditasi Unggul BAN-PT" class="h-9 sm:h-11 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300">
-            <img src="{{ asset('assets/logo/logo-aqas.png') }}" alt="AQAS International Accreditation" class="h-8 sm:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300">
-            <img src="{{ asset('assets/logo/logo-qs.png') }}" alt="QS World University Rankings" class="h-8 sm:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300">
-            <img src="{{ asset('assets/logo/logo-the.png') }}" alt="Times Higher Education" class="h-8 sm:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300">
-            <img src="{{ asset('assets/logo/logo-sdgs.png') }}" alt="UN Sustainable Development Goals" class="h-8 sm:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300">
-        </div>
     </div>
 </section>
