@@ -28,6 +28,8 @@ return [
     'laporankerma_dikti' => rtrim((string) env('PORTAL_LAPORANKERMA_DIKTI_URL', 'https://laporankerma.kemdiktisaintek.go.id'), '/'),
     'scu_instagram' => rtrim((string) env('PORTAL_SCU_INSTAGRAM_URL', 'https://www.instagram.com/scu_unsp?utm_source=qr&igsh=MXV2MmhzejllcHVjcw=='), '/'),
     'scu_form' => rtrim((string) env('PORTAL_SCU_FORM_URL', 'https://bit.ly/Form_SCU'), '/'),
+    'p2mw' => rtrim((string) env('PORTAL_P2MW_URL', 'https://kesejahteraan.kemdikbud.go.id/p2mw'), '/'),
+    'wirausaha_merdeka' => rtrim((string) env('PORTAL_WIRAUSAHA_MERDEKA_URL', 'https://wirausahamerdeka.kampusmerdeka.kemdikbud.go.id/info'), '/'),
     'library' => rtrim((string) env('PORTAL_LIBRARY_URL', '#'), '/'),
     'alumni' => rtrim((string) env('PORTAL_ALUMNI_URL', '#'), '/'),
     'sdgs' => rtrim((string) env('PORTAL_SDGS_URL', 'https://sdgs.nusaputra.ac.id'), '/'),

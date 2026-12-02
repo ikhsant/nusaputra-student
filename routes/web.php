@@ -5,6 +5,7 @@ use App\Http\Controllers\AnnouncementsController;
 use App\Http\Controllers\AruController;
 use App\Http\Controllers\AttributesController;
 use App\Http\Controllers\CsuController;
+use App\Http\Controllers\EuController;
 use App\Http\Controllers\EventsController;
 use App\Http\Controllers\GuidelinesController;
 use App\Http\Controllers\HomeController;
@@ -38,6 +39,7 @@ Route::prefix('{locale}')
         Route::get('/units/aru', AruController::class)->name('units.aru');
         Route::get('/units/icu', IcuController::class)->name('units.icu');
         Route::get('/units/scu', ScuController::class)->name('units.scu');
+        Route::get('/units/eu', EuController::class)->name('units.eu');
         Route::get('/announcements', AnnouncementsController::class)->name('announcements');
         Route::get('/events', EventsController::class)->name('events');
         Route::get('/news', NewsController::class)->name('news');

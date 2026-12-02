@@ -431,6 +431,22 @@ class FoundationTest extends TestCase
             ->assertSee('Student Counseling Unit Registration');
     }
 
+    public function test_eu_unit_page_renders_incubator_neu_and_scope(): void
+    {
+        $this->get('/id/units/eu')
+            ->assertStatus(200)
+            ->assertSee('Entrepreneurship Unit (EU)')
+            ->assertSee('Program Pembinaan Mahasiswa Wirausaha (P2MW)')
+            ->assertSee('Nusa Putra Entrepreneur Universe (NEU)')
+            ->assertSee('Ruang Lingkup Pekerjaan EU')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->get('/en/units/eu')
+            ->assertStatus(200)
+            ->assertSee('Business Incubation &amp; Venture Programs', false)
+            ->assertSee('EU Scope of Work');
+    }
+
     public function test_robots_txt_disallows_editorial_and_auth_routes(): void
     {
         $response = $this->get('/robots.txt');
