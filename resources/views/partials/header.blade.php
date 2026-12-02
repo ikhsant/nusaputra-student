@@ -136,47 +136,75 @@
                 </div>
 
                 <!-- Desktop Navigation Links -->
-                <div class="hidden xl:flex items-center space-x-7 h-full">
+                <div class="hidden xl:flex items-center space-x-6 h-full">
                     <a href="{{ route('home') }}" class="font-bold text-xs uppercase tracking-wider transition-colors {{ request()->routeIs('home') ? 'text-brand-maroon font-black border-b-2 border-brand-maroon py-7' : 'text-slate-700 hover:text-brand-maroon py-7' }}">
                         {{ __('student.nav.home') }}
                     </a>
 
-                    <a href="#student-affairs" class="font-bold text-xs uppercase tracking-wider text-slate-700 hover:text-brand-maroon py-7 transition-colors">
-                        {{ __('student.nav.student_affairs') }}
+                    <a href="{{ route('home') }}#about" class="font-bold text-xs uppercase tracking-wider text-slate-700 hover:text-brand-maroon py-7 transition-colors">
+                        {{ __('student.nav.about') }}
                     </a>
 
-                    <!-- Service Units Dropdown -->
+                    <!-- Unit Center Dropdown -->
                     <div class="relative group/units h-full flex items-center">
                         <button type="button" class="inline-flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider text-slate-700 hover:text-brand-maroon transition-colors py-7 focus:outline-none">
-                            <span>{{ __('student.nav.services') }}</span>
+                            <span>{{ __('student.nav.unit_center') }}</span>
                             <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover/units:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
 
-                        <div class="absolute top-full left-0 w-72 bg-white text-dark-text shadow-xl rounded-b-2xl border border-slate-100 p-2.5 opacity-0 invisible translate-y-2 group-hover/units:opacity-100 group-hover/units:visible group-hover/units:translate-y-0 transition-all duration-200 pointer-events-none group-hover/units:pointer-events-auto">
-                            <a href="#units" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
-                                {{ __('student.units.scau_title') }}
+                        <div class="absolute top-full left-0 w-80 bg-white text-dark-text shadow-xl rounded-b-2xl border border-slate-100 p-2.5 opacity-0 invisible translate-y-2 group-hover/units:opacity-100 group-hover/units:visible group-hover/units:translate-y-0 transition-all duration-200 pointer-events-none group-hover/units:pointer-events-auto">
+                            <a href="{{ route('home') }}#units" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                                {{ __('student.nav.units_menu.scau') }}
                             </a>
-                            <a href="#units" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
-                                {{ __('student.units.scu_title') }}
+                            <a href="{{ route('home') }}#units" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                                {{ __('student.nav.units_menu.csu') }}
                             </a>
-                            <a href="#units" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
-                                {{ __('student.units.eu_title') }}
+                            <a href="{{ route('home') }}#units" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                                {{ __('student.nav.units_menu.aru') }}
                             </a>
-                            <a href="#units" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
-                                {{ __('student.units.csu_title') }}
+                            <a href="{{ route('home') }}#units" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                                {{ __('student.nav.units_menu.icu') }}
+                            </a>
+                            <a href="{{ route('home') }}#units" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                                {{ __('student.nav.units_menu.scu') }}
+                            </a>
+                            <a href="{{ route('home') }}#units" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                                {{ __('student.nav.units_menu.eu') }}
                             </a>
                         </div>
                     </div>
 
-                    <a href="#collaboration" class="font-bold text-xs uppercase tracking-wider text-slate-700 hover:text-brand-maroon py-7 transition-colors">
-                        {{ __('student.nav.collaboration') }}
+                    <a href="{{ route('home') }}#attributes" class="font-bold text-xs uppercase tracking-wider text-slate-700 hover:text-brand-maroon py-7 transition-colors">
+                        {{ __('student.nav.attributes') }}
                     </a>
 
-                    <a href="#news" class="font-bold text-xs uppercase tracking-wider text-slate-700 hover:text-brand-maroon py-7 transition-colors">
-                        {{ __('student.nav.news') }}
+                    <a href="{{ route('home') }}#guidelines" class="font-bold text-xs uppercase tracking-wider text-slate-700 hover:text-brand-maroon py-7 transition-colors">
+                        {{ __('student.nav.guidelines') }}
                     </a>
+
+                    <!-- Informasi Dropdown -->
+                    <div class="relative group/info h-full flex items-center">
+                        <button type="button" class="inline-flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider text-slate-700 hover:text-brand-maroon transition-colors py-7 focus:outline-none">
+                            <span>{{ __('student.nav.information') }}</span>
+                            <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover/info:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+
+                        <div class="absolute top-full left-0 w-56 bg-white text-dark-text shadow-xl rounded-b-2xl border border-slate-100 p-2.5 opacity-0 invisible translate-y-2 group-hover/info:opacity-100 group-hover/info:visible group-hover/info:translate-y-0 transition-all duration-200 pointer-events-none group-hover/info:pointer-events-auto">
+                            <a href="{{ route('home') }}#announcements" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                                {{ __('student.nav.info_menu.announcements') }}
+                            </a>
+                            <a href="{{ route('home') }}#schedule" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                                {{ __('student.nav.info_menu.schedule') }}
+                            </a>
+                            <a href="{{ route('home') }}#news" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                                {{ __('student.nav.info_menu.news') }}
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Right Actions: Admission CTA -->
@@ -243,10 +271,30 @@
             <div class="space-y-1">
                 <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold px-2">{{ __('student.nav.student_nav') }}</span>
                 <a href="{{ route('home') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('home') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white' }}">{{ __('student.nav.home') }}</a>
-                <a href="#student-affairs" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-white">{{ __('student.nav.student_affairs') }}</a>
-                <a href="#units" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-white">{{ __('student.nav.services') }}</a>
-                <a href="#collaboration" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-white">{{ __('student.nav.collaboration') }}</a>
-                <a href="#news" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-white">{{ __('student.nav.news') }}</a>
+                <a href="{{ route('home') }}#about" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-white">{{ __('student.nav.about') }}</a>
+                <a href="{{ route('home') }}#attributes" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-white">{{ __('student.nav.attributes') }}</a>
+                <a href="{{ route('home') }}#guidelines" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-white">{{ __('student.nav.guidelines') }}</a>
+            </div>
+
+            <!-- Unit Center Submenu on Mobile -->
+            <div class="space-y-1.5 pt-2 border-t border-white/10">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold px-2">{{ __('student.nav.unit_center') }}</span>
+                <a href="{{ route('home') }}#units" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.scau') }}</a>
+                <a href="{{ route('home') }}#units" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.csu') }}</a>
+                <a href="{{ route('home') }}#units" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.aru') }}</a>
+                <a href="{{ route('home') }}#units" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.icu') }}</a>
+                <a href="{{ route('home') }}#units" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.scu') }}</a>
+                <a href="{{ route('home') }}#units" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.eu') }}</a>
+            </div>
+
+            <!-- Information Submenu on Mobile -->
+            <div class="space-y-1.5 pt-2 border-t border-white/10">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold px-2">{{ __('student.nav.information') }}</span>
+                <div class="grid grid-cols-3 gap-1.5">
+                    <a href="{{ route('home') }}#announcements" @click="mobileDrawerOpen = false" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-center text-white/90">{{ __('student.nav.info_menu.announcements') }}</a>
+                    <a href="{{ route('home') }}#schedule" @click="mobileDrawerOpen = false" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-center text-white/90">{{ __('student.nav.info_menu.schedule') }}</a>
+                    <a href="{{ route('home') }}#news" @click="mobileDrawerOpen = false" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-center text-white/90">{{ __('student.nav.info_menu.news') }}</a>
+                </div>
             </div>
 
             <!-- University Ecosystem Links -->
