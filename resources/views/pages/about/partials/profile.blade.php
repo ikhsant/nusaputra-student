@@ -7,12 +7,9 @@
             </p>
 
             <ol class="divide-y divide-border-hairline border-y border-border-hairline">
-                @foreach(__('student.about_page.scope_items') as $index => $item)
+                @foreach(__('student.about_page.scope_items') as $item)
                     <li class="py-5 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                        <div class="flex items-center gap-3 shrink-0 sm:w-48 pt-0.5">
-                            <span class="text-lg font-serif font-black text-brand-maroon w-7">
-                                {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
-                            </span>
+                        <div class="shrink-0 sm:w-44 pt-0.5">
                             <span class="px-2.5 py-0.5 rounded-md bg-brand-maroon-soft text-[11px] font-bold uppercase tracking-wider text-brand-maroon">
                                 {{ $item['pillar'] }}
                             </span>

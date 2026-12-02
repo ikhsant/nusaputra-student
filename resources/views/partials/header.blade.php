@@ -180,7 +180,7 @@
                         {{ __('student.nav.attributes') }}
                     </a>
 
-                    <a href="{{ route('home') }}#guidelines" class="font-bold text-xs uppercase tracking-wider text-slate-700 hover:text-brand-maroon py-7 transition-colors">
+                    <a href="{{ route('guidelines') }}" class="font-bold text-xs uppercase tracking-wider transition-colors {{ request()->routeIs('guidelines') ? 'text-brand-maroon font-black border-b-2 border-brand-maroon py-7' : 'text-slate-700 hover:text-brand-maroon py-7' }}">
                         {{ __('student.nav.guidelines') }}
                     </a>
 
@@ -273,7 +273,7 @@
                 <a href="{{ route('home') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('home') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white' }}">{{ __('student.nav.home') }}</a>
                 <a href="{{ route('about') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('about') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white' }}">{{ __('student.nav.about') }}</a>
                 <a href="{{ route('attributes') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('attributes') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white' }}">{{ __('student.nav.attributes') }}</a>
-                <a href="{{ route('home') }}#guidelines" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-white">{{ __('student.nav.guidelines') }}</a>
+                <a href="{{ route('guidelines') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('guidelines') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white' }}">{{ __('student.nav.guidelines') }}</a>
             </div>
 
             <!-- Unit Center Submenu on Mobile -->

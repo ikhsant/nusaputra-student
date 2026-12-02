@@ -24,7 +24,6 @@
                 'scu'  => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>',
                 'eu'   => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13 10V3L4 14h7v7l9-11h-7z"/>',
             ];
-            $index = 1;
         @endphp
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
@@ -38,12 +37,9 @@
                                     {!! $unitIcons[$key] ?? '' !!}
                                 </svg>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-mono text-slate-300 font-bold">0{{ $index++ }}</span>
-                                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-[11px] font-bold tracking-widest uppercase text-brand-maroon">
-                                    {{ $unit['abbr'] }}
-                                </span>
-                            </div>
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-[11px] font-bold tracking-widest uppercase text-brand-maroon">
+                                {{ $unit['abbr'] }}
+                            </span>
                         </div>
 
                         <h3 class="text-xl font-serif font-bold text-dark-text group-hover:text-brand-maroon transition-colors leading-snug">

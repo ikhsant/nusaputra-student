@@ -42,6 +42,17 @@ class FoundationTest extends TestCase
         $this->get('/en/attributes')
             ->assertStatus(200)
             ->assertSee('Nusa Putra University (UNsP) Attributes');
+
+        $this->get('/id/guidelines')
+            ->assertStatus(200)
+            ->assertSee('Pedoman Kemahasiswaan')
+            ->assertSee('PANDUAN-MABIM-PRODI.pdf')
+            ->assertSee('PERATURAN-REKTOR-ORMAWA.pdf')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->get('/en/guidelines')
+            ->assertStatus(200)
+            ->assertSee('Student Affairs Guidelines');
     }
 
     public function test_robots_txt_disallows_editorial_and_auth_routes(): void

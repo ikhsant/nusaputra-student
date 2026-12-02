@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\AttributesController;
+use App\Http\Controllers\GuidelinesController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +24,7 @@ Route::prefix('{locale}')
         Route::get('/', HomeController::class)->name('home');
         Route::get('/about', AboutController::class)->name('about');
         Route::get('/attributes', AttributesController::class)->name('attributes');
+        Route::get('/guidelines', GuidelinesController::class)->name('guidelines');
     });
 
 // Dynamic Robots.txt matching active environment domain

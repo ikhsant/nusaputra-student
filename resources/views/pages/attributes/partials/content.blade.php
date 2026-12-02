@@ -5,7 +5,6 @@
         <!-- 1. Logo Universitas Nusa Putra (Horizontal + Emblem Variants) -->
         <div class="space-y-8 pb-14 border-b border-border-hairline">
             <div class="max-w-2xl space-y-2">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-maroon">01</span>
                 <h2 class="text-2xl sm:text-3xl font-serif font-bold text-dark-text tracking-tight">
                     {{ __('student.attributes_page.logo_title') }}
                 </h2>
@@ -46,7 +45,6 @@
         <!-- 2. Mars & Hymne Universitas Nusa Putra -->
         <div class="space-y-8 pb-14 border-b border-border-hairline">
             <div class="space-y-2">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-maroon">02</span>
                 <h2 class="text-2xl sm:text-3xl font-serif font-bold text-dark-text tracking-tight">
                     {{ __('student.attributes_page.mars_hymne_title') }}
                 </h2>
@@ -88,7 +86,6 @@
         <!-- 3. Atribut Mahasiswa (Jas Almamater & Toga) -->
         <div class="space-y-8">
             <div class="space-y-2">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-maroon">03</span>
                 <h2 class="text-2xl sm:text-3xl font-serif font-bold text-dark-text tracking-tight">
                     {{ __('student.attributes_page.student_attr_title') }}
                 </h2>
