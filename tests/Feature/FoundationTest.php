@@ -415,6 +415,22 @@ class FoundationTest extends TestCase
             ->assertSee('Institutional &amp; Industry Partners', false);
     }
 
+    public function test_scu_unit_page_renders_counseling_guide_and_platforms(): void
+    {
+        $this->get('/id/units/scu')
+            ->assertStatus(200)
+            ->assertSee('Student Counseling Unit (SCU)')
+            ->assertSee('Saat Kondisi Bagaimana Saya Menggunakan Layanan SCU?')
+            ->assertSee('Pendaftaran Student Counseling Unit')
+            ->assertSee('Sosial Media SCU (@scu_unsp)')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->get('/en/units/scu')
+            ->assertStatus(200)
+            ->assertSee('When Should I Use SCU Services?')
+            ->assertSee('Student Counseling Unit Registration');
+    }
+
     public function test_robots_txt_disallows_editorial_and_auth_routes(): void
     {
         $response = $this->get('/robots.txt');

@@ -167,7 +167,7 @@
                             <a href="{{ route('units.icu') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
                                 {{ __('student.nav.units_menu.icu') }}
                             </a>
-                            <a href="{{ route('home') }}#units" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                            <a href="{{ route('units.scu') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
                                 {{ __('student.nav.units_menu.scu') }}
                             </a>
                             <a href="{{ route('home') }}#units" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
@@ -283,7 +283,7 @@
                 <a href="{{ route('units.csu') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.csu') }}</a>
                 <a href="{{ route('units.aru') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.aru') }}</a>
                 <a href="{{ route('units.icu') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.icu') }}</a>
-                <a href="{{ route('home') }}#units" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.scu') }}</a>
+                <a href="{{ route('units.scu') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.scu') }}</a>
                 <a href="{{ route('home') }}#units" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.eu') }}</a>
             </div>
 

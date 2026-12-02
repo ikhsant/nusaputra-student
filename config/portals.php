@@ -26,6 +26,8 @@ return [
     'graduate_users' => rtrim((string) env('PORTAL_GRADUATE_USERS_URL', 'https://saac.nusaputra.ac.id/pengguna-lulusan/'), '/'),
     'laporankerma_unsp' => rtrim((string) env('PORTAL_LAPORANKERMA_UNSP_URL', 'https://laporankerma.nusaputra.ac.id'), '/'),
     'laporankerma_dikti' => rtrim((string) env('PORTAL_LAPORANKERMA_DIKTI_URL', 'https://laporankerma.kemdiktisaintek.go.id'), '/'),
+    'scu_instagram' => rtrim((string) env('PORTAL_SCU_INSTAGRAM_URL', 'https://www.instagram.com/scu_unsp?utm_source=qr&igsh=MXV2MmhzejllcHVjcw=='), '/'),
+    'scu_form' => rtrim((string) env('PORTAL_SCU_FORM_URL', 'https://bit.ly/Form_SCU'), '/'),
     'library' => rtrim((string) env('PORTAL_LIBRARY_URL', '#'), '/'),
     'alumni' => rtrim((string) env('PORTAL_ALUMNI_URL', '#'), '/'),
     'sdgs' => rtrim((string) env('PORTAL_SDGS_URL', 'https://sdgs.nusaputra.ac.id'), '/'),

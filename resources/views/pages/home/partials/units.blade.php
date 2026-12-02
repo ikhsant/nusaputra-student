@@ -51,6 +51,8 @@
                                 <a href="{{ route('units.aru') }}" class="hover:underline">{{ $unit['title'] }}</a>
                             @elseif($key === 'icu')
                                 <a href="{{ route('units.icu') }}" class="hover:underline">{{ $unit['title'] }}</a>
+                            @elseif($key === 'scu')
+                                <a href="{{ route('units.scu') }}" class="hover:underline">{{ $unit['title'] }}</a>
                             @else
                                 {{ $unit['title'] }}
                             @endif

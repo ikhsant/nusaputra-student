@@ -11,6 +11,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IcuController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\ScauController;
+use App\Http\Controllers\ScuController;
 use Illuminate\Support\Facades\Route;
 
 // Redirect root to active session locale or default 'id'
@@ -36,6 +37,7 @@ Route::prefix('{locale}')
         Route::get('/units/csu', CsuController::class)->name('units.csu');
         Route::get('/units/aru', AruController::class)->name('units.aru');
         Route::get('/units/icu', IcuController::class)->name('units.icu');
+        Route::get('/units/scu', ScuController::class)->name('units.scu');
         Route::get('/announcements', AnnouncementsController::class)->name('announcements');
         Route::get('/events', EventsController::class)->name('events');
         Route::get('/news', NewsController::class)->name('news');
