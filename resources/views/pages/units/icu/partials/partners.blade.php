@@ -45,14 +45,14 @@
                 @foreach($partners as $partner)
                     <a href="{{ $partner['url'] }}" target="_blank" rel="noopener noreferrer"
                        class="card-editorial p-4 bg-white flex flex-col items-center justify-center text-center gap-3 group hover:border-brand-maroon/40 hover:shadow-md transition-all">
-                        <div class="w-12 h-12 rounded-xl bg-slate-bg border border-border-hairline flex items-center justify-center overflow-hidden p-2">
+                        <div class="w-12 h-12 rounded-xl {{ !empty($partner['logo']) ? 'bg-slate-bg border border-border-hairline p-2' : 'bg-brand-maroon-soft border border-brand-maroon/20' }} flex items-center justify-center overflow-hidden">
                             @if(!empty($partner['logo']))
-                                <img src="{{ $partner['logo'] }}" alt="{{ $partner['name'] }}" loading="lazy"
+                                <img src="{{ asset($partner['logo']) }}" alt="{{ $partner['name'] }}" loading="lazy"
                                      class="w-full h-full object-contain">
                             @else
-                                <svg class="w-5 h-5 text-brand-maroon/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                </svg>
+                                <span class="text-sm font-serif font-bold uppercase tracking-wider text-brand-maroon">
+                                    {{ strtoupper(substr((string) ($partner['slug'] ?? $partner['domain']), 0, 2)) }}
+                                </span>
                             @endif
                         </div>
                         <span class="text-xs font-semibold text-dark-text group-hover:text-brand-maroon transition-colors truncate w-full">
