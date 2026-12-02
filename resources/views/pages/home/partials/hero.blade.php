@@ -1,12 +1,12 @@
 <!-- 1. Editorial Hero Section with Real Campus Photography & Depth -->
 <section class="relative min-h-screen flex items-center bg-hero-dark text-white border-b-4 border-brand-gold overflow-hidden">
     <!-- Real Campus Photography Background -->
-    <div class="absolute inset-0 bg-cover bg-center scale-105 opacity-75"
+    <div class="absolute inset-0 bg-cover bg-center scale-105 opacity-90"
          style="background-image: url('{{ asset('assets/img/homepage.jpg') }}')"></div>
 
     <!-- Balanced Editorial Gradient Scrim -->
-    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/70 to-brand-maroon/45 pointer-events-none"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-slate-950/50 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-950/40 to-brand-maroon/20 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-slate-950/25 pointer-events-none"></div>
 
     <div class="relative z-10 w-full max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 xl:px-[100px] 2xl:px-[160px] pt-36 sm:pt-40 lg:pt-44 pb-20 sm:pb-24">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">

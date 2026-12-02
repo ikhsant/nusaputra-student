@@ -24,6 +24,24 @@ class FoundationTest extends TestCase
         $enResponse = $this->get('/en');
         $enResponse->assertStatus(200)
             ->assertSee('Student Affairs, Alumni &amp; Collaboration', false);
+
+        $this->get('/id/about')
+            ->assertStatus(200)
+            ->assertSee('Kemahasiswaan, Alumni, Kolaborasi (SAAC).')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->get('/en/about')
+            ->assertStatus(200)
+            ->assertSee('Student Affairs, Alumni, Collaboration (SAAC).');
+
+        $this->get('/id/attributes')
+            ->assertStatus(200)
+            ->assertSee('Atribut Universitas Nusa Putra (UNsP)')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->get('/en/attributes')
+            ->assertStatus(200)
+            ->assertSee('Nusa Putra University (UNsP) Attributes');
     }
 
     public function test_robots_txt_disallows_editorial_and_auth_routes(): void

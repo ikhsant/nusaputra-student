@@ -141,7 +141,7 @@
                         {{ __('student.nav.home') }}
                     </a>
 
-                    <a href="{{ route('home') }}#about" class="font-bold text-xs uppercase tracking-wider text-slate-700 hover:text-brand-maroon py-7 transition-colors">
+                    <a href="{{ route('about') }}" class="font-bold text-xs uppercase tracking-wider transition-colors {{ request()->routeIs('about') ? 'text-brand-maroon font-black border-b-2 border-brand-maroon py-7' : 'text-slate-700 hover:text-brand-maroon py-7' }}">
                         {{ __('student.nav.about') }}
                     </a>
 
@@ -176,7 +176,7 @@
                         </div>
                     </div>
 
-                    <a href="{{ route('home') }}#attributes" class="font-bold text-xs uppercase tracking-wider text-slate-700 hover:text-brand-maroon py-7 transition-colors">
+                    <a href="{{ route('attributes') }}" class="font-bold text-xs uppercase tracking-wider transition-colors {{ request()->routeIs('attributes') ? 'text-brand-maroon font-black border-b-2 border-brand-maroon py-7' : 'text-slate-700 hover:text-brand-maroon py-7' }}">
                         {{ __('student.nav.attributes') }}
                     </a>
 
@@ -271,8 +271,8 @@
             <div class="space-y-1">
                 <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold px-2">{{ __('student.nav.student_nav') }}</span>
                 <a href="{{ route('home') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('home') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white' }}">{{ __('student.nav.home') }}</a>
-                <a href="{{ route('home') }}#about" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-white">{{ __('student.nav.about') }}</a>
-                <a href="{{ route('home') }}#attributes" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-white">{{ __('student.nav.attributes') }}</a>
+                <a href="{{ route('about') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('about') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white' }}">{{ __('student.nav.about') }}</a>
+                <a href="{{ route('attributes') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('attributes') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white' }}">{{ __('student.nav.attributes') }}</a>
                 <a href="{{ route('home') }}#guidelines" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-white">{{ __('student.nav.guidelines') }}</a>
             </div>
 
