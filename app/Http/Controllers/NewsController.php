@@ -14,19 +14,10 @@ class NewsController extends Controller
 
         $latestNews = $mediaApiService->getLatestNews(
             limit: 4,
+            excludeCategory: 'announcements,pengumuman',
         );
 
-        $scauItems = $mediaApiService->getLatestNews(
-            limit: 24,
-            category: 'scau',
-        );
-
-        if ($scauItems === []) {
-            $scauItems = $mediaApiService->getLatestNews(
-                limit: 24,
-                category: 'student-creativity-and-activity-unit',
-            );
-        }
+        $scauItems = $mediaApiService->getScauNews(limit: 24);
 
         if ($search !== '') {
             $latestNews = $mediaApiService->filterBySearch($latestNews, $search);

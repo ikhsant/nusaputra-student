@@ -10,11 +10,7 @@ class ScauController extends Controller
 {
     public function __invoke(MediaApiService $mediaApiService, EventApiService $eventApiService): View
     {
-        $scauNews = $mediaApiService->getLatestNews(limit: 4, category: 'scau');
-        if ($scauNews === []) {
-            $scauNews = $mediaApiService->getLatestNews(limit: 4, category: 'student-creativity-and-activity-unit');
-        }
-
+        $scauNews = array_slice($mediaApiService->getScauNews(limit: 4), 0, 4);
         $scauEvents = $eventApiService->getScauEvents(timeline: 'upcoming', limit: 4);
 
         return view('pages.units.scau.index', [

@@ -42,6 +42,7 @@ class EventApiService
                     ->retry(2, 200)
                     ->acceptJson()
                     ->withHeaders(array_filter([
+                        'User-Agent' => 'NusaPutraStudentPortal/1.0',
                         'X-API-Key' => config('services.event_api.key'),
                     ]))
                     ->get("{$baseUrl}/api/v1/events", $query);

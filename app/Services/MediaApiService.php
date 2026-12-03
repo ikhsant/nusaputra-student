@@ -22,6 +22,8 @@ class MediaApiService
         ?bool $featured = null,
         ?string $department = null,
         bool $strict = false,
+        ?string $author = null,
+        ?string $excludeCategory = null,
     ): array {
         $baseUrl = rtrim((string) config('portals.media', ''), '/');
 
@@ -33,9 +35,11 @@ class MediaApiService
         $featuredKey = $featured === null ? 'all' : ($featured ? 'featured' : 'regular');
         $departmentKey = $department ?? 'all';
         $strictKey = $strict ? 'strict' : 'flex';
-        $cacheKey = "media_api_news_{$locale}_{$limit}_".($category ?? 'all')."_{$featuredKey}_{$departmentKey}_{$strictKey}";
+        $authorKey = $author !== null ? md5($author) : 'all';
+        $excludeKey = $excludeCategory !== null ? md5($excludeCategory) : 'none';
+        $cacheKey = "media_api_news_{$locale}_{$limit}_".($category ?? 'all')."_{$featuredKey}_{$departmentKey}_{$strictKey}_{$authorKey}_{$excludeKey}";
 
-        return Cache::remember($cacheKey, 600, function () use ($baseUrl, $limit, $category, $featured, $department, $strict, $locale): array {
+        return Cache::remember($cacheKey, 600, function () use ($baseUrl, $limit, $category, $featured, $department, $strict, $author, $excludeCategory, $locale): array {
             try {
                 $query = array_filter([
                     'limit' => $limit,
@@ -44,12 +48,15 @@ class MediaApiService
                     'featured' => $featured === true ? 1 : null,
                     'department' => $department,
                     'strict' => $strict ? 1 : null,
+                    'author' => $author,
+                    'exclude_category' => $excludeCategory,
                 ], static fn ($value) => $value !== null);
 
                 $response = Http::timeout(5)
                     ->retry(2, 200)
                     ->acceptJson()
                     ->withHeaders(array_filter([
+                        'User-Agent' => 'NusaPutraStudentPortal/1.0',
                         'X-API-Key' => config('services.media_api.key'),
                     ]))
                     ->get("{$baseUrl}/api/v1/news", $query);
@@ -116,12 +123,46 @@ class MediaApiService
     }
 
     /**
+     * Fetch news articles authored by or categorized under SCAU (excluding announcements).
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getScauNews(int $limit = 24): array
+    {
+        $items = $this->getLatestNews(
+            limit: $limit,
+            author: 'SCAU',
+            excludeCategory: 'announcements,pengumuman',
+        );
+
+        if ($items !== []) {
+            return $items;
+        }
+
+        $items = $this->getLatestNews(limit: $limit, category: 'scau');
+
+        return $items !== [] ? $items : $this->getLatestNews(limit: $limit, category: 'student-creativity-and-activity-unit');
+    }
+
+    /**
      * Fetch announcements strictly filtered to both pengumuman/announcements and SCAU.
      *
      * @return array<int, array<string, mixed>>
      */
     public function getScauAnnouncements(int $limit = 24): array
     {
+        foreach (['announcements', 'pengumuman'] as $category) {
+            $authorItems = $this->getLatestNews(
+                limit: $limit,
+                category: $category,
+                author: 'SCAU',
+            );
+
+            if ($authorItems !== []) {
+                return $authorItems;
+            }
+        }
+
         foreach (['pengumuman', 'announcements'] as $category) {
             $strictItems = $this->getLatestNews(
                 limit: $limit,

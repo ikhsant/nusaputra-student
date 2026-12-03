@@ -70,11 +70,12 @@ class FoundationTest extends TestCase
             'byline' => 'SCAU',
         ])->all();
 
-        Http::fake([
-            '*/api/v1/news*category=*' => Http::response([
-                'data' => $scauArticles,
-            ], 200),
-            '*/api/v1/news*' => Http::response([
+        Http::fake(function ($request) use ($scauArticles) {
+            if (($request['author'] ?? null) === 'SCAU' || in_array($request['category'] ?? null, ['scau', 'student-creativity-and-activity-unit'], true)) {
+                return Http::response(['data' => $scauArticles], 200);
+            }
+
+            return Http::response([
                 'data' => [
                     [
                         'id' => 1,
@@ -87,8 +88,8 @@ class FoundationTest extends TestCase
                         'byline' => 'SAAC',
                     ],
                 ],
-            ], 200),
-        ]);
+            ], 200);
+        });
 
         $this->get('/id/news')
             ->assertStatus(200)
@@ -97,6 +98,7 @@ class FoundationTest extends TestCase
             ->assertSee('Student Creativity and Activity Unit (SCAU)')
             ->assertSee('Kegiatan Kreativitas SCAU #1')
             ->assertSee('Kegiatan Kreativitas SCAU #8')
+            ->assertSee('Menampilkan')
             ->assertDontSee('Kegiatan Kreativitas SCAU #9')
             ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
 
@@ -125,11 +127,16 @@ class FoundationTest extends TestCase
             'byline' => 'SCAU',
         ])->all();
 
-        Http::fake([
-            '*/api/v1/news*category=pengumuman*department=scau*strict=1*' => Http::response([
-                'data' => $scauAnnouncements,
-            ], 200),
-            '*/api/v1/news*' => Http::response([
+        Http::fake(function ($request) use ($scauAnnouncements) {
+            $category = $request['category'] ?? null;
+            $author = $request['author'] ?? null;
+            $department = $request['department'] ?? null;
+
+            if (in_array($category, ['announcements', 'pengumuman'], true) && ($author === 'SCAU' || $department === 'scau')) {
+                return Http::response(['data' => $scauAnnouncements], 200);
+            }
+
+            return Http::response([
                 'data' => [
                     [
                         'id' => 999,
@@ -138,8 +145,8 @@ class FoundationTest extends TestCase
                         'category' => 'Artikel',
                     ],
                 ],
-            ], 200),
-        ]);
+            ], 200);
+        });
 
         $this->get('/id/announcements')
             ->assertStatus(200)
