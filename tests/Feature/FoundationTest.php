@@ -112,6 +112,8 @@ class FoundationTest extends TestCase
 
         $this->get('/id/news?ormawa=hme')
             ->assertStatus(200)
+            ->assertDontSee('student.brand.')
+            ->assertSee('Kemahasiswaan, Alumni &amp; Kerja Sama - Little Step for Wide Vision</title>', false)
             ->assertSee('Himpunan Mahasiswa')
             ->assertSee('Berita HME — Himpunan Mahasiswa Elektro')
             ->assertDontSee('Berita Student Creativity and Activity Unit (SCAU)')
@@ -182,6 +184,8 @@ class FoundationTest extends TestCase
 
         $this->get('/id/announcements?ormawa=hme')
             ->assertStatus(200)
+            ->assertDontSee('student.brand.')
+            ->assertSee('Kemahasiswaan, Alumni &amp; Kerja Sama - Little Step for Wide Vision</title>', false)
             ->assertSee('Pengumuman HME — Himpunan Mahasiswa Elektro')
             ->assertDontSee('Pengumuman Resmi SCAU');
 
@@ -241,6 +245,8 @@ class FoundationTest extends TestCase
 
         $this->get('/id/events?ormawa=hme')
             ->assertStatus(200)
+            ->assertDontSee('student.brand.')
+            ->assertSee('Kemahasiswaan, Alumni &amp; Kerja Sama - Little Step for Wide Vision</title>', false)
             ->assertSee('Kalender Kegiatan HME — Himpunan Mahasiswa Elektro')
             ->assertDontSee('Kalender Kegiatan SCAU');
 
