@@ -114,51 +114,41 @@
             </div>
         </div>
 
-        <!-- Tab 2: Jadwal Kegiatan (Full-Width Editorial Schedule Grid) -->
+        <!-- Tab 2: Jadwal Kegiatan (Borderless Editorial Broadsheet Schedule) -->
         <div x-show="activeTab === 'schedule'" x-cloak class="space-y-8">
             @if(!empty($upcomingEvents))
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="divide-y divide-border-hairline border-t border-b border-border-hairline">
                     @foreach($upcomingEvents as $event)
                         @php
                             $eventLink = $event['url'] ?? $event['event_url'] ?? '#';
                             $parsedDate = !empty($event['event_date']) ? \Illuminate\Support\Carbon::parse($event['event_date']) : null;
                         @endphp
-                        <article class="group bg-white rounded-2xl overflow-hidden border border-slate-200/90 hover:border-brand-maroon/40 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-                            <div>
-                                <a href="{{ $eventLink }}" target="_blank" rel="noopener noreferrer" class="block relative h-52 overflow-hidden bg-slate-900">
-                                    <img src="{{ $event['image'] ?? asset('assets/img/homepage.jpg') }}"
-                                         alt="{{ $event['title'] ?? '' }}"
-                                         loading="lazy"
-                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                                    <div class="absolute inset-0 bg-gradient-to-t from-dark-text/80 via-dark-text/20 to-transparent"></div>
-
+                        <article class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6 group">
+                            <div class="flex items-start sm:items-center gap-6 min-w-0">
+                                <div class="w-16 shrink-0 text-left sm:text-center border-r border-border-hairline pr-5">
+                                    <span class="block text-[11px] font-bold uppercase tracking-widest text-brand-maroon leading-none">
+                                        {{ $parsedDate ? $parsedDate->translatedFormat('M') : 'EVT' }}
+                                    </span>
+                                    <span class="block text-2xl sm:text-3xl font-serif font-black text-dark-text leading-tight">
+                                        {{ $parsedDate ? $parsedDate->format('d') : '01' }}
+                                    </span>
                                     @if($parsedDate)
-                                        <div class="absolute top-3 left-3 bg-white/95 backdrop-blur-xs rounded-xl px-3 py-1.5 text-center shadow-sm">
-                                            <span class="block text-[10px] font-bold uppercase tracking-wider text-brand-maroon leading-none">
-                                                {{ $parsedDate->translatedFormat('M') }}
-                                            </span>
-                                            <span class="block text-lg font-serif font-black text-dark-text leading-tight">
-                                                {{ $parsedDate->format('d') }}
-                                            </span>
-                                        </div>
+                                        <span class="block text-[10px] font-mono text-muted-text">
+                                            {{ $parsedDate->format('Y') }}
+                                        </span>
                                     @endif
+                                </div>
 
-                                    <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-[11px]">
-                                        <span>{{ $event['event_date_formatted'] ?? 'SCAU' }}</span>
+                                <div class="min-w-0 space-y-1.5">
+                                    <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-brand-maroon">
+                                        <span>{{ $event['category'] ?? 'SCAU' }}</span>
                                         @if(!empty($event['event_time']))
-                                            <span class="bg-black/45 px-2 py-0.5 rounded-sm backdrop-blur-xs">{{ $event['event_time'] }}</span>
+                                            <span class="text-slate-300">&middot;</span>
+                                            <span class="text-muted-text font-medium normal-case">{{ $event['event_time'] }}</span>
                                         @endif
                                     </div>
-                                </a>
 
-                                <div class="p-6">
-                                    <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
-                                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-maroon/10 text-brand-maroon text-[10px] font-bold uppercase tracking-wider">
-                                            {{ $event['category'] ?? 'SCAU' }}
-                                        </span>
-                                    </div>
-
-                                    <h3 class="text-lg font-serif font-bold text-dark-text group-hover:text-brand-maroon transition-colors line-clamp-2 leading-snug mb-3">
+                                    <h3 class="text-lg sm:text-xl font-serif font-bold text-dark-text group-hover:text-brand-maroon transition-colors leading-snug">
                                         <a href="{{ $eventLink }}" target="_blank" rel="noopener noreferrer">
                                             {{ $event['title'] ?? '' }}
                                         </a>
@@ -176,49 +166,48 @@
                                 </div>
                             </div>
 
-                            <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                                <span class="text-slate-500 font-medium">{{ $event['department_code'] ?? 'SCAU' }}</span>
-                                <a href="{{ $eventLink }}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-maroon group-hover:text-brand-maroon-dark flex items-center gap-1 transition-colors">
-                                    <span>{{ __('student.events_page.view_detail') }}</span>
-                                    <span aria-hidden="true">&rarr;</span>
-                                </a>
-                            </div>
+                            <a href="{{ $eventLink }}" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-maroon hover:underline shrink-0">
+                                <span>{{ __('student.events_page.view_detail') }}</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
                         </article>
                     @endforeach
                 </div>
             @else
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="divide-y divide-border-hairline border-t border-b border-border-hairline">
                     @foreach(__('student.info.schedules') as $item)
-                        <article class="group bg-white rounded-2xl p-6 border border-slate-200/90 border-l-4 border-l-brand-maroon hover:shadow-lg transition-all duration-300 flex items-start justify-between gap-5">
-                            <div class="space-y-2.5">
-                                <div class="flex items-center gap-2">
-                                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-maroon/10 text-[10px] font-bold uppercase tracking-widest text-brand-maroon">
-                                        {{ $item['period'] }}
-                                    </span>
-                                </div>
-                                <h3 class="text-lg font-serif font-bold text-dark-text group-hover:text-brand-maroon transition-colors leading-snug">
-                                    {{ $item['title'] }}
-                                </h3>
-                                <div class="flex items-center gap-2 text-xs text-muted-text">
-                                    <svg class="w-3.5 h-3.5 text-brand-maroon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                    </svg>
-                                    <span>{{ $item['place'] }}</span>
+                        <article class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-8 group">
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-8 min-w-0">
+                                <span class="sm:w-44 shrink-0 text-xs font-bold uppercase tracking-widest text-brand-maroon">
+                                    {{ $item['period'] }}
+                                </span>
+                                <div class="space-y-1 min-w-0">
+                                    <h3 class="text-lg font-serif font-bold text-dark-text group-hover:text-brand-maroon transition-colors leading-snug">
+                                        {{ $item['title'] }}
+                                    </h3>
+                                    <div class="flex items-center gap-2 text-xs text-muted-text">
+                                        <svg class="w-3.5 h-3.5 text-brand-maroon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        </svg>
+                                        <span>{{ $item['place'] }}</span>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="w-10 h-10 rounded-xl bg-brand-maroon-soft text-brand-maroon flex items-center justify-center shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                </svg>
-                            </div>
+
+                            <a href="{{ route('events') }}"
+                               class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-maroon hover:underline shrink-0">
+                                <span>{{ __('student.events_page.view_detail') }}</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
                         </article>
                     @endforeach
                 </div>
             @endif
 
             <div class="pt-2">
-                <a href="{{ route('events') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-brand-maroon hover:bg-slate-50 hover:border-brand-maroon/30 transition-all shadow-xs group">
+                <a href="{{ route('events') }}" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-maroon hover:underline group">
                     <span>{{ __('student.home_cta.all_events') }}</span>
                     <span aria-hidden="true" class="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
                 </a>

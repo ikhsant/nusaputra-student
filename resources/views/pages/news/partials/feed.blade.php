@@ -3,9 +3,9 @@
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 xl:px-[100px] 2xl:px-[160px] space-y-16">
 
         <!-- Filter Bar -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border-hairline">
-            <form method="GET" action="{{ route('news') }}" class="flex items-center gap-2 w-full sm:max-w-md">
-                <div class="relative flex-1">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-6 border-b border-border-hairline">
+            <form method="GET" action="{{ route('news') }}" class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 w-full xl:flex-1">
+                <div class="relative flex-1 min-w-[200px] sm:max-w-xs">
                     <input type="text" name="q" value="{{ $search }}"
                            placeholder="{{ __('student.news_page.search_placeholder') }}"
                            class="w-full pl-9 pr-4 py-2 text-sm bg-slate-bg border border-border-hairline rounded-lg focus:outline-none focus:border-brand-maroon">
@@ -13,23 +13,32 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                     </svg>
                 </div>
+
+                <x-ormawa-filter
+                    :ormawa-groups="$ormawaGroups"
+                    :selected-ormawa="$selectedOrmawa"
+                    :selected-ormawa-label="$selectedOrmawaLabel"
+                />
+
                 <button type="submit" class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-brand-maroon text-white rounded-lg hover:bg-brand-maroon-dark transition-colors">
                     {{ __('student.news_page.search_button') }}
                 </button>
-                @if($search !== '')
-                    <a href="{{ route('news') }}" class="px-3 py-2 text-xs font-semibold text-muted-text hover:text-brand-maroon">
+
+                @if($hasActiveFilter)
+                    <a href="{{ route('news') }}" class="px-3 py-2 text-xs font-semibold text-muted-text hover:text-brand-maroon text-center">
                         {{ __('student.news_page.reset_filter') }}
                     </a>
                 @endif
             </form>
 
             <a href="{{ portal_url('media') }}" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-maroon hover:text-brand-maroon-dark transition-colors">
+               class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-maroon hover:text-brand-maroon-dark transition-colors shrink-0">
                 <span>{{ __('student.news_page.visit_media') }}</span>
                 <span aria-hidden="true">&rarr;</span>
             </a>
         </div>
 
+        @unless($hasActiveFilter)
         <!-- 1. Latest News Section (Broadsheet Lead + Hairline Trio) -->
         <div class="space-y-10 pb-14 border-b border-border-hairline">
             <div class="space-y-1.5">
@@ -118,6 +127,7 @@
                 <p class="text-sm text-muted-text">{{ __('student.news_page.latest_empty') }}</p>
             @endif
         </div>
+        @endunless
 
         <!-- 2. SCAU Category News Section (Borderless Editorial Grid + Compact Pagination) -->
         <div class="space-y-8">

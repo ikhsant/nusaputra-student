@@ -3,13 +3,13 @@
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 xl:px-[100px] 2xl:px-[160px] space-y-12">
 
         <!-- Filter & Timeline Bar -->
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-border-hairline">
-            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-                <form method="GET" action="{{ route('events') }}" class="flex items-center gap-2 w-full sm:w-80">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-6 border-b border-border-hairline">
+            <div class="flex flex-col lg:flex-row lg:items-center gap-4 flex-1">
+                <form method="GET" action="{{ route('events') }}" class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 flex-1">
                     @if($timeline !== 'all')
                         <input type="hidden" name="timeline" value="{{ $timeline }}">
                     @endif
-                    <div class="relative flex-1">
+                    <div class="relative flex-1 min-w-[180px] sm:max-w-xs">
                         <input type="text" name="q" value="{{ $search }}"
                                placeholder="{{ __('student.events_page.search_placeholder') }}"
                                class="w-full pl-9 pr-4 py-2 text-sm bg-slate-bg border border-border-hairline rounded-lg focus:outline-none focus:border-brand-maroon">
@@ -17,22 +17,30 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
                     </div>
+
+                    <x-ormawa-filter
+                        :ormawa-groups="$ormawaGroups"
+                        :selected-ormawa="$selectedOrmawa"
+                        :selected-ormawa-label="$selectedOrmawaLabel"
+                    />
+
                     <button type="submit" class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-brand-maroon text-white rounded-lg hover:bg-brand-maroon-dark transition-colors">
                         {{ __('student.news_page.search_button') }}
                     </button>
-                    @if($search !== '')
-                        <a href="{{ route('events', $timeline !== 'all' ? ['timeline' => $timeline] : []) }}" class="px-2.5 py-2 text-xs font-semibold text-muted-text hover:text-brand-maroon">
+                    @if($hasActiveFilter)
+                        <a href="{{ route('events', $timeline !== 'all' ? ['timeline' => $timeline] : []) }}" class="px-2.5 py-2 text-xs font-semibold text-muted-text hover:text-brand-maroon text-center">
                             {{ __('student.news_page.reset_filter') }}
                         </a>
                     @endif
                 </form>
 
-                <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-bg border border-border-hairline self-start">
+                <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-bg border border-border-hairline self-start shrink-0">
                     @foreach(['all' => 'timeline_all', 'upcoming' => 'timeline_upcoming', 'past' => 'timeline_past'] as $key => $labelKey)
                         @php
                             $params = array_filter([
                                 'timeline' => $key === 'all' ? null : $key,
                                 'q' => $search !== '' ? $search : null,
+                                'ormawa' => $selectedOrmawa !== '' ? $selectedOrmawa : null,
                             ]);
                         @endphp
                         <a href="{{ route('events', $params) }}"
@@ -44,7 +52,7 @@
             </div>
 
             <a href="{{ portal_url('event') }}" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-maroon hover:text-brand-maroon-dark transition-colors">
+               class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-maroon hover:text-brand-maroon-dark transition-colors shrink-0">
                 <span>{{ __('student.events_page.visit_event') }}</span>
                 <span aria-hidden="true">&rarr;</span>
             </a>

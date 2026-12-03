@@ -123,12 +123,36 @@ class MediaApiService
     }
 
     /**
-     * Fetch news articles authored by or categorized under SCAU (excluding announcements).
+     * Known department slugs for SCAU on Nusa Putra Media.
+     *
+     * @var array<int, string>
+     */
+    private const SCAU_DEPARTMENTS = [
+        'student-cerativity-and-activity-unit',
+        'student-creativity-and-activity-unit',
+        'scau',
+    ];
+
+    /**
+     * Fetch Flash News & Prestasi articles belonging to the SCAU department (excluding announcements).
      *
      * @return array<int, array<string, mixed>>
      */
     public function getScauNews(int $limit = 24): array
     {
+        foreach (self::SCAU_DEPARTMENTS as $department) {
+            $items = $this->getLatestNews(
+                limit: $limit,
+                department: $department,
+                strict: true,
+                excludeCategory: 'announcements,pengumuman',
+            );
+
+            if ($items !== []) {
+                return $items;
+            }
+        }
+
         $items = $this->getLatestNews(
             limit: $limit,
             author: 'SCAU',
@@ -172,12 +196,50 @@ class MediaApiService
     }
 
     /**
+     * Fetch announcements filtered strictly to a specific ORMAWA department slug.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getOrmawaAnnouncements(string $department, int $limit = 24): array
+    {
+        foreach (['announcements', 'pengumuman'] as $category) {
+            $items = $this->getLatestNews(
+                limit: $limit,
+                category: $category,
+                department: $department,
+                strict: true,
+            );
+
+            if ($items !== []) {
+                return $items;
+            }
+        }
+
+        return [];
+    }
+
+    /**
      * Fetch announcements strictly filtered to both pengumuman/announcements and SCAU.
      *
      * @return array<int, array<string, mixed>>
      */
     public function getScauAnnouncements(int $limit = 24): array
     {
+        foreach (self::SCAU_DEPARTMENTS as $department) {
+            foreach (['announcements', 'pengumuman'] as $category) {
+                $strictItems = $this->getLatestNews(
+                    limit: $limit,
+                    category: $category,
+                    department: $department,
+                    strict: true,
+                );
+
+                if ($strictItems !== []) {
+                    return $strictItems;
+                }
+            }
+        }
+
         foreach (['announcements', 'pengumuman'] as $category) {
             $authorItems = $this->getLatestNews(
                 limit: $limit,
@@ -187,19 +249,6 @@ class MediaApiService
 
             if ($authorItems !== []) {
                 return $authorItems;
-            }
-        }
-
-        foreach (['pengumuman', 'announcements'] as $category) {
-            $strictItems = $this->getLatestNews(
-                limit: $limit,
-                category: $category,
-                department: 'scau',
-                strict: true,
-            );
-
-            if ($strictItems !== []) {
-                return $strictItems;
             }
         }
 

@@ -96,11 +96,12 @@ class EventApiService
      *
      * @return array<int, array<string, mixed>>
      */
-    public function getOrmawaEvents(string $department, int $limit = 4): array
+    public function getOrmawaEvents(string $department, int $limit = 4, ?string $timeline = null): array
     {
         return $this->getEvents(
             limit: $limit,
             category: 'scau',
+            timeline: $timeline,
             department: $department,
         );
     }

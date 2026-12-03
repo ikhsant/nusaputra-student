@@ -10,26 +10,29 @@ class NewsController extends Controller
 {
     public function __invoke(Request $request, MediaApiService $mediaApiService): View
     {
-        $search = trim((string) $request->query('q', ''));
+        $filters = $this->resolveOrmawaFilters($request);
 
-        $latestNews = $mediaApiService->getLatestNews(
-            limit: 4,
-            excludeCategory: 'announcements,pengumuman',
-        );
+        $latestNews = $filters['hasActiveFilter']
+            ? []
+            : $mediaApiService->getLatestNews(
+                limit: 4,
+                excludeCategory: 'announcements,pengumuman',
+            );
 
-        $scauItems = $mediaApiService->getScauNews(limit: 24);
+        $scauItems = $filters['departmentFilter'] !== ''
+            ? $mediaApiService->getOrmawaNews($filters['departmentFilter'], limit: 24)
+            : $mediaApiService->getScauNews(limit: 24);
 
-        if ($search !== '') {
-            $latestNews = $mediaApiService->filterBySearch($latestNews, $search);
-            $scauItems = $mediaApiService->filterBySearch($scauItems, $search);
+        if ($filters['search'] !== '') {
+            $scauItems = $mediaApiService->filterBySearch($scauItems, $filters['search']);
         }
 
         $scauNews = $mediaApiService->paginate($scauItems, 8, $request);
 
         return view('pages.news.index', [
+            ...$filters,
             'latestNews' => $latestNews,
             'scauNews' => $scauNews,
-            'search' => $search,
         ]);
     }
 }

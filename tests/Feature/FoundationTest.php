@@ -74,7 +74,10 @@ class FoundationTest extends TestCase
         ])->all();
 
         Http::fake(function ($request) use ($scauArticles) {
-            if (($request['author'] ?? null) === 'SCAU' || in_array($request['category'] ?? null, ['scau', 'student-creativity-and-activity-unit'], true)) {
+            $dept = $request['department'] ?? null;
+            if (in_array($dept, ['student-cerativity-and-activity-unit', 'student-creativity-and-activity-unit', 'scau'], true)
+                || ($request['author'] ?? null) === 'SCAU'
+                || in_array($request['category'] ?? null, ['scau', 'student-creativity-and-activity-unit'], true)) {
                 return Http::response(['data' => $scauArticles], 200);
             }
 
@@ -98,12 +101,23 @@ class FoundationTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Berita Terbaru')
             ->assertSee('Berita Terbaru Prestasi Mahasiswa Nusa Putra')
+            ->assertSee('Semua ORMAWA')
+            ->assertSee('Cari ORMAWA / HIMA / UKM...')
             ->assertSee('Student Creativity and Activity Unit (SCAU)')
             ->assertSee('Kegiatan Kreativitas SCAU #1')
             ->assertSee('Kegiatan Kreativitas SCAU #8')
             ->assertSee('Menampilkan')
             ->assertDontSee('Kegiatan Kreativitas SCAU #9')
             ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->get('/id/news?ormawa=hme')
+            ->assertStatus(200)
+            ->assertSee('HME — Himpunan Mahasiswa Elektro')
+            ->assertDontSee('Berita Terbaru');
+
+        $this->get('/id/news?q=kegiatan')
+            ->assertStatus(200)
+            ->assertDontSee('Berita Terbaru');
 
         $this->get('/id/news?page=2')
             ->assertStatus(200)
@@ -113,6 +127,8 @@ class FoundationTest extends TestCase
         $this->get('/en/news')
             ->assertStatus(200)
             ->assertSee('Latest News')
+            ->assertSee('All ORMAWA')
+            ->assertSee('Search ORMAWA / HIMA / UKM...')
             ->assertSee('Student Creativity and Activity Unit (SCAU) News');
     }
 
@@ -135,7 +151,8 @@ class FoundationTest extends TestCase
             $author = $request['author'] ?? null;
             $department = $request['department'] ?? null;
 
-            if (in_array($category, ['announcements', 'pengumuman'], true) && ($author === 'SCAU' || $department === 'scau')) {
+            if (in_array($category, ['announcements', 'pengumuman'], true)
+                && ($author === 'SCAU' || in_array($department, ['student-cerativity-and-activity-unit', 'student-creativity-and-activity-unit', 'scau'], true))) {
                 return Http::response(['data' => $scauAnnouncements], 200);
             }
 
@@ -154,11 +171,16 @@ class FoundationTest extends TestCase
         $this->get('/id/announcements')
             ->assertStatus(200)
             ->assertSee('Pengumuman Resmi SCAU')
+            ->assertSee('Semua ORMAWA')
             ->assertSee('Pengumuman Resmi SCAU #1')
             ->assertSee('Pengumuman Resmi SCAU #8')
             ->assertDontSee('Pengumuman Resmi SCAU #9')
             ->assertDontSee('Berita Umum Non-Pengumuman')
             ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->get('/id/announcements?ormawa=hme')
+            ->assertStatus(200)
+            ->assertSee('HME — Himpunan Mahasiswa Elektro');
 
         $this->get('/id/announcements?page=2')
             ->assertStatus(200)
@@ -167,6 +189,7 @@ class FoundationTest extends TestCase
 
         $this->get('/en/announcements')
             ->assertStatus(200)
+            ->assertSee('All ORMAWA')
             ->assertSee('Official SCAU Announcements');
     }
 
@@ -206,11 +229,16 @@ class FoundationTest extends TestCase
         $this->get('/id/events')
             ->assertStatus(200)
             ->assertSee('Kalender Kegiatan SCAU')
+            ->assertSee('Semua ORMAWA')
             ->assertSee('Agenda Kegiatan SCAU #1')
             ->assertSee('Agenda Kegiatan SCAU #8')
             ->assertDontSee('Agenda Kegiatan SCAU #9')
             ->assertDontSee('Simposium Non-SCAU')
             ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->get('/id/events?ormawa=hme')
+            ->assertStatus(200)
+            ->assertSee('HME — Himpunan Mahasiswa Elektro');
 
         $this->get('/id/events?page=2')
             ->assertStatus(200)
@@ -219,6 +247,7 @@ class FoundationTest extends TestCase
 
         $this->get('/en/events')
             ->assertStatus(200)
+            ->assertSee('All ORMAWA')
             ->assertSee('SCAU Events Calendar');
     }
 
@@ -469,6 +498,21 @@ class FoundationTest extends TestCase
 
         Http::fake(function ($request) {
             $dept = strtolower((string) ($request['department'] ?? ''));
+            $category = strtolower((string) ($request['category'] ?? ''));
+
+            if ($dept === 'hme' && in_array($category, ['announcements', 'pengumuman'], true) && str_contains($request->url(), '/api/v1/news')) {
+                return Http::response([
+                    'data' => [
+                        [
+                            'id' => 803,
+                            'title' => 'Pengumuman Open Recruitment Pengurus HME',
+                            'url' => 'https://media.nusaputra.ac.id/news/oprec-hme',
+                            'category' => 'Pengumuman',
+                            'published_at_formatted' => '02 Dec 2026',
+                        ],
+                    ],
+                ], 200);
+            }
 
             if ($dept === 'hme' && str_contains($request->url(), '/api/v1/news')) {
                 return Http::response([
@@ -508,11 +552,16 @@ class FoundationTest extends TestCase
             ->assertSee('Visi')
             ->assertSee('Misi')
             ->assertSee('Agenda &amp; Rencana Kerja', false)
+            ->assertSee('Pengumuman Resmi')
+            ->assertSee('Pengumuman Open Recruitment Pengurus HME')
+            ->assertSee('announcements?ormawa=hme')
             ->assertSee('Berita &amp; Agenda', false)
             ->assertDontSee('Warta &amp; Kegiatan SCAU', false)
             ->assertDontSee('Susunan Bidang &amp; Departemen', false)
             ->assertSee('Inovasi Robotik HME Nusa Putra')
             ->assertSee('Seminar Nasional Teknik Elektro HME')
+            ->assertSee('news?ormawa=hme')
+            ->assertSee('events?ormawa=hme')
             ->assertSee('Coming Soon — Data untuk bagian ini sedang disiapkan.')
             ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
 
@@ -523,6 +572,8 @@ class FoundationTest extends TestCase
             ->assertSee('Vision')
             ->assertSee('Mission')
             ->assertSee('Organizational Work Plan')
+            ->assertSee('Official Announcements')
+            ->assertSee('All Announcements')
             ->assertSee('News &amp; Events', false)
             ->assertDontSee('SCAU News &amp; Events', false)
             ->assertSee('Coming Soon — Data for this section is currently being prepared.');

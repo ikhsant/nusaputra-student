@@ -1,5 +1,6 @@
 @php
     $orgWorkPlan = $org['work_plan'] ?? [];
+    $ormawaFilterParams = ['ormawa' => $org['slug']];
 @endphp
 
 <!-- ORMAWA Work Plan (Always Show Section Title) -->
@@ -51,6 +52,51 @@
     </div>
 </section>
 
+<!-- Live ORMAWA Announcements -->
+<section class="bg-white py-16 sm:py-20 border-b border-border-hairline">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 xl:px-[100px] 2xl:px-[160px] space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border-hairline pb-6">
+            <div class="space-y-2">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-maroon">
+                    {{ __('student.ormawa_page.announcements_eyebrow') }}
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-dark-text tracking-tight">
+                    {{ __('student.ormawa_page.announcements_title') }}
+                </h2>
+            </div>
+            <a href="{{ route('announcements', $ormawaFilterParams) }}" class="text-xs font-bold uppercase tracking-wider text-brand-maroon hover:underline shrink-0">
+                {{ __('student.ormawa_page.all_announcements_link') }} &rarr;
+            </a>
+        </div>
+
+        @if(!empty($scauAnnouncements))
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 divide-y md:divide-y-0 border-t border-b border-border-hairline">
+                @foreach($scauAnnouncements as $announcement)
+                    <article class="py-5 space-y-1.5 border-b border-border-hairline last:border-b-0 md:nth-last-[-n+2]:border-b-0">
+                        <div class="flex flex-wrap items-center gap-3 text-xs text-muted-text">
+                            @if(!empty($announcement['category']))
+                                <span class="font-bold uppercase tracking-wider text-brand-maroon">{{ $announcement['category'] }}</span>
+                            @endif
+                            @if(!empty($announcement['published_at_formatted']))
+                                <span>&middot; {{ $announcement['published_at_formatted'] }}</span>
+                            @endif
+                        </div>
+                        <h3 class="text-base font-serif font-bold text-dark-text leading-snug">
+                            <a href="{{ $announcement['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" class="hover:text-brand-maroon transition-colors">
+                                {{ $announcement['title'] ?? '' }}
+                            </a>
+                        </h3>
+                    </article>
+                @endforeach
+            </div>
+        @else
+            <p class="text-sm text-muted-text italic border-l-2 border-border-hairline pl-4">
+                {{ __('student.ormawa_page.coming_soon_section') }}
+            </p>
+        @endif
+    </div>
+</section>
+
 <!-- Live ORMAWA News & Events -->
 <section class="bg-white py-16 sm:py-24">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 xl:px-[100px] 2xl:px-[160px] space-y-12">
@@ -70,7 +116,7 @@
                     <h3 class="text-xl font-serif font-bold text-dark-text">
                         {{ __('student.ormawa_page.live_news_title') }}
                     </h3>
-                    <a href="{{ route('news') }}" class="text-xs font-bold uppercase tracking-wider text-brand-maroon hover:underline">
+                    <a href="{{ route('news', $ormawaFilterParams) }}" class="text-xs font-bold uppercase tracking-wider text-brand-maroon hover:underline">
                         {{ __('student.ormawa_page.all_news_link') }} &rarr;
                     </a>
                 </div>
@@ -108,7 +154,7 @@
                     <h3 class="text-xl font-serif font-bold text-dark-text">
                         {{ __('student.ormawa_page.live_events_title') }}
                     </h3>
-                    <a href="{{ route('events') }}" class="text-xs font-bold uppercase tracking-wider text-brand-maroon hover:underline">
+                    <a href="{{ route('events', $ormawaFilterParams) }}" class="text-xs font-bold uppercase tracking-wider text-brand-maroon hover:underline">
                         {{ __('student.ormawa_page.all_events_link') }} &rarr;
                     </a>
                 </div>

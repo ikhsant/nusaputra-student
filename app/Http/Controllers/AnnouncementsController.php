@@ -10,18 +10,21 @@ class AnnouncementsController extends Controller
 {
     public function __invoke(Request $request, MediaApiService $mediaApiService): View
     {
-        $search = trim((string) $request->query('q', ''));
-        $items = $mediaApiService->getScauAnnouncements();
+        $filters = $this->resolveOrmawaFilters($request);
 
-        if ($search !== '') {
-            $items = $mediaApiService->filterBySearch($items, $search);
+        $items = $filters['departmentFilter'] !== ''
+            ? $mediaApiService->getOrmawaAnnouncements($filters['departmentFilter'], limit: 24)
+            : $mediaApiService->getScauAnnouncements();
+
+        if ($filters['search'] !== '') {
+            $items = $mediaApiService->filterBySearch($items, $filters['search']);
         }
 
         $announcements = $mediaApiService->paginate($items, 8, $request);
 
         return view('pages.announcements.index', [
+            ...$filters,
             'announcements' => $announcements,
-            'search' => $search,
         ]);
     }
 }
