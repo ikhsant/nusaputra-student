@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('student.announcements_page.seo_title'))
+@section('title', $selectedOrmawaLabel !== '' ? __('student.announcements_page.ormawa_title', ['name' => $selectedOrmawaLabel]) . ' - ' . __('student.brand.title') : __('student.announcements_page.seo_title'))
 @section('meta_description', __('student.announcements_page.seo_description'))
 @section('canonical', route('announcements'))
 

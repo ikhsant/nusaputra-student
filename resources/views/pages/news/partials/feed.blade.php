@@ -133,10 +133,10 @@
         <div class="space-y-8">
             <div class="space-y-1.5">
                 <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-maroon">
-                    {{ __('student.news_page.scau_eyebrow') }}
+                    {{ $selectedOrmawaGroupTitle !== '' ? $selectedOrmawaGroupTitle : __('student.news_page.scau_eyebrow') }}
                 </span>
                 <h2 class="text-2xl sm:text-3xl font-serif font-bold text-dark-text tracking-tight">
-                    {{ __('student.news_page.scau_title') }}
+                    {{ $selectedOrmawaLabel !== '' ? __('student.news_page.ormawa_title', ['name' => $selectedOrmawaLabel]) : __('student.news_page.scau_title') }}
                 </h2>
             </div>
 

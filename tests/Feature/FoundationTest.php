@@ -112,7 +112,9 @@ class FoundationTest extends TestCase
 
         $this->get('/id/news?ormawa=hme')
             ->assertStatus(200)
-            ->assertSee('HME — Himpunan Mahasiswa Elektro')
+            ->assertSee('Himpunan Mahasiswa')
+            ->assertSee('Berita HME — Himpunan Mahasiswa Elektro')
+            ->assertDontSee('Berita Student Creativity and Activity Unit (SCAU)')
             ->assertDontSee('Berita Terbaru');
 
         $this->get('/id/news?q=kegiatan')
@@ -180,7 +182,8 @@ class FoundationTest extends TestCase
 
         $this->get('/id/announcements?ormawa=hme')
             ->assertStatus(200)
-            ->assertSee('HME — Himpunan Mahasiswa Elektro');
+            ->assertSee('Pengumuman HME — Himpunan Mahasiswa Elektro')
+            ->assertDontSee('Pengumuman Resmi SCAU');
 
         $this->get('/id/announcements?page=2')
             ->assertStatus(200)
@@ -238,7 +241,8 @@ class FoundationTest extends TestCase
 
         $this->get('/id/events?ormawa=hme')
             ->assertStatus(200)
-            ->assertSee('HME — Himpunan Mahasiswa Elektro');
+            ->assertSee('Kalender Kegiatan HME — Himpunan Mahasiswa Elektro')
+            ->assertDontSee('Kalender Kegiatan SCAU');
 
         $this->get('/id/events?page=2')
             ->assertStatus(200)

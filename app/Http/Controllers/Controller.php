@@ -13,6 +13,7 @@ abstract class Controller
      *     search: string,
      *     selectedOrmawa: string,
      *     selectedOrmawaLabel: string,
+     *     selectedOrmawaGroupTitle: string,
      *     departmentFilter: string,
      *     hasActiveFilter: bool,
      *     ormawaGroups: array<string, array{title: string, items: array<int, array<string, mixed>>}>
@@ -29,18 +30,21 @@ abstract class Controller
         $rawGroups = __('student.scau_page.directory_groups');
         $ormawaGroups = [];
         $slugLabels = [];
+        $slugGroupTitles = [];
 
         if (is_array($rawGroups)) {
             foreach ($rawGroups as $groupKey => $group) {
+                $groupTitle = (string) ($group['title'] ?? strtoupper((string) $groupKey));
                 $items = is_array($group['items'] ?? null) ? $group['items'] : [];
                 $ormawaGroups[$groupKey] = [
-                    'title' => (string) ($group['title'] ?? strtoupper((string) $groupKey)),
+                    'title' => $groupTitle,
                     'items' => $items,
                 ];
 
                 foreach ($items as $item) {
                     if (! empty($item['slug'])) {
                         $slugLabels[$item['slug']] = trim(($item['abbr'] ?? '').' — '.($item['name'] ?? ''), ' —');
+                        $slugGroupTitles[$item['slug']] = $groupTitle;
                     }
                 }
             }
@@ -52,6 +56,7 @@ abstract class Controller
             'search' => $search,
             'selectedOrmawa' => $selectedOrmawa,
             'selectedOrmawaLabel' => $slugLabels[$selectedOrmawa] ?? '',
+            'selectedOrmawaGroupTitle' => $slugGroupTitles[$selectedOrmawa] ?? '',
             'departmentFilter' => $selectedOrmawa,
             'hasActiveFilter' => $search !== '' || $selectedOrmawa !== '',
             'ormawaGroups' => $ormawaGroups,
