@@ -507,13 +507,14 @@ class FoundationTest extends TestCase
             ->assertSee('Tentang Organisasi')
             ->assertSee('Visi')
             ->assertSee('Misi')
-            ->assertSee('Susunan Bidang &amp; Departemen', false)
+            ->assertSee('One Component One Change')
             ->assertSee('Agenda &amp; Rencana Kerja', false)
+            ->assertSee('KITE (Kunjungan Industri Teknik Elektro)')
             ->assertSee('Berita &amp; Agenda', false)
             ->assertDontSee('Warta &amp; Kegiatan SCAU', false)
+            ->assertDontSee('Susunan Bidang &amp; Departemen', false)
             ->assertSee('Inovasi Robotik HME Nusa Putra')
             ->assertSee('Seminar Nasional Teknik Elektro HME')
-            ->assertSee('Coming Soon — Data untuk bagian ini sedang disiapkan.')
             ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
 
         $this->get('/en/ormawa/hme')
@@ -522,11 +523,9 @@ class FoundationTest extends TestCase
             ->assertSee('About the Organization')
             ->assertSee('Vision')
             ->assertSee('Mission')
-            ->assertSee('Boards &amp; Departments', false)
             ->assertSee('Organizational Work Plan')
             ->assertSee('News &amp; Events', false)
-            ->assertDontSee('SCAU News &amp; Events', false)
-            ->assertSee('Coming Soon — Data for this section is currently being prepared.');
+            ->assertDontSee('SCAU News &amp; Events', false);
 
         $this->get('/id/ormawa/bem')
             ->assertStatus(200)
