@@ -20,9 +20,9 @@
                     {{ __('student.icu_page.platforms_body') }}
                 </p>
 
-                <div class="space-y-4 pt-2">
+                <div class="divide-y divide-border-hairline border-t border-b border-border-hairline">
                     <a href="{{ portal_url('laporankerma_unsp') }}" target="_blank" rel="noopener noreferrer"
-                       class="card-editorial p-5 border-l-4 border-l-brand-maroon block group hover:shadow-md transition-all">
+                       class="py-5 block group">
                         <div class="flex items-center justify-between gap-4">
                             <h3 class="text-base font-serif font-bold text-dark-text group-hover:text-brand-maroon transition-colors">
                                 {{ __('student.icu_page.platform_unsp_title') }}
@@ -35,7 +35,7 @@
                     </a>
 
                     <a href="{{ portal_url('laporankerma_dikti') }}" target="_blank" rel="noopener noreferrer"
-                       class="card-editorial p-5 border-l-4 border-l-brand-gold block group hover:shadow-md transition-all">
+                       class="py-5 block group">
                         <div class="flex items-center justify-between gap-4">
                             <h3 class="text-base font-serif font-bold text-dark-text group-hover:text-brand-maroon transition-colors">
                                 {{ __('student.icu_page.platform_dikti_title') }}
@@ -65,9 +65,8 @@
 
                 <div class="divide-y divide-border-hairline">
                     @foreach(__('student.icu_page.scope_items') as $item)
-                        <div class="py-5 first:pt-2 last:pb-0 flex items-start gap-4">
-                            <span class="mt-2 w-2 h-2 rounded-full bg-brand-maroon shrink-0"></span>
-                            <div class="space-y-1">
+                        <div class="py-5 first:pt-2 last:pb-0">
+                            <div class="border-l-2 border-brand-maroon/30 pl-5 space-y-1">
                                 <h3 class="text-lg font-serif font-bold text-dark-text">
                                     {{ $item['title'] }}
                                 </h3>

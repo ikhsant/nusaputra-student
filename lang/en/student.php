@@ -667,6 +667,13 @@ return [
         'the' => 'Times Higher Education Impact Rankings',
         'sdgs' => 'UN Sustainable Development Goals',
     ],
+    'pagination' => [
+        'showing' => 'Showing',
+        'of' => 'of',
+        'results' => 'results',
+        'previous' => 'Previous',
+        'next' => 'Next',
+    ],
     'units' => [
         'eyebrow' => 'SAAC Unit Centers',
         'title' => 'Six Integrated Support & Development Units',

@@ -43,10 +43,10 @@
                 </h2>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                 @foreach(__('student.scau_page.ormawa_items') as $org)
-                    <article class="card-editorial p-6 border-t-4 border-t-brand-maroon space-y-3">
-                        <span class="inline-block px-2.5 py-0.5 rounded bg-brand-maroon-soft text-brand-maroon text-[11px] font-bold uppercase tracking-widest">
+                    <article class="pt-5 border-t-2 border-brand-maroon space-y-2.5">
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-brand-maroon">
                             {{ $org['abbr'] }}
                         </span>
                         <h3 class="text-lg font-serif font-bold text-dark-text leading-snug">

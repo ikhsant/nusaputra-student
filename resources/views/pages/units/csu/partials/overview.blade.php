@@ -39,9 +39,8 @@
 
                 <div class="divide-y divide-border-hairline">
                     @foreach(__('student.csu_page.tracks_items') as $track)
-                        <div class="py-6 first:pt-2 last:pb-0 flex items-start gap-4">
-                            <span class="mt-2 w-2 h-2 rounded-full bg-brand-maroon shrink-0"></span>
-                            <div class="space-y-2.5">
+                        <div class="py-6 first:pt-2 last:pb-0">
+                            <div class="border-l-2 border-brand-maroon/30 pl-5 space-y-2.5">
                                 <h4 class="text-lg font-serif font-bold text-dark-text">
                                     {{ $track['title'] }}
                                 </h4>

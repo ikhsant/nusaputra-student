@@ -1,4 +1,4 @@
-<!-- Announcements Editorial Feed (Pengumuman + SCAU) -->
+<!-- Announcements Editorial Feed (Borderless Broadsheet Layout) -->
 <section class="bg-white py-16 sm:py-24">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 xl:px-[100px] 2xl:px-[160px] space-y-12">
 
@@ -30,7 +30,7 @@
             </a>
         </div>
 
-        <!-- SCAU Announcements Section -->
+        <!-- SCAU Announcements Grid -->
         <div class="space-y-8">
             <div class="space-y-1.5">
                 <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-maroon">
@@ -42,60 +42,59 @@
             </div>
 
             @if($announcements->isNotEmpty())
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-10">
                     @foreach($announcements as $article)
-                        <article class="card-editorial flex flex-col overflow-hidden group border-t-4 border-t-brand-maroon">
-                            <a href="{{ $article['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" class="block aspect-[16/10] bg-slate-100 overflow-hidden">
-                                <img src="{{ $article['image'] ?? asset('assets/img/placeholder_npu.png') }}"
-                                     alt="{{ $article['title'] ?? '' }}"
-                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            </a>
+                        <article class="group flex flex-col justify-between space-y-3.5 pb-5 border-b border-border-hairline">
+                            <div class="space-y-3">
+                                <a href="{{ $article['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" class="block aspect-[16/10] rounded-xl bg-slate-100 overflow-hidden">
+                                    <img src="{{ $article['image'] ?? asset('assets/img/placeholder_npu.png') }}"
+                                         alt="{{ $article['title'] ?? '' }}"
+                                         loading="lazy"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                </a>
 
-                            <div class="p-6 flex flex-col justify-between flex-1 space-y-4">
-                                <div class="space-y-2.5">
-                                    <div class="flex flex-wrap items-center gap-2 text-[11px]">
-                                        @if(!empty($article['category']))
-                                            <span class="px-2 py-0.5 rounded bg-brand-maroon-soft text-brand-maroon font-bold uppercase tracking-wider">
-                                                {{ $article['category'] }}
-                                            </span>
-                                        @endif
-                                        @if(!empty($article['published_at_formatted']))
-                                            <span class="text-muted-text">{{ $article['published_at_formatted'] }}</span>
-                                        @endif
-                                    </div>
-
-                                    <h3 class="text-lg font-serif font-bold text-dark-text leading-snug">
-                                        <a href="{{ $article['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" class="hover:text-brand-maroon transition-colors">
-                                            {{ $article['title'] ?? '' }}
-                                        </a>
-                                    </h3>
-
-                                    @if(!empty($article['excerpt']))
-                                        <p class="text-sm text-muted-text line-clamp-3 leading-relaxed">
-                                            {{ $article['excerpt'] }}
-                                        </p>
+                                <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                                    @if(!empty($article['category']))
+                                        <span class="font-bold uppercase tracking-wider text-brand-maroon">
+                                            {{ $article['category'] }}
+                                        </span>
+                                    @endif
+                                    @if(!empty($article['published_at_formatted']))
+                                        <span class="text-muted-text">&middot; {{ $article['published_at_formatted'] }}</span>
                                     @endif
                                 </div>
 
-                                <div class="pt-3 border-t border-border-hairline flex items-center justify-between text-xs text-muted-text">
-                                    <span>{{ $article['byline'] ?? 'SCAU' }}</span>
-                                    <a href="{{ $article['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-maroon hover:underline">
-                                        {{ __('student.news_page.read_more') }} &rarr;
+                                <h3 class="text-base font-serif font-bold text-dark-text leading-snug line-clamp-2">
+                                    <a href="{{ $article['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" class="group-hover:text-brand-maroon transition-colors">
+                                        {{ $article['title'] ?? '' }}
                                     </a>
-                                </div>
+                                </h3>
+
+                                @if(!empty($article['excerpt']))
+                                    <p class="text-xs sm:text-sm text-muted-text line-clamp-2 leading-relaxed font-light">
+                                        {{ $article['excerpt'] }}
+                                    </p>
+                                @endif
+                            </div>
+
+                            <div class="flex items-center justify-between text-xs text-muted-text pt-1">
+                                <span class="truncate max-w-[55%]">{{ $article['byline'] ?? 'SCAU' }}</span>
+                                <a href="{{ $article['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-maroon hover:underline shrink-0">
+                                    {{ __('student.news_page.read_more') }} &rarr;
+                                </a>
                             </div>
                         </article>
                     @endforeach
                 </div>
 
                 @if($announcements->hasPages())
-                    <div class="pt-4">
+                    <div class="pt-2">
                         {{ $announcements->links() }}
                     </div>
                 @endif
             @else
-                <div class="card-editorial p-8 sm:p-10 flex flex-col md:flex-row items-center gap-8 bg-slate-bg">
-                    <img src="{{ asset('assets/img/homepage.jpg') }}" alt="Nusa Putra Media" class="w-full md:w-80 h-48 object-cover rounded-xl shadow-sm">
+                <div class="py-10 border-t border-b border-border-hairline flex flex-col md:flex-row items-center gap-8">
+                    <img src="{{ asset('assets/img/homepage.jpg') }}" alt="Nusa Putra Media" class="w-full md:w-72 h-44 object-cover rounded-xl">
                     <div class="space-y-3">
                         <h3 class="text-xl font-serif font-bold text-dark-text">{{ __('student.announcements_page.empty_title') }}</h3>
                         <p class="text-sm text-muted-text leading-relaxed">{{ __('student.announcements_page.empty_desc') }}</p>

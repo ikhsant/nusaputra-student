@@ -667,6 +667,13 @@ return [
         'the' => 'Times Higher Education Impact Rankings',
         'sdgs' => 'UN Sustainable Development Goals',
     ],
+    'pagination' => [
+        'showing' => 'Menampilkan',
+        'of' => 'dari',
+        'results' => 'data',
+        'previous' => 'Sebelumnya',
+        'next' => 'Berikutnya',
+    ],
     'units' => [
         'eyebrow' => 'Unit Center SAAC',
         'title' => 'Enam Unit Layanan & Pengembangan Terpadu',

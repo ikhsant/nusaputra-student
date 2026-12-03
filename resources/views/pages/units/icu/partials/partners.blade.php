@@ -44,7 +44,7 @@
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
                 @foreach($partners as $partner)
                     <a href="{{ $partner['url'] }}" target="_blank" rel="noopener noreferrer"
-                       class="card-editorial p-4 bg-white flex flex-col items-center justify-center text-center gap-3 group hover:border-brand-maroon/40 hover:shadow-md transition-all">
+                       class="p-4 rounded-xl bg-white border border-border-hairline/80 flex flex-col items-center justify-center text-center gap-3 group hover:border-brand-maroon/40 transition-colors">
                         <div class="w-12 h-12 rounded-xl {{ !empty($partner['logo']) ? 'bg-slate-bg border border-border-hairline p-2' : 'bg-brand-maroon-soft border border-brand-maroon/20' }} flex items-center justify-center overflow-hidden">
                             @if(!empty($partner['logo']))
                                 <img src="{{ asset($partner['logo']) }}" alt="{{ $partner['name'] }}" loading="lazy"

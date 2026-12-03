@@ -48,8 +48,8 @@
                     </h2>
                 </div>
 
-                <div class="space-y-5">
-                    <div class="card-editorial p-6 border-t-4 border-t-brand-maroon space-y-4">
+                <div class="space-y-8 pt-2">
+                    <div class="pt-5 border-t-2 border-brand-maroon space-y-4">
                         <div class="space-y-2">
                             <h3 class="text-lg font-serif font-bold text-dark-text">
                                 {{ __('student.scu_page.registration_title') }}
@@ -65,7 +65,7 @@
                         </a>
                     </div>
 
-                    <div class="card-editorial p-6 border-t-4 border-t-brand-gold space-y-4">
+                    <div class="pt-5 border-t-2 border-brand-gold space-y-4">
                         <div class="space-y-2">
                             <h3 class="text-lg font-serif font-bold text-dark-text">
                                 {{ __('student.scu_page.instagram_title') }}

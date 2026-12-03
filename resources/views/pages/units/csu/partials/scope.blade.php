@@ -43,8 +43,8 @@
                 </h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="card-editorial p-6 border-t-4 border-t-brand-maroon space-y-2">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="pt-5 border-t-2 border-brand-maroon space-y-2">
                     <span class="text-[11px] font-bold uppercase tracking-widest text-brand-maroon">
                         {{ __('student.csu_page.office_label') }}
                     </span>
@@ -53,7 +53,7 @@
                     </p>
                 </div>
 
-                <div class="card-editorial p-6 border-t-4 border-t-brand-maroon space-y-2">
+                <div class="pt-5 border-t-2 border-brand-maroon space-y-2">
                     <span class="text-[11px] font-bold uppercase tracking-widest text-brand-maroon">
                         {{ __('student.csu_page.email_label') }}
                     </span>
@@ -64,7 +64,7 @@
                     </p>
                 </div>
 
-                <div class="card-editorial p-6 border-t-4 border-t-brand-maroon space-y-2">
+                <div class="pt-5 border-t-2 border-brand-maroon space-y-2">
                     <span class="text-[11px] font-bold uppercase tracking-widest text-brand-maroon">
                         {{ __('student.csu_page.portal_label') }}
                     </span>

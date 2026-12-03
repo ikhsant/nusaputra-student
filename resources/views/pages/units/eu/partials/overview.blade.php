@@ -44,16 +44,13 @@
                 <div class="divide-y divide-border-hairline">
                     @foreach(__('student.eu_page.incubator_programs') as $program)
                         <div class="py-5 first:pt-2 last:pb-0 flex items-start justify-between gap-6">
-                            <div class="flex items-start gap-4">
-                                <span class="mt-2 w-2 h-2 rounded-full bg-brand-maroon shrink-0"></span>
-                                <div class="space-y-1">
-                                    <h3 class="text-lg font-serif font-bold text-dark-text">
-                                        {{ $program['title'] }}
-                                    </h3>
-                                    <p class="text-sm text-muted-text leading-relaxed">
-                                        {{ $program['desc'] }}
-                                    </p>
-                                </div>
+                            <div class="border-l-2 border-brand-maroon/30 pl-5 space-y-1">
+                                <h3 class="text-lg font-serif font-bold text-dark-text">
+                                    {{ $program['title'] }}
+                                </h3>
+                                <p class="text-sm text-muted-text leading-relaxed">
+                                    {{ $program['desc'] }}
+                                </p>
                             </div>
 
                             @if(!empty($program['portal_key']))

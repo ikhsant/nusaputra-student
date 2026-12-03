@@ -39,9 +39,8 @@
 
                 <div class="divide-y divide-border-hairline">
                     @foreach(__('student.aru_page.programs_items') as $program)
-                        <div class="py-5 first:pt-2 last:pb-0 flex items-start gap-4">
-                            <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-maroon shrink-0"></span>
-                            <div class="space-y-1">
+                        <div class="py-5 first:pt-2 last:pb-0">
+                            <div class="border-l-2 border-brand-maroon/30 pl-5 space-y-1">
                                 <h4 class="text-lg font-serif font-bold text-dark-text">
                                     {{ $program['title'] }}
                                 </h4>

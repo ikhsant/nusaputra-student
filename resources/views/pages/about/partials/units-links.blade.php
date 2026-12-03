@@ -13,10 +13,10 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
             @foreach(__('student.units.items') as $key => $unit)
-                <a href="{{ route('home') }}#unit-{{ $key }}"
-                   class="group card-editorial p-6 space-y-2 hover:border-brand-maroon transition-all">
+                <a href="{{ route('units.' . $key) }}"
+                   class="group pt-5 border-t-2 border-brand-maroon/20 hover:border-brand-maroon space-y-2 transition-colors">
                     <div class="flex items-center justify-between">
                         <span class="px-2.5 py-0.5 rounded-md bg-brand-maroon-soft text-[11px] font-bold tracking-widest uppercase text-brand-maroon">
                             {{ $unit['abbr'] }}
