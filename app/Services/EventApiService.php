@@ -18,6 +18,7 @@ class EventApiService
         int $limit = 36,
         ?string $category = null,
         ?string $timeline = null,
+        ?string $department = null,
     ): array {
         $baseUrl = rtrim((string) config('portals.event', ''), '/');
 
@@ -27,15 +28,17 @@ class EventApiService
 
         $locale = app()->getLocale();
         $timelineKey = $timeline ?: 'all';
-        $cacheKey = "event_api_events_{$locale}_{$limit}_".($category ?? 'all')."_{$timelineKey}";
+        $departmentKey = $department ?? 'all';
+        $cacheKey = "event_api_events_{$locale}_{$limit}_".($category ?? 'all')."_{$timelineKey}_{$departmentKey}";
 
-        return Cache::remember($cacheKey, 600, function () use ($baseUrl, $limit, $category, $timeline, $locale): array {
+        return Cache::remember($cacheKey, 600, function () use ($baseUrl, $limit, $category, $timeline, $department, $locale): array {
             try {
                 $query = array_filter([
                     'limit' => $limit,
                     'category' => $category,
                     'locale' => $locale,
                     'timeline' => $timeline ?: null,
+                    'department' => $department,
                 ], static fn ($value) => $value !== null);
 
                 $response = Http::timeout(5)
@@ -86,5 +89,19 @@ class EventApiService
         }
 
         return $events;
+    }
+
+    /**
+     * Fetch SCAU events filtered to a specific ORMAWA/department code or slug.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getOrmawaEvents(string $department, int $limit = 4): array
+    {
+        return $this->getEvents(
+            limit: $limit,
+            category: 'scau',
+            department: $department,
+        );
     }
 }

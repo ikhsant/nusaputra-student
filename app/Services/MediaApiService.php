@@ -145,6 +145,33 @@ class MediaApiService
     }
 
     /**
+     * Fetch SCAU news articles filtered strictly to a specific ORMAWA department slug.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getOrmawaNews(string $department, int $limit = 4): array
+    {
+        $items = $this->getLatestNews(
+            limit: $limit,
+            author: 'SCAU',
+            excludeCategory: 'announcements,pengumuman',
+            department: $department,
+            strict: true,
+        );
+
+        if ($items !== []) {
+            return $items;
+        }
+
+        return $this->getLatestNews(
+            limit: $limit,
+            category: 'scau',
+            department: $department,
+            strict: true,
+        );
+    }
+
+    /**
      * Fetch announcements strictly filtered to both pengumuman/announcements and SCAU.
      *
      * @return array<int, array<string, mixed>>

@@ -23,7 +23,7 @@ return [
     'siro' => rtrim((string) env('PORTAL_SIRO_URL', 'https://siro.nusaputra.ac.id'), '/'),
     'karir' => rtrim((string) env('PORTAL_KARIR_URL', 'https://karir.nusaputra.ac.id'), '/'),
     'tracer_study' => rtrim((string) env('PORTAL_TRACER_STUDY_URL', 'https://portal.saac.my.id/ARU/umum.php'), '/'),
-    'graduate_users' => rtrim((string) env('PORTAL_GRADUATE_USERS_URL', 'https://saac.nusaputra.ac.id/pengguna-lulusan/'), '/'),
+    'graduate_users' => rtrim((string) env('PORTAL_GRADUATE_USERS_URL', '#'), '/'),
     'laporankerma_unsp' => rtrim((string) env('PORTAL_LAPORANKERMA_UNSP_URL', 'https://laporankerma.nusaputra.ac.id'), '/'),
     'laporankerma_dikti' => rtrim((string) env('PORTAL_LAPORANKERMA_DIKTI_URL', 'https://laporankerma.kemdiktisaintek.go.id'), '/'),
     'scu_instagram' => rtrim((string) env('PORTAL_SCU_INSTAGRAM_URL', 'https://www.instagram.com/scu_unsp?utm_source=qr&igsh=MXV2MmhzejllcHVjcw=='), '/'),

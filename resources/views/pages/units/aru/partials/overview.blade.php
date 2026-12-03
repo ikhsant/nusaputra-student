@@ -24,10 +24,12 @@
                         <span>{{ __('student.aru_page.cta_tracer') }}</span>
                         <span aria-hidden="true">&rarr;</span>
                     </a>
-                    <a href="{{ portal_url('graduate_users') }}" target="_blank" rel="noopener noreferrer"
-                       class="px-5 py-2.5 text-xs font-bold uppercase tracking-wider border border-brand-maroon text-brand-maroon rounded-lg hover:bg-brand-maroon-soft transition-colors">
-                        {{ __('student.aru_page.cta_graduate_users') }}
-                    </a>
+                    @if(portal_url('graduate_users') !== '#')
+                        <a href="{{ portal_url('graduate_users') }}" target="_blank" rel="noopener noreferrer"
+                           class="px-5 py-2.5 text-xs font-bold uppercase tracking-wider border border-brand-maroon text-brand-maroon rounded-lg hover:bg-brand-maroon-soft transition-colors">
+                            {{ __('student.aru_page.cta_graduate_users') }}
+                        </a>
+                    @endif
                 </div>
             </div>
 

@@ -17,13 +17,16 @@ class FoundationTest extends TestCase
         $idResponse = $this->get('/id');
         $idResponse->assertStatus(200)
             ->assertSee('Kemahasiswaan, Alumni &amp; Kerja Sama', false)
+            ->assertSee('Himpunan Mahasiswa (HIMA)')
+            ->assertSee('HMTI')
             ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
             ->assertHeader('X-Content-Type-Options', 'nosniff')
             ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
 
         $enResponse = $this->get('/en');
         $enResponse->assertStatus(200)
-            ->assertSee('Student Affairs, Alumni &amp; Collaboration', false);
+            ->assertSee('Student Affairs, Alumni &amp; Collaboration', false)
+            ->assertSee('Student Associations (HIMA)');
 
         $this->get('/id/about')
             ->assertStatus(200)
@@ -256,6 +259,9 @@ class FoundationTest extends TestCase
             ->assertSee('Student Creativity and Activity Unit (SCAU)')
             ->assertSee('Tanggung Jawab &amp; Tata Kelola SCAU', false)
             ->assertSee('Struktur Organisasi Kemahasiswaan')
+            ->assertSee('Badan Eksekutif Mahasiswa (BEM)')
+            ->assertSee('Himpunan Mahasiswa Sipil (HMS)')
+            ->assertSee('Resimen Mahasiswa (MENWA)')
             ->assertSee('Berita Pembinaan ORMAWA SCAU')
             ->assertSee('Workshop Kepemimpinan LKMM SCAU')
             ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
@@ -263,7 +269,8 @@ class FoundationTest extends TestCase
         $this->get('/en/units/scau')
             ->assertStatus(200)
             ->assertSee('Integrated Student Creativity &amp; Organization Development', false)
-            ->assertSee('Student Organization Structure');
+            ->assertSee('Student Organization Structure')
+            ->assertSee('Student Activity Units (UKM)');
     }
 
     public function test_csu_unit_page_renders_editorial_sections(): void
@@ -355,7 +362,6 @@ class FoundationTest extends TestCase
             ->assertSee('Alumni Relation Unit (ARU)')
             ->assertSee('Tracer Study Universitas Nusa Putra')
             ->assertSee('Isi Tracer Study')
-            ->assertSee('Survei Pengguna Lulusan')
             ->assertSee('Ruang Lingkup Pekerjaan ARU')
             ->assertSee('Temu Alumni &amp; Jejaring Karier ARU', false)
             ->assertSee('Homecoming Alumni Universitas Nusa Putra')
@@ -452,6 +458,107 @@ class FoundationTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Business Incubation &amp; Venture Programs', false)
             ->assertSee('EU Scope of Work');
+    }
+
+    public function test_ormawa_detail_page_renders_hme_and_404_for_unknown_slug(): void
+    {
+        config([
+            'portals.media' => 'https://media.nusaputra.ac.id',
+            'portals.event' => 'https://event.nusaputra.ac.id',
+        ]);
+
+        Http::fake(function ($request) {
+            $dept = strtolower((string) ($request['department'] ?? ''));
+
+            if ($dept === 'hme' && str_contains($request->url(), '/api/v1/news')) {
+                return Http::response([
+                    'data' => [
+                        [
+                            'id' => 801,
+                            'title' => 'Inovasi Robotik HME Nusa Putra',
+                            'url' => 'https://media.nusaputra.ac.id/news/inovasi-hme',
+                            'category' => 'Flash News',
+                            'published_at_formatted' => '03 Dec 2026',
+                        ],
+                    ],
+                ], 200);
+            }
+
+            if ($dept === 'hme' && str_contains($request->url(), '/api/v1/events')) {
+                return Http::response([
+                    'data' => [
+                        [
+                            'id' => 802,
+                            'title' => 'Seminar Nasional Teknik Elektro HME',
+                            'url' => 'https://event.nusaputra.ac.id/events/seminar-hme',
+                            'event_date_formatted' => '20 Dec 2026',
+                            'location' => 'Auditorium UNsP',
+                        ],
+                    ],
+                ], 200);
+            }
+
+            return Http::response(['data' => []], 200);
+        });
+
+        $this->get('/id/ormawa/hme')
+            ->assertStatus(200)
+            ->assertSee('Himpunan Mahasiswa Elektro (HME)')
+            ->assertSee('Tentang Organisasi')
+            ->assertSee('Visi')
+            ->assertSee('Misi')
+            ->assertSee('Susunan Bidang &amp; Departemen', false)
+            ->assertSee('Agenda &amp; Rencana Kerja', false)
+            ->assertSee('Berita &amp; Agenda', false)
+            ->assertDontSee('Warta &amp; Kegiatan SCAU', false)
+            ->assertSee('Inovasi Robotik HME Nusa Putra')
+            ->assertSee('Seminar Nasional Teknik Elektro HME')
+            ->assertSee('Coming Soon — Data untuk bagian ini sedang disiapkan.')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->get('/en/ormawa/hme')
+            ->assertStatus(200)
+            ->assertSee('Electrical Engineering Student Association (HME)')
+            ->assertSee('About the Organization')
+            ->assertSee('Vision')
+            ->assertSee('Mission')
+            ->assertSee('Boards &amp; Departments', false)
+            ->assertSee('Organizational Work Plan')
+            ->assertSee('News &amp; Events', false)
+            ->assertDontSee('SCAU News &amp; Events', false)
+            ->assertSee('Coming Soon — Data for this section is currently being prepared.');
+
+        $this->get('/id/ormawa/bem')
+            ->assertStatus(200)
+            ->assertSee('Badan Eksekutif Mahasiswa (BEM)')
+            ->assertDontSee('Inovasi Robotik HME Nusa Putra')
+            ->assertSee('Coming Soon — Data untuk bagian ini sedang disiapkan.');
+
+        $this->get('/id/ormawa/unknown-org')
+            ->assertStatus(404);
+    }
+
+    public function test_all_30_ormawa_detail_pages_render_with_coming_soon(): void
+    {
+        Http::fake([
+            '*' => Http::response(['data' => []], 200),
+        ]);
+
+        $groups = trans('student.scau_page.directory_groups', [], 'id');
+        $count = 0;
+
+        foreach ($groups as $group) {
+            foreach ($group['items'] as $item) {
+                $slug = $item['slug'];
+                $this->get("/id/ormawa/{$slug}")
+                    ->assertStatus(200)
+                    ->assertSee($item['abbr'])
+                    ->assertSee('Coming Soon');
+                $count++;
+            }
+        }
+
+        $this->assertSame(30, $count);
     }
 
     public function test_robots_txt_disallows_editorial_and_auth_routes(): void

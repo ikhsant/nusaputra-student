@@ -11,6 +11,7 @@ use App\Http\Controllers\GuidelinesController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IcuController;
 use App\Http\Controllers\NewsController;
+use App\Http\Controllers\OrmawaController;
 use App\Http\Controllers\ScauController;
 use App\Http\Controllers\ScuController;
 use Illuminate\Support\Facades\Route;
@@ -35,6 +36,7 @@ Route::prefix('{locale}')
         Route::get('/attributes', AttributesController::class)->name('attributes');
         Route::get('/guidelines', GuidelinesController::class)->name('guidelines');
         Route::get('/units/scau', ScauController::class)->name('units.scau');
+        Route::get('/ormawa/{slug}', [OrmawaController::class, 'show'])->name('ormawa.show');
         Route::get('/units/csu', CsuController::class)->name('units.csu');
         Route::get('/units/aru', AruController::class)->name('units.aru');
         Route::get('/units/icu', IcuController::class)->name('units.icu');

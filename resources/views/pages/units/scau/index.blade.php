@@ -40,5 +40,6 @@
     @include('pages.units.scau.partials.hero')
     @include('pages.units.scau.partials.overview')
     @include('pages.units.scau.partials.scope')
+    @include('pages.units.scau.partials.directory')
     @include('pages.units.scau.partials.ecosystem')
 @endsection
