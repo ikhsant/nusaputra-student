@@ -598,6 +598,36 @@ class FoundationTest extends TestCase
             ->assertStatus(404);
     }
 
+    public function test_ormawa_detail_page_renders_hmsi_profile_from_config(): void
+    {
+        Http::fake(fn () => Http::response(['data' => []], 200));
+
+        $this->get('/id/ormawa/hmsi')
+            ->assertStatus(200)
+            ->assertSee('Himpunan Mahasiswa Sistem Informasi (HMSI)')
+            ->assertSee('NEVER GIVE UP AND STAY STRONG!!!')
+            ->assertSee('HMSI merupakan wadah pemersatu bagi pengembang intelektual')
+            ->assertSee('laboratorium pengembangan diri yang semakin progresif')
+            ->assertSee('Mengembangkan HMSI sebagai ruang kreasi, inovasi, dan aktualisasi diri bagi setiap anggotanya.')
+            ->assertSee('Dies Natalis HMSI')
+            ->assertSee('Kunjungan Wisata Industri')
+            ->assertSee('Terlaksana')
+            ->assertSee('<meta name="description" content="HMSI merupakan wadah pemersatu', false);
+
+        $this->get('/en/ormawa/hmsi')
+            ->assertStatus(200)
+            ->assertSee('Information Systems Student Association (HMSI)')
+            ->assertSee('HMSI is a unifying forum for intellectual development')
+            ->assertSee('self-development laboratory')
+            ->assertSee('Industrial Visit')
+            ->assertSee('Completed');
+
+        $this->get('/id/ormawa/hme')
+            ->assertStatus(200)
+            ->assertDontSee('HMSI merupakan wadah pemersatu')
+            ->assertSee('Coming Soon — Data untuk bagian ini sedang disiapkan.');
+    }
+
     public function test_all_30_ormawa_detail_pages_render_with_coming_soon(): void
     {
         Http::fake([
