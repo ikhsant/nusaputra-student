@@ -567,12 +567,13 @@ class FoundationTest extends TestCase
             ->assertSee('announcements?ormawa=hme')
             ->assertSee('Berita &amp; Agenda', false)
             ->assertDontSee('Warta &amp; Kegiatan SCAU', false)
-            ->assertDontSee('Susunan Bidang &amp; Departemen', false)
+            ->assertSee('Susunan Bidang &amp; Departemen', false)
             ->assertSee('Inovasi Robotik HME Nusa Putra')
             ->assertSee('Seminar Nasional Teknik Elektro HME')
             ->assertSee('news?ormawa=hme')
             ->assertSee('events?ormawa=hme')
-            ->assertSee('Coming Soon — Data untuk bagian ini sedang disiapkan.')
+            ->assertSee('Elektro Jaya Elektro Jaya')
+            ->assertSee('LED (LEADERSHIP OF ELECTRICAL DEDICATION)')
             ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
 
         $this->get('/en/ormawa/hme')
@@ -586,7 +587,8 @@ class FoundationTest extends TestCase
             ->assertSee('All Announcements')
             ->assertSee('News &amp; Events', false)
             ->assertDontSee('SCAU News &amp; Events', false)
-            ->assertSee('Coming Soon — Data for this section is currently being prepared.');
+            ->assertSee('Boards &amp; Departments', false)
+            ->assertSee('Being Compiled');
 
         $this->get('/id/ormawa/bem')
             ->assertStatus(200)
@@ -628,6 +630,35 @@ class FoundationTest extends TestCase
             ->assertSee('Coming Soon — Data untuk bagian ini sedang disiapkan.');
     }
 
+    public function test_ormawa_pages_render_synced_saac_data_without_template_placeholders(): void
+    {
+        Http::fake([
+            '*' => Http::response(['data' => []], 200),
+        ]);
+
+        $this->get('/id/ormawa/bem')
+            ->assertStatus(200)
+            ->assertSee('#KABINET NAWASENA')
+            ->assertSee('Festival Demokrasi Kampus');
+
+        $this->get('/id/ormawa/hima-pgsd')
+            ->assertStatus(200)
+            ->assertSee('Coming Soon');
+
+        foreach (['kpum', 'basketball', 'rudal-fc'] as $slug) {
+            $this->get("/id/ormawa/{$slug}")
+                ->assertStatus(200)
+                ->assertDontSee('About This Organization')
+                ->assertDontSee('Ormawa Name Tagline')
+                ->assertDontSee('(Visi)')
+                ->assertDontSee('(Misi)');
+        }
+
+        foreach (array_keys(config('ormawa')) as $slug) {
+            $this->get("/en/ormawa/{$slug}")->assertStatus(200);
+        }
+    }
+
     public function test_all_30_ormawa_detail_pages_render_with_coming_soon(): void
     {
         Http::fake([
@@ -643,7 +674,13 @@ class FoundationTest extends TestCase
                 $this->get("/id/ormawa/{$slug}")
                     ->assertStatus(200)
                     ->assertSee($item['abbr'])
-                    ->assertSee('Coming Soon');
+                    ->assertSee('Coming Soon')
+                    ->assertSee('Susunan Bidang &amp; Departemen', false)
+                    ->assertSee('Sedang Disusun');
+                $this->get("/en/ormawa/{$slug}")
+                    ->assertStatus(200)
+                    ->assertSee('Boards &amp; Departments', false)
+                    ->assertSee('Being Compiled');
                 $count++;
             }
         }

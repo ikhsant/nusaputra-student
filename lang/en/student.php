@@ -763,6 +763,8 @@ return [
         'programs_title' => 'Signature Programs & Activities',
         'structure_eyebrow' => 'Organizational Structure',
         'structure_title' => 'Boards & Departments',
+        'structure_pending_label' => 'Being Compiled',
+        'structure_pending_desc' => 'The organizational structure and board members for the current period are being compiled and will be published on this page soon.',
         'workplan_eyebrow' => 'Work Plan',
         'workplan_title' => 'Organizational Work Plan',
         'workplan_activity' => 'Activity',

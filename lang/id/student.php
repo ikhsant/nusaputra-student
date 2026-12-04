@@ -763,6 +763,8 @@ return [
         'programs_title' => 'Agenda & Program Unggulan',
         'structure_eyebrow' => 'Struktur Organisasi',
         'structure_title' => 'Susunan Bidang & Departemen',
+        'structure_pending_label' => 'Sedang Disusun',
+        'structure_pending_desc' => 'Struktur organisasi dan susunan pengurus periode berjalan sedang disusun dan akan segera ditampilkan di halaman ini.',
         'workplan_eyebrow' => 'Rencana Kerja Organisasi',
         'workplan_title' => 'Agenda & Rencana Kerja',
         'workplan_activity' => 'Nama Kegiatan',
