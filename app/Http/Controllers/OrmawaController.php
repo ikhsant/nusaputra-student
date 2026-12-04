@@ -25,7 +25,7 @@ class OrmawaController extends Controller
             'locale' => $locale,
             'scauAnnouncements' => $mediaApiService->getOrmawaAnnouncements($slug, limit: 4),
             'scauNews' => $mediaApiService->getOrmawaNews($slug, limit: 4),
-            'scauEvents' => $eventApiService->getOrmawaEvents($org['abbr'] ?? $slug, limit: 4),
+            'scauEvents' => $eventApiService->getOrmawaEvents($slug, limit: 4),
         ]);
     }
 

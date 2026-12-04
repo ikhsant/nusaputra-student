@@ -68,41 +68,46 @@ class EventApiService
     }
 
     /**
-     * Fetch events strictly filtered to the SCAU category.
+     * Fetch events tagged with the SCAU department.
+     *
+     * The Event API models SCAU as a department (support unit), not a category;
+     * categories describe the event type (seminar, festival, ...).
      *
      * @return array<int, array<string, mixed>>
      */
     public function getScauEvents(?string $timeline = null, int $limit = 36): array
     {
-        $events = $this->getEvents(
+        return $this->getEvents(
             limit: $limit,
-            category: 'scau',
             timeline: $timeline,
+            department: 'SCAU',
         );
-
-        if ($events === []) {
-            $events = $this->getEvents(
-                limit: $limit,
-                category: 'student-creativity-and-activity-unit',
-                timeline: $timeline,
-            );
-        }
-
-        return $events;
     }
 
     /**
-     * Fetch SCAU events filtered to a specific ORMAWA/department code or slug.
+     * Fetch events tagged with a specific ORMAWA department.
+     *
+     * Accepts a portal ORMAWA slug; the Event API department code is resolved
+     * from config('ormawa.<slug>.event_department'), falling back to the slug.
      *
      * @return array<int, array<string, mixed>>
      */
-    public function getOrmawaEvents(string $department, int $limit = 4, ?string $timeline = null): array
+    public function getOrmawaEvents(string $slug, int $limit = 4, ?string $timeline = null): array
     {
         return $this->getEvents(
             limit: $limit,
-            category: 'scau',
             timeline: $timeline,
-            department: $department,
+            department: $this->resolveEventDepartment($slug),
         );
+    }
+
+    /**
+     * Map a portal ORMAWA slug to its Event API department code.
+     */
+    public function resolveEventDepartment(string $slug): string
+    {
+        $code = config("ormawa.{$slug}.event_department");
+
+        return is_string($code) && $code !== '' ? $code : $slug;
     }
 }

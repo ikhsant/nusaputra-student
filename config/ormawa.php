@@ -6,6 +6,7 @@
  *
  * Supported keys per slug:
  * - faculty: string (e.g. 'FECD', 'FBH')
+ * - event_department: Event API department code (event.nusaputra.ac.id), e.g. 'HME', 'UKM-MENWA'
  * - motto: string
  * - contacts: ['youtube' => url, 'instagram' => url, 'email' => email]
  * - overview: ['id' => string, 'en' => string]
@@ -16,6 +17,7 @@
 return [
     // Source: https://saac.nusaputra.ac.id/badan-eksekutif-mahasiswa/ (synced 2026-12-04)
     'bem' => [
+        'event_department' => 'BEM',
         'motto' => '#KABINET NAWASENA',
         'overview' => [
             'id' => 'Badan Eksekutif Mahasiswa Universitas Nusa Putra (BEM NSP) merupakan lembaga eksekutif mahasiswa yang berperan sebagai pusat gerakan mahasiswa dalam mengawal aspirasi, menggerakkan perubahan, serta membangun ekosistem kampus yang progresif dan berdaya saing. BEM NSP menjadi wadah strategis bagi mahasiswa untuk berkontribusi aktif dalam pengembangan kehidupan kampus dan masyarakat Berlandaskan visi mewujudkan BEM Universitas Nusa Putra sebagai pusat gerakan mahasiswa yang progresif, inklusif, dan transformatif, BEM NSP berkomitmen menghadirkan perubahan nyata di berbagai sektor kehidupan kampus serta memperkuat peran mahasiswa di masyarakat tengah. Komitmen tersebut diwujudkan melalui penguatan intelektual dan diskursus kritis, transformasi sistem dan tata kelola organisasi, serta revitalisasi gerakan siswa yang adaptif terhadap dinamika zaman. BEM NSP menjunjung tinggi nilai inklusivitas dan kolaborasi dengan membuka ruang partisipasi bagi seluruh mahasiswa tanpa batasan latar belakang, serta mendorong sinergi dengan berbagai elemen internal maupun eksternal kampus. Selain itu, BEM NSP berupaya mengoptimalkan potensi minat, bakat, dan kreativitas mahasiswa sebagai bagian dari pengembangan karakter dan kepemimpinan. Sebagai wujud tanggung jawab sosial, BEM NSP aktif mendorong peningkatan kontribusi sosial dan pengabdian kepada masyarakat, sehingga kehadiran mahasiswa tidak hanya dirasakan di lingkungan kampus, tetapi juga memberikan dampak positif yang berkelanjutan bagi masyarakat luas.',
@@ -69,6 +71,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/dewan-perwakilan-mahasiswa/ (synced 2026-12-04)
     'dpm' => [
+        'event_department' => 'DPM',
         'overview' => [
             'id' => 'Dewan Perwakilan Mahasiswa (DPM) Universitas Nusa Putra merupakan lembaga legislatif mahasiswa yang berkedudukan sebagai representasi formal Keluarga Besar Mahasiswa (KBM) UNP. DPM dibentuk berdasarkan dan berpedoman pada UUD KBM Universitas Nusa Putra sebagai bagian integral dari sistem kelembagaan kemahasiswaan. Sebagai lembaga perwakilan, DPM UNP memiliki peran strategis dalam menjalankan fungsi legislasi, anggaran, dan pengawasan terhadap penyelenggaraan organisasi mahasiswa, khususnya Badan Eksekutif Mahasiswa (BEM) dan unit kegiatan mahasiswa di lingkungan UNP. DPM menjadi wadah penyaluran aspirasi, kritik, dan kepentingan mahasiswa secara demokratis, konstitusional, dan bertanggung jawab. DPM UNP berkomitmen menjaga keseimbangan tata kelola organisasi kemahasiswaan dengan menjunjung tinggi nilai integritas, transparansi, dan profesionalitas, serta memastikan setiap kebijakan dan program kemahasiswaan berjalan sesuai dengan konstitusi KBM UNP demi terwujudnya kesejahteraan mahasiswa secara menyeluruh.',
             'en' => 'The Student Representative Council (Dewan Perwakilan Mahasiswa, DPM) of Universitas Nusa Putra is the student legislative body that serves as the formal representative of the Keluarga Besar Mahasiswa (KBM, the Student Body) of UNP. The DPM was established in accordance with, and is guided by, the KBM Constitution (UUD KBM) of Universitas Nusa Putra as an integral part of the student organizational system. As a representative body, the DPM UNP plays a strategic role in carrying out legislative, budgetary, and oversight functions over the administration of student organizations, particularly the Student Executive Board (Badan Eksekutif Mahasiswa, BEM) and student activity units within UNP. The DPM serves as a channel for students\' aspirations, criticism, and interests in a democratic, constitutional, and responsible manner. The DPM UNP is committed to maintaining balanced governance of student organizations by upholding the values of integrity, transparency, and professionalism, and to ensuring that every student policy and program is carried out in accordance with the KBM UNP Constitution in order to achieve the overall well-being of students.',
@@ -120,6 +123,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/himpunan-mahasiswa-sipil/ (synced 2026-12-04)
     'hms' => [
+        'event_department' => 'HMS',
         'motto' => 'Teknik! Sipil Sipil Sipil, Teknk! Sipil Sipil Sipil, Teknk Sipil! Sipil Kuat Sipil Maju Sipil Bersatu',
         'overview' => [
             'id' => 'Himpunan Mahasiswa Sipil (HMS) lahir dari inisiasi mahasiswa Teknik Sipil angkatan 2009 di kampus Sekolah Tinggi Teknologi (STT) Nusa Putra saat masih berlokasi di Cigayung. Digagas oleh tokoh perintis seperti Agus Gozali, Samsul Firdaus, Sifa Mawarni, dan rekan lainnya, pembentukan himpunan ini merupakan respon atas kebutuhan organisasi internal yang mampu mewadahi aspirasi mahasiswa sekaligus meningkatkan nilai jual dan relasi kampus. Meski dimulai dari obrolan kecil, semangat kolektif ini menjadi fondasi kuat bagi berdirinya organisasi khusus bagi mahasiswa Teknik Sipil. Pada periode 2009–2010, proses pematangan organisasi berlanjut dengan penyusunan AD/ART, logo, serta rencana program kerja jangka pendek dan panjang. Di tengah keterbatasan fasilitas dan berpusat di asrama mahasiswa pada saat itu, para perintis tetap berkomitmen menyelesaikan syarat-syarat pembentukan himpunan demi kemajuan bersama. Kini, HMS berdiri sebagai bukti sejarah perjuangan mahasiswa yang gigih dalam membangun identitas dan berkontribusi bagi perkembangan Universitas Nusa Putra.',
@@ -165,6 +169,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/himpunan-mahasiswa-elektro/ (synced 2026-12-04)
     'hme' => [
+        'event_department' => 'HME',
         'motto' => 'Elektro Jaya Elektro Jaya Elektro Jaya Jaya Jaya, (One Component One Change, Satu Rangkaian Satu Perubahan)',
         'overview' => [
             'id' => 'Himpunan Mahasiswa Elektro (HME) Universitas Nusa Putra Sukabumi bertujuan untuk Menjelaskan dan menjalankan Visi dan Misi organisasi sebagai wadah untuk menampung aspirasi, inspirasi, kreatifitas, inovasi Mahasiswa Teknik Elektro di Bidang Ilmu Pengetahuan dan Teknologi Serta untuk membentuk mahasiswa yang aktif, kreatif dan inovatif serta bertanggung jawab. Menjalin suatu persatuan dan kesatuan dalam menjaga keakraban dan kekeluargaan setiap Mahasiswa Teknik Elektro dengan Internal dan Eksternal',
@@ -210,6 +215,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/himpunan-mahasiswa-sistem-informasi-2024/ (synced 2026-12-04, text kept verbatim)
     'hmsi' => [
+        'event_department' => 'HMSI',
         'motto' => 'SYSTEM! STRONG, STRONG, STONG!!! INFORMATION SYSTEM! NEVER GIVE UP AND STAY STRONG!!!',
         'overview' => [
             'id' => 'HMSI merupakan wadah pemersatu bagi pengembang intelektual, pengembangan kreatifitas, pengembangan demokrasi, aktualisasi dan pengekspreasian diri sebagai perwujudan dari kebebasan kampus yang tetap mendasarkan pada Tri Dharma Perguruan Tinggi.',
@@ -243,6 +249,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/himpunan-mahasiswa-teknik-infromatika/ (synced 2026-12-04)
     'hmti' => [
+        'event_department' => 'HMTI',
         'motto' => 'Together be Better!',
         'overview' => [
             'id' => 'Himpunan Mahasiswa Teknik Informatika (HMTI) Universitas Nusa Putra merupakan organisasi yang mewadahi para mahasiswa Teknik Informatika yang sadar akan hak dan kewajibannya sebagai unit kegiatan kampus yang berusaha memberikan darma bhaktinya untuk mewujudkan nilai-nilai keilmuan demi terwujudnya mahasiswa yang cerdas, adil dan berjiwa pemimpin.',
@@ -281,6 +288,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/himpunan-mahasiswa-desain-komunikasi-visual/ (synced 2026-12-04)
     'himdkv' => [
+        'event_department' => 'HIMDKV',
         'motto' => 'DKV! OI OI OI',
         'overview' => [
             'id' => 'Himpunan Mahasiswa Desain Komunikasi Visual (HIMDKV) Universitas Nusa Putra merupakan organisasi kemahasiswaan yang berdiri pada 25 Oktober 2015 sebagai wadah pengembangan mahasiswa Desain Komunikasi Visual dalam bidang keilmuan, kreativitas, dan keorganisasian. Kehadiran HIMDKV menjadi sarana pembinaan mahasiswa agar memiliki kepribadian yang beriman dan bertakwa, berkarakter, disiplin, serta menjunjung tinggi nilai-nilai luhur bangsa.',
@@ -317,6 +325,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/himpunan-mahasiswa-mesin/ (synced 2026-12-04)
     'hmm' => [
+        'event_department' => 'HMM',
         'motto' => 'Salam Solidarity Forever, Mesin !!!',
         'overview' => [
             'id' => 'HIMPUNAN MAHASISWA MESIN Universitas Nusa Putra Sukabumi atau yang lebih dikenal dengan HMM Universitas Nusa Putra adalah sebuah Organisasi internal kampus yang di dalamnya terdiri dari seluruh Mahasiswa Teknik Mesin khususnya Mahasiswa Teknik Mesin Universitas Nusa Putra, HMM Universitas Nusa Putra didirikan pada tanggal, Rabu 8 November 2006 yang bertempat di Universitas Nusa Putra, dengan tujuan untuk memberikan wadah/ikatan yang bisa menumbuhkan rasa solidaritas kepada seluruh mahasiswa Teknik Mesin Universitas Nusa Putra baik dibidang akademik maupun non akademik seperti di dalam moto mesin yaitu SOLIDARITY FOREVER, agar mahasiswa Teknik Mesin Universitas Nusa Putra ini bisa menjadi generasi muda yang mempunyai intelektual dan skill yang tinggi yang bisa memajukan bangsa ini menuju yang lebih baik khususnya dibidang teknologi permesinan.',
@@ -356,6 +365,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/himpunan-mahasiswa-hukum/ (synced 2026-12-04)
     'himakum' => [
+        'event_department' => 'HIMAKUM',
         'motto' => 'Libertas, Veritas, Justitia',
         'overview' => [
             'id' => 'Himpunan Mahasiswa Hukum (HIMAKUM) merupakan organisasi kemahasiswaan tingkat program studi yang mewadahi seluruh mahasiswa Hukum dalam mengembangkan potensi akademik maupun non-akademik. HIMAKUM berfokus pada penguatan keilmuan hukum, pengembangan intelektual, serta peningkatan kualitas sumber daya mahasiswa hukum yang kritis, berintegritas, dan berkeadilan.Organisasi ini berperan sebagai sarana aspirasi, komunikasi, dan koordinasi mahasiswa hukum dalam menjawab dinamika hukum dan sosial di tengah masyarakat. HIMAKUM juga menjadi wadah bagi mahasiswa untuk menyalurkan minat dan bakat di bidang kajian hukum, penulisan ilmiah, diskusi akademik, advokasi, serta pengabdian kepada masyarakat, guna membentuk calon sarjana hukum yang profesional dan berkarakter.',
@@ -397,6 +407,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/himpunan-mahasiswa-pendidikan-guru-sekolah-dasar-hima-pgsd/ (synced 2026-12-04)
     'hima-pgsd' => [
+        'event_department' => 'HIMAPGSD',
         'vision' => [
             'id' => [
                 '“Terwujudnya HIMA PGSD yang solid, inovatif, dan berdampak sebagai wadah pengembangan mahasiswa PGSD yang berkarakter dan berwawasan luas”',
@@ -431,6 +442,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/himpunan-mahasiswa-akuntansi-himaka/ (synced 2026-12-04)
     'himaka' => [
+        'event_department' => 'HIMAKA',
         'overview' => [
             'id' => 'Himpunan Mahasiswa Akuntansi Universitas Nusa Putra (HIMAKA UNP) merupakan organisasi kemahasiswaan yang dibentuk sebagai wadah aspirasi dan pengembangan mahasiswa Program Studi Akuntansi. HIMAKA UNP berperan dalam mendukung peningkatan kualitas keilmuan, kepemimpinan, dan karakter mahasiswa.',
             'en' => 'The Himpunan Mahasiswa Akuntansi Universitas Nusa Putra (Accounting Student Association of Nusa Putra University), or HIMAKA UNP, is a student organization that serves as a forum for the aspirations and development of students in the Accounting Study Program. HIMAKA UNP helps strengthen students\' academic knowledge, leadership, and character.',
@@ -467,6 +479,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/management-student-assocation/ (synced 2026-12-04)
     'msa' => [
+        'event_department' => 'MSA',
         'motto' => 'Kuantitas, Berkualitas, Tanpa batas',
         'overview' => [
             'id' => 'Management Student Association (MSA) Nusa Putra University sebagai wadah bagi mahasiswa Manajemen dalam peningkatan kualitas edukasi dan penalaran yang menjadikan pancasila sebagai asas dasar hidupnya. Management Student Association (MSA) Nusa Putra University didirikan pada tanggal 23 November 2018 yang bertempat di kampus Nusa Putra University, Management Student Association (MSA) Nusa Putra University mempunyai keinginan untuk melangkah sesuai dengan Tridharma Perguruan Tinggi dan Trilogi Nusa Putra University.',
@@ -504,6 +517,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/resimen-mahasiswa-satuan-universitas-nusa-putra/ (synced 2026-12-04)
     'menwa' => [
+        'event_department' => 'UKM-MENWA',
         'motto' => 'Widya Castrena Dharma Siddha',
         'overview' => [
             'id' => 'Resimen Mahasiswa adalah dengan pendayagunaan potensi dan kekuatan juang sebagai perwujudan hak dan kewajiban serta kehormatan dalam pembelaan Negara secara bertanggung jawab untuk meningkatkan harkat dan martabat bangsa dan negara Indonesia.',
@@ -540,6 +554,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/ganas/ (synced 2026-12-04)
     'ganas' => [
+        'event_department' => 'UKM-GANAS',
         'motto' => '“Bersatu Kita Kuat, Bersama Kita Hebat”',
         'overview' => [
             'id' => 'UKMK GANAS berfungsi sebagai wadah bagi anggotanya untuk memperdalam pengetahuan dan meningkatkan keilmuan di bidang narkoba dan HIV AIDS. Selain itu, organisasi ini juga menjadi sarana penggerak generasi muda dalam menumbuhkan kesadaran dan kepedulian terhadap bahaya narkoba serta pentingnya menjaga kesehatan diri dan lingkungan. Dengan semangat kolaborasi dan kepedulian sosial, UKMK GANAS bertekad menjadi pelopor gerakan mahasiswa yang peduli terhadap masa depan bangsa yang sehat dan bebas dari narkoba serta HIV AIDS.',
@@ -579,6 +594,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/jurnalis-nuansa/ (synced 2026-12-04)
     'jurnalis-nuansa' => [
+        'event_department' => 'UKM-NUANSA',
         'motto' => 'The Power Of Writing: Satu Tulisan, Sejuta Perubahan',
         'overview' => [
             'id' => 'Jurnalis News Update Nusa Putra atau lebih dikenal dengan nama Jurnalis Nuansa merupakan salah satu Unit Kegiatan Mahasiswa Khusus (UKMK) yang berfokus pada bidang jurnalistik, publikasi, dan pengembangan media komunikasi kampus. Organisasi ini berperan sebagai wadah bagi mahasiswa untuk menyalurkan minat dan potensi di dunia tulis-menulis, fotografi, desain, serta produksi konten media digital.',
@@ -616,6 +632,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/volunteer-tanggap-bencana/ (synced 2026-12-04)
     'vtb' => [
+        'event_department' => 'UKM-VTB',
         'motto' => 'Tangguh, Tanggap, Berani',
         'overview' => [
             'id' => 'VTB Universitas Nusa Putra adalah organisasi kemahasiswaan yang mewadahi mahasiswa berjiwa sosial tinggi dan peduli terhadap sesama, khususnya dalam bidang kerelawanan dan penanggulangan bencana. Nama VTB merupakan singkatan dari Volunteer, Tanggap, dan Bencana yang menggambarkan semangat sukarela, kesiapsiagaan, serta fokus pada isu kebencanaan. Organisasi ini bertujuan menjadi relawan kampus yang profesional, tangguh, dan humanis melalui berbagai kegiatan seperti aksi sosial, edukasi mitigasi bencana, penggalangan dan penyaluran donasi, serta keterlibatan langsung di lokasi bencana. Anggota VTB berasal dari berbagai program studi dan dibina melalui pelatihan kerelawanan, manajemen bencana, dan penguatan soft skill agar menjadi generasi muda yang berintegritas, empatik, dan siap mengabdi bagi masyarakat. Pada tanggal 20 Oktober 2016, Volunteer Tanggap Bencana Universitas Nusa Putra (VTB UNSP) resmi didirikan di Sukabumi oleh sekelompok mahasiswa yang memiliki kepedulian besar terhadap isu sosial dan kebencanaan di lingkungan sekitar kampus maupun masyarakat luas. Gagasan pendirian organisasi ini dipelopori oleh Ajis Mubarok yang kemudian mendapat dukungan kuat dari sahabatnya, Farhan (Obet), serta teman-teman lain yang semuanya merupakan mahasiswa angkatan 2015. Mereka melihat bahwa mahasiswa tidak cukup hanya berperan sebagai pencari ilmu di ruang kelas, tetapi juga harus hadir di tengah masyarakat sebagai agen perubahan yang peka, peduli, dan siap membantu ketika terjadi permasalahan sosial maupun bencana. Selain menumbuhkan kepedulian, VTB UNSP juga berupaya membentuk karakter mahasiswa yang tangguh, sigap, dan bertanggung jawab. Berbagai kegiatan pelatihan, edukasi kebencanaan, dan aksi sosial dirancang agar mahasiswa terbiasa bekerja sama, mampu mengambil keputusan cepat di lapangan, serta memiliki kepekaan terhadap kebutuhan korban atau masyarakat yang terdampak.',
@@ -656,6 +673,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/ghc/ (synced 2026-12-04)
     'ghc' => [
+        'event_department' => 'UKM-GHC',
         'motto' => 'Bersatu untuk menciptakan harmoni yang indah',
         'overview' => [
             'id' => 'Genusian Harmony Choir (disingkat GHC) adalah sebuah unit kegiatan mahasiswa (UKM) di Universitas Nusa Putra yang bergerak di bidang seni vokal dan paduan suara. UKM ini menjadi wadah bagi mahasiswa-mahasiswi yang memiliki minat dan bakat bernyanyi, terutama dalam kolaborasi suara atau choir, serta ingin mengembangkan kemampuan musikal, teknik vokal, dan kerja tim di lingkungan kampus.',
@@ -689,6 +707,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/lembaga-dakwah-kampus-ar-rasyid/ (synced 2026-12-04)
     'ldk' => [
+        'event_department' => 'UKM-LDK',
         'motto' => 'Aktif, Positif, Produktif.',
         'overview' => [
             'id' => 'LDK Ar-Rasyid merupakan lembaga dakwah yang berstatus sebagai Unit Kegiatan Mahasiswa (UKM) di Universitas Nusa Putra. LDK Ar-Rasyid didirikan pada tanggal 27 Oktober 2020. Nama Ar-Rasyid diambil dari salah satu Asmaul Husna yang memiliki makna cerdas.',
@@ -724,6 +743,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/nusa-putra-basketball/ (synced 2026-12-04)
     'basketball' => [
+        'event_department' => 'UKM-BASKET',
         'work_plan' => [
             ['name' => ['id' => 'Latihan Rutin', 'en' => 'Regular Training'], 'timeline' => ['id' => 'Februari 2026', 'en' => 'February 2026'], 'status' => ['id' => '—', 'en' => '—']],
             ['name' => ['id' => 'Friendly Match', 'en' => 'Friendly Match'], 'timeline' => ['id' => '2 Bulan 1 Kali', 'en' => 'Once Every 2 Months'], 'status' => ['id' => '—', 'en' => '—']],
@@ -735,6 +755,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/rudal-fc/ (synced 2026-12-04)
     'rudal-fc' => [
+        'event_department' => 'UKM-RUDAL',
         'work_plan' => [
             ['name' => ['id' => 'Summer Rain Camp (SRC)', 'en' => 'Summer Rain Camp (SRC)'], 'timeline' => ['id' => 'November - Desember', 'en' => 'November - December'], 'status' => ['id' => '—', 'en' => '—']],
             ['name' => ['id' => 'Liga Siswa', 'en' => 'Liga Siswa (Student League)'], 'timeline' => ['id' => 'Februari - Maret 2025', 'en' => 'February - March 2025'], 'status' => ['id' => '—', 'en' => '—']],
@@ -746,6 +767,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/lingkung-seni-mahasiswa/ (synced 2026-12-04)
     'lisensi' => [
+        'event_department' => 'UKM-LISENSI',
         'motto' => 'BERSATU DALAM INSPIRASI BERKARYA DALAM PERBEDAAN',
         'overview' => [
             'id' => 'UKM Lingkung Seni Mahasiswa (LISENSI) adalah wadah pengembangan bakat dan minat anggota, serta sebagai ajang kreatifitas untuk menggali potensi seni mahasiswa UNIVERSITAS NUSA PUTRA',
@@ -785,6 +807,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/karate/ (synced 2026-12-04)
     'karate' => [
+        'event_department' => 'UKM-KARATE',
         'overview' => [
             'id' => 'UKMK Karate merupakan wadah pengembangan minat serta bakat mahasiswa di bidang seni bela diri karate',
             'en' => 'UKMK Karate is a platform for developing students\' interests and talents in the martial art of karate.',
@@ -821,6 +844,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/pencak-silat/ (synced 2026-12-04)
     'pencak-silat' => [
+        'event_department' => 'UKM-SILAT',
         'motto' => 'Bisa ! Bisa! Juara!',
         'overview' => [
             'id' => 'UKM Pencak Silat ini secara resmi dibentuk pada tahun 2021 oleh KKA bersama rekan-rekan mahasiswa angkatan 2020 sebagai perintis. Kehadiran UKM ini diharapkan dapat menjadi sarana pengembangan potensi mahasiswa secara optimal, memperkuat pembinaan kegiatan kemahasiswaan, serta berkontribusi dalam menciptakan lingkungan kampus yang aktif, produktif, dan berdaya saing.',
@@ -860,6 +884,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/nusa-putra-pecinta-alam-nusapala/ (synced 2026-12-04)
     'nusapala' => [
+        'event_department' => 'UKM-NUSAPALA',
         'motto' => 'NUSAPA!! RIMBA NUSA!! SALAM RIMBA!! LESTARI!!',
         'overview' => [
             'id' => 'Organisasi pencinta alam Universitas Nusa Putra bernama Mahasiswa Pencinta Alam “NUSAPALA” diambil dari nama (NUSA) NUSA PUTRA (PALA) PECINTA ALAM. Organisasi ini didirikan di Universitas Nusa Putra Sukabumi pada tanggal 5 Mei 2014.',
@@ -899,6 +924,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/english-club/ (synced 2026-12-04)
     'english-club' => [
+        'event_department' => 'UKM-ENGLISH',
         'motto' => 'Learning by Doing',
         'overview' => [
             'id' => 'English Club merupakan organisasi kemahasiswaan yang berfokus pada pengembangan kemampuan berbahasa Inggris mahasiswa. Organisasi ini hadir sebagai ruang aman bagi mahasiswa untuk belajar, berlatih, dan mengekspresikan diri dalam bahasa Inggris tanpa rasa takut akan kesalahan, sehingga setiap anggota dapat bertumbuh secara bertahap sesuai dengan kapasitasnya masing-masing.',
@@ -936,6 +962,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/nusa-putra-badminton-club/ (synced 2026-12-04)
     'nbc' => [
+        'event_department' => 'UKM-NBC',
         'motto' => 'Smash The Limit',
         'overview' => [
             'id' => 'Nusa Putra Badminton Club (NBC) merupakan Unit Kegiatan Mahasiswa (UKM) di Universitas Nusa Putra yang bergerak di bidang olahraga, khususnya cabang bulutangkis. Didirikan pada 2 November 2020, NBC berada di bawah naungan Universitas Nusa Putra dan menjadi wadah resmi bagi mahasiswa yang memiliki minat dan bakat dalam olahraga badminton, baik untuk pengembangan kemampuan dasar maupun peningkatan prestasi. Berlandaskan asas musyawarah dan kekeluargaan, Nusa Putra Badminton Club berperan dalam membina kemampuan teknis, menumbuhkan sportivitas, serta mempererat silaturahmi antar mahasiswa. Melalui program latihan, pembinaan, dan kegiatan kompetitif, NBC berkomitmen mendukung pengembangan potensi non-akademik mahasiswa serta berkontribusi dalam membawa nama baik Universitas Nusa Putra.',
@@ -977,6 +1004,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/persatuan-mahasiswa-kristen-katolik/ (synced 2026-12-04)
     'pmkk' => [
+        'event_department' => 'UKM-PMKK',
         'overview' => [
             'id' => 'Persekutuan Mahasiswa Kristen dan Katolik Universitas Nusa Putra merupakan organisasi kemahasiswaan yang menjadi wadah persekutuan dan pembinaan rohani mahasiswa Kristen dan Katolik di lingkungan Universitas Nusa Putra. PMKK hadir sebagai komunitas yang berlandaskan kasih Kristus, tempat mahasiswa bertumbuh dalam iman, karakter, dan kepedulian terhadap sesama. Dengan mengusung tagline “It’s Sweet to Serve the Lord”, PMKK mengajak setiap anggota untuk melayani Tuhan dengan sukacita dan tanggung jawab, serta menghidupi nilai-nilai Kristiani dalam kehidupan akademik dan sosial. Melalui berbagai kegiatan rohani, pemuridan, dan kebersamaan, PMKK mendorong mahasiswa untuk menjadi pribadi yang takut akan Tuhan dan membawa dampak positif bagi lingkungan kampus dan masyarakat.',
             'en' => 'The Christian and Catholic Student Fellowship of Nusa Putra University (Persekutuan Mahasiswa Kristen dan Katolik, PMKK) is a student organization that serves as a forum for fellowship and spiritual development for Christian and Catholic students at Nusa Putra University. PMKK is a community grounded in the love of Christ, where students grow in faith, character, and care for others. Under the tagline “It’s Sweet to Serve the Lord”, PMKK encourages every member to serve the Lord with joy and responsibility and to live out Christian values in their academic and social lives. Through a range of spiritual activities, discipleship, and fellowship, PMKK encourages students to become God-fearing individuals who make a positive impact on the campus and the wider community.',
@@ -1015,6 +1043,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/restex/ (synced 2026-12-04)
     'restex' => [
+        'event_department' => 'UKM-RESTEX',
         'motto' => 'Where Ideas Become Reality',
         'overview' => [
             'id' => 'RESTEX (Rekayasa Teknologi) adalah Unit Kegiatan Mahasiswa Universitas Nusa Putra Yang Bergerak Di Bidang Teknologi Seperti Riset, Inovasi, dan Pengembangan Teknologi Modern.',
@@ -1054,6 +1083,7 @@ return [
 
     // Source: https://saac.nusaputra.ac.id/pramuka (synced 2026-12-04)
     'pramuka' => [
+        'event_department' => 'UKM-PRAMUKA',
         'motto' => '"Satu hati, Satu jiwa, Satu racana"',
         'overview' => [
             'id' => 'Racana Universitas Nusa Putra merupakan salah satu Unit Kegiatan Mahasiswa (UKM) yang bergerak di bidang kepramukaan dan pengembangan karakter mahasiswa. Racana berperan sebagai wadah pelatihan generasi muda yang berlandaskan nilai-nilai Tri Satya dan Dasa Dharma Pramuka, dengan fokus pada pembentukan kepemimpinan, kedisiplinan, kemandirian, serta kepedulian sosial. Melalui berbagai kegiatan seperti pelatihan, pengabdian masyarakat, penjelajahan alam, dan aksi kemanusiaan, Racana Universitas Nusa Putra mendorong anggotanya untuk menjadi pribadi yang tangguh, bertanggung jawab, dan berkontribusi aktif bagi kampus maupun masyarakat luas.',

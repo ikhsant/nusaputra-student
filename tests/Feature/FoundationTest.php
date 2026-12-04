@@ -218,7 +218,7 @@ class FoundationTest extends TestCase
         ])->all();
 
         Http::fake([
-            '*/api/v1/events*category=scau*' => Http::response([
+            '*/api/v1/events*department=SCAU*' => Http::response([
                 'data' => $scauEvents,
             ], 200),
             '*/api/v1/events*' => Http::response([
@@ -497,6 +497,57 @@ class FoundationTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Business Incubation &amp; Venture Programs', false)
             ->assertSee('EU Scope of Work');
+    }
+
+    public function test_event_api_filters_by_department_not_category(): void
+    {
+        config(['portals.event' => 'https://event.nusaputra.ac.id']);
+
+        Http::fake(function ($request) {
+            $department = (string) ($request['department'] ?? '');
+
+            $titles = [
+                'SCAU' => 'Agenda SCAU Departemen',
+                'HME' => 'Agenda HME Departemen',
+                'UKM-MENWA' => 'Agenda MENWA Departemen',
+            ];
+
+            if (isset($titles[$department]) && ! isset($request['category'])) {
+                return Http::response(['data' => [[
+                    'id' => crc32($department),
+                    'title' => $titles[$department],
+                    'url' => 'https://event.nusaputra.ac.id/events/'.strtolower($department),
+                    'event_date' => '2026-12-20',
+                    'event_date_formatted' => '20 Des 2026',
+                    'location' => 'Universitas Nusa Putra',
+                    'is_upcoming' => true,
+                ]]], 200);
+            }
+
+            return Http::response(['data' => []], 200);
+        });
+
+        $this->get('/id')->assertStatus(200)->assertSee('Agenda SCAU Departemen');
+        $this->get('/id/events')->assertStatus(200)->assertSee('Agenda SCAU Departemen');
+        $this->get('/id/units/scau')->assertStatus(200)->assertSee('Agenda SCAU Departemen');
+
+        $this->get('/id/ormawa/hme')
+            ->assertStatus(200)
+            ->assertSee('Agenda HME Departemen')
+            ->assertDontSee('Agenda MENWA Departemen');
+
+        $this->get('/id/ormawa/menwa')
+            ->assertStatus(200)
+            ->assertSee('Agenda MENWA Departemen')
+            ->assertDontSee('Agenda HME Departemen');
+
+        $this->get('/id/events?ormawa=menwa')
+            ->assertStatus(200)
+            ->assertSee('Agenda MENWA Departemen')
+            ->assertDontSee('Agenda SCAU Departemen');
+
+        Http::assertNotSent(fn ($request) => str_contains($request->url(), '/api/v1/events')
+            && isset($request['category']));
     }
 
     public function test_ormawa_detail_page_renders_hme_and_404_for_unknown_slug(): void
