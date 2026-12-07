@@ -67,7 +67,13 @@
                         <dd class="mt-1"><a href="mailto:{{ $page['email'] }}" class="text-brand-maroon font-semibold hover:underline">{{ $page['email'] }}</a></dd>
                         <dd><a href="mailto:{{ $page['admission_email'] }}" class="text-brand-maroon font-semibold hover:underline">{{ $page['admission_email'] }}</a></dd>
                     </div>
-                    <div class="rounded-2xl bg-white border border-border-hairline p-5 sm:col-span-2">
+                    <div class="rounded-2xl bg-white border border-border-hairline p-5">
+                        <dt class="text-xs font-bold uppercase tracking-wider text-brand-gold">{{ $page['labels']['phone'] }}</dt>
+                        @foreach($page['phones'] as $phone)
+                            <dd class="mt-1"><a href="tel:{{ preg_replace('/[^0-9+]/', '', explode(' (', $phone)[0]) }}" class="text-brand-maroon font-semibold hover:underline">{{ $phone }}</a></dd>
+                        @endforeach
+                    </div>
+                    <div class="rounded-2xl bg-white border border-border-hairline p-5">
                         <dt class="text-xs font-bold uppercase tracking-wider text-brand-gold">{{ $page['labels']['hours'] }}</dt>
                         <dd class="mt-1 text-slate-700">{{ $page['hours'] }}</dd>
                     </div>
@@ -75,18 +81,14 @@
             </div>
 
             <div id="locations" class="space-y-4 scroll-mt-28">
-                <h2 class="text-2xl sm:text-3xl font-serif font-black text-slate-900">{{ $page['locations_title'] }}</h2>
-                <ul class="space-y-3">
-                    @foreach($page['locations'] as $loc)
-                        <li class="flex items-start gap-3 rounded-2xl bg-white border border-border-hairline p-4">
-                            <span class="mt-1 h-3 w-3 flex-none rounded-full bg-brand-maroon"></span>
-                            <div>
-                                <p class="font-bold text-slate-900">{{ $loc['name'] }}</p>
-                                <p class="text-sm text-slate-600">{{ $page['address'] }}</p>
-                            </div>
-                        </li>
-                    @endforeach
-                </ul>
+                <h2 class="text-2xl sm:text-3xl font-serif font-black text-slate-900">{{ $page['location_title'] }}</h2>
+                <div class="flex items-start gap-3 rounded-2xl bg-white border border-border-hairline p-4">
+                    <span class="mt-1 h-3 w-3 flex-none rounded-full bg-brand-maroon"></span>
+                    <div>
+                        <p class="font-bold text-slate-900">{{ $page['campus_name'] }}</p>
+                        <p class="text-sm text-slate-600">{{ $page['address'] }}</p>
+                    </div>
+                </div>
                 <a href="{{ $page['maps'] }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-brand-maroon px-6 py-3 text-xs font-bold uppercase tracking-wider text-brand-maroon hover:bg-brand-maroon hover:text-white transition-colors">
                     {{ $page['labels']['map'] }} <span aria-hidden="true">↗</span>
                 </a>

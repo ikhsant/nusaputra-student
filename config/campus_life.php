@@ -45,26 +45,26 @@ return [
             'quality' => [
                 [
                     'title' => 'Terakreditasi',
-                    'text' => 'Seluruh program studi di Universitas Nusa Putra telah terakreditasi oleh lembaga akreditasi nasional (BAN PT) maupun internasional (AQAS – EQAR Jerman).',
+                    'text' => 'Universitas Nusa Putra meraih Akreditasi Institusi Unggul dari BAN-PT. Program studi klaster Bisnis & Humaniora (Hukum, Manajemen, Akuntansi), Teknik (Mesin, Elektro, Sipil), serta Komputer & Desain (Informatika, Sistem Informasi, DKV) juga terakreditasi internasional oleh AQAS, Jerman.',
                 ],
                 [
                     'title' => 'Hubungan yang Baik',
                     'text' => 'Kami memiliki banyak kerja sama dengan mitra strategis dari seluruh dunia. Kerja sama yang kami kembangkan berfokus pada pengembangan akademik, peningkatan inovasi, pelaksanaan proyek penelitian bersama, pertukaran mahasiswa, serta kegiatan lain yang bermanfaat bagi kedua belah pihak.',
                 ],
                 [
-                    'title' => 'Bersertifikat ISO',
-                    'text' => 'Sertifikasi ISO membuktikan bahwa universitas kami telah memenuhi persyaratan terkait standar proses mutu sebagaimana ditetapkan oleh International Standards Organization (ISO).',
+                    'title' => 'Bersertifikat ISO 21001:2018',
+                    'text' => 'Universitas Nusa Putra telah menerapkan sistem manajemen organisasi pendidikan berstandar internasional ISO 21001:2018, tersertifikasi oleh PT Sucofindo (terakreditasi KAN) dengan nomor sertifikat EOMS 00003.',
                 ],
             ],
             'lecturers_title' => 'Diajar oleh Dosen Profesional dari Dalam dan Luar Negeri',
             'lecturers' => 'Kami memiliki dosen-dosen yang profesional di bidangnya, baik dari dalam maupun luar negeri. Mereka tidak hanya ahli dalam bidang pembelajaran, tetapi juga aktif melakukan penelitian sesuai dengan isu-isu terkini. Dosen kami akan dengan senang hati menerima pesan Anda untuk berdiskusi mengenai topik penelitian yang menarik sesuai dengan keahlian mereka.',
             'stats' => [
                 [
-                    'value' => 'Top 20',
-                    'label' => 'Universitas Terbaik di Jawa Barat, Indonesia',
+                    'value' => 'Unggul',
+                    'label' => 'Akreditasi Institusi BAN-PT',
                 ],
                 [
-                    'value' => '55+',
+                    'value' => '80+',
                     'label' => 'Negara Asal Mahasiswa',
                 ],
                 [
@@ -95,7 +95,7 @@ return [
             'home_cards' => [
                 [
                     'title' => 'Lakukan Apa yang Anda Sukai',
-                    'text' => 'Pilih dari lebih dari 100 klub dan organisasi mahasiswa untuk menciptakan Pengalaman NPU Anda yang luar biasa.',
+                    'text' => 'Pilih dari lebih dari 50 unit kegiatan dan organisasi mahasiswa untuk menciptakan Pengalaman NPU Anda yang luar biasa.',
                     'image' => 'card-do-what-you-love',
                     'link' => 'scau',
                 ],
@@ -131,22 +131,21 @@ return [
             'community_eyebrow' => 'Bangga Menjadi Bagian dari',
             'community_title' => 'Komunitas Genusian',
             'community_text' => 'GENUSIAN adalah sebutan bagi seluruh sivitas akademika Universitas Nusa Putra, yang berarti "Generasi Nusa Putra Brilian" (generasi Nusa Putra yang berilmu dan beriman). GENUSIAN juga berarti asal mula. Dalam kaitannya dengan Universitas Nusa Putra, GENUSIAN bermakna asal mula ilmu pengetahuan atau dapat pula melambangkan asal mula kesuksesan.',
-            'community_stats_intro' => 'Banggalah menjadi bagian dari lebih dari:',
+            'community_stats_intro' => 'Bangga menjadi bagian dari komunitas dengan:',
             'stats' => [
                 [
-                    'value' => '10,000',
-                    'label' => 'Mahasiswa Aktif',
+                    'value' => '80+',
+                    'label' => 'Negara Asal Mahasiswa',
                 ],
                 [
-                    'value' => '300',
-                    'label' => 'Mahasiswa Internasional',
+                    'value' => '50+',
+                    'label' => 'Unit Kegiatan Mahasiswa',
                 ],
                 [
-                    'value' => '400',
-                    'label' => 'Dosen',
+                    'value' => '234+',
+                    'label' => 'Dosen Peneliti',
                 ],
             ],
-            'testimonials_title' => 'Kata Mahasiswa Kami',
         ],
         'explore' => [
             'title' => 'Jelajahi NPU',
@@ -203,8 +202,8 @@ return [
                 ],
                 [
                     'date' => 'Januari 2007',
-                    'title' => 'STIT Nusa Putra',
-                    'text' => 'Yayasan mulai mengelola perguruan tinggi dengan mendirikan Sekolah Tinggi Teknologi Nusa Putra (STIT Nusa Putra).',
+                    'title' => 'STT Nusa Putra',
+                    'text' => 'Yayasan mulai mengelola perguruan tinggi dengan mendirikan Sekolah Tinggi Teknologi Nusa Putra (STT Nusa Putra).',
                 ],
                 [
                     'date' => 'Januari 2008',
@@ -241,25 +240,6 @@ return [
         'stories' => [
             'title' => 'Genusian Stories',
             'subtitle' => 'Kisah kehidupan kampus komunitas Genusian, langsung dari Nusa Putra Media.',
-            'testimonials_title' => 'Testimoni',
-            'testimonials_intro' => 'Kami memiliki program-program unggulan yang membantu mahasiswa dari seluruh dunia meraih tujuan mereka. Simak pengalaman yang dibagikan oleh para mahasiswa terdahulu.',
-            'testimonials' => [
-                [
-                    'name' => 'Jane',
-                    'image' => 'testimonial-jane',
-                    'text' => 'Pengalaman yang sangat berharga dapat datang ke Indonesia sekaligus menjalani magang di Universitas Nusa Putra. Saya dapat mengenal budaya pendidikan di sana dan juga budayanya.',
-                ],
-                [
-                    'name' => 'Celline',
-                    'image' => 'testimonial-celline',
-                    'text' => 'Saya merekomendasikan Universitas Nusa Putra kepada semua orang, dan saya harap teman-teman dapat merasakan budaya di Universitas Nusa Putra.',
-                ],
-                [
-                    'name' => 'Bastian',
-                    'image' => 'testimonial-bastian',
-                    'text' => 'Saya merekomendasikan Universitas Nusa Putra kepada semua orang, dan saya harap teman-teman dapat merasakan budaya di Universitas Nusa Putra.',
-                ],
-            ],
             'articles_title' => 'Genusian Stories Terbaru',
         ],
         'faq' => [
@@ -270,38 +250,17 @@ return [
             'items' => [
                 [
                     'q' => 'Bagaimana cara mendaftar sebagai mahasiswa baru?',
+                    'text' => 'Pendaftaran dilakukan secara daring melalui portal PMB resmi di https://admission.nusaputra.ac.id dalam 4 tahap:',
                     'steps' => [
-                        'Pendaftar memilih jalur pendaftaran pada menu pemilihan program studi.',
-                        'Setelah memilih program studi, klik tombol daftar; Anda akan diarahkan ke halaman pendaftaran.',
-                        'Pendaftar mengisi data diri, data orang tua, asal sekolah, dan memilih program studi.',
-                        'Klik daftar.',
-                        'Lakukan pembayaran melalui Virtual Account Bank/Indomaret.',
-                        'Pendaftar melakukan login.',
-                        'Lengkapi biodata.',
-                        'Unggah berkas administrasi (persyaratan pendaftaran).',
-                        'Lakukan validasi data.',
-                        'Lihat jadwal seleksi.',
-                        'Cetak kartu ujian.',
-                        'Cetak bukti verifikasi (jika diperlukan).',
-                        'Lakukan daftar ulang (setelah lulus seleksi).',
+                        'Eksplorasi & persiapan: pilih fakultas dan program studi, pelajari biaya kuliah dan skema beasiswa, lalu siapkan dokumen (KTP, Kartu Keluarga, ijazah/SKL, rapor, NPSN & NISN, pas foto, nomor WhatsApp aktif, dan email).',
+                        'Pendaftaran daring: buat akun pendaftar sesuai jalur seleksi (Tes Masuk, Nilai Rapor, atau Kelas Eksekutif), selesaikan pembayaran biaya pendaftaran (jika ada), lengkapi biodata, dan unggah dokumen.',
+                        'Seleksi & pengumuman: ikuti tes seleksi atau penilaian portofolio sesuai jadwal; hasil diumumkan melalui dashboard PMB, WhatsApp, dan email resmi.',
+                        'Daftar ulang: selesaikan administrasi daftar ulang sebelum batas waktu gelombang, terima NIM, dan bersiap mengikuti program pengenalan kehidupan kampus Genusian.',
                     ],
                 ],
                 [
-                    'q' => 'Bagaimana cara melakukan daftar ulang?',
-                    'text' => 'Daftar ulang dapat dilakukan setelah dinyatakan LULUS tes seleksi.',
-                    'steps' => [
-                        'Bayar biaya daftar ulang melalui virtual account Bank/Indomaret.',
-                        'Bawa berkas daftar ulang yang diperlukan ke kampus Universitas Nusa Putra.',
-                        'Cetak Kartu Tanda Mahasiswa.',
-                    ],
-                ],
-                [
-                    'q' => 'Bagaimana cara membayar melalui virtual account bank atau Indomaret?',
-                    'text' => 'Nomor Virtual Account dikirimkan melalui email pendaftar.',
-                    'steps' => [
-                        'Virtual Account Bank: lakukan pembayaran melalui ATM/teller bank, masukkan nomor Virtual Account sebagai nomor rekening tujuan, lalu masukkan nominal yang harus dibayarkan.',
-                        'Virtual Account Indomaret: datangi gerai Indomaret terdekat, sampaikan kepada kasir bahwa Anda ingin membayar biaya kuliah atas nama Universitas Nusa Putra, berikan nomor virtual account, lalu bayar sesuai nominal yang harus dibayarkan.',
-                    ],
+                    'q' => 'Bagaimana cara melakukan daftar ulang dan pembayaran?',
+                    'text' => 'Daftar ulang dilakukan setelah dinyatakan LULUS seleksi dan sebelum batas waktu gelombang. Informasi tagihan dan cara pembayaran disampaikan melalui dashboard PMB dan email resmi pendaftar. Untuk konsultasi biaya dan pembayaran, hubungi pmb@nusaputra.ac.id.',
                 ],
                 [
                     'q' => 'Bagaimana jika nama sekolah saya tidak tersedia pada formulir pendaftaran daring?',
@@ -309,26 +268,16 @@ return [
                 ],
                 [
                     'q' => 'Bagaimana cara mengetahui NPSN sekolah?',
-                    'text' => 'Anda dapat mencarinya melalui laman data referensi Kementerian Pendidikan: http://reference.data.kemdikbud.go.id/index11.php',
+                    'text' => 'Anda dapat mencarinya melalui laman Data Referensi Pendidikan Kemendikdasmen: https://referensi.data.kemendikdasmen.go.id',
                 ],
             ],
             'admission_cta' => 'Kunjungi Portal Penerimaan Mahasiswa Baru',
-            'locations_title' => 'Lokasi Kami',
-            'locations' => [
-                [
-                    'name' => 'Nusa Putra University Building A',
-                ],
-                [
-                    'name' => 'Nusa Putra University Building B',
-                ],
-                [
-                    'name' => 'Nusa Putra University Auditorium',
-                ],
-            ],
-            'address' => 'Jl. Raya Cibolang No.21 Cisaat Sukabumi 43152, Indonesia',
+            'location_title' => 'Lokasi Kampus',
+            'campus_name' => 'Kampus Utama Universitas Nusa Putra',
+            'address' => 'Jl. Raya Cibolang No.21, Cibolang Kaler, Kec. Cisaat, Kabupaten Sukabumi, Jawa Barat 43152',
             'contact_title' => 'Kami Senang Mendengar dari Anda',
-            'contact_intro' => 'Silakan hubungi kami melalui telepon atau email, dan kami dengan senang hati akan membantu Anda.',
-            'hours' => 'Buka Senin hingga Minggu, pukul 07.00 – 18.00.',
+            'contact_intro' => 'Silakan hubungi kami melalui telepon, WhatsApp, atau email pada jam layanan, dan kami dengan senang hati akan membantu Anda.',
+            'hours' => 'Senin – Jumat, pukul 08.00 – 16.00 WIB.',
             'labels' => [
                 'address' => 'Alamat',
                 'email' => 'Email',
@@ -338,6 +287,7 @@ return [
             ],
             'email' => 'info@nusaputra.ac.id',
             'admission_email' => 'pmb@nusaputra.ac.id',
+            'phones' => ['+62 821-8888-9903', '+62 821-8888-9904 (WhatsApp)'],
             'maps' => 'https://www.google.com/maps/search/?api=1&query=Nusa+Putra+University+Sukabumi',
         ],
         'sukabumi' => [
@@ -352,7 +302,7 @@ return [
             'overview_title' => 'Menjelajahi Keindahan Sukabumi, Jawa Barat yang Memikat',
             'overview' => [
                 'Terletak di tengah bentang alam Jawa Barat yang hijau dan subur, Sukabumi merupakan permata tersembunyi yang menanti untuk dijelajahi. Kabupaten yang indah ini, dikelilingi pegunungan hijau, perkebunan teh, dan air terjun yang bertingkat, menawarkan perpaduan unik antara keindahan alam, kekayaan budaya, dan nilai sejarah.',
-                'Sukabumi terkenal dengan bentang alamnya yang menakjubkan, mulai dari perbukitan yang bergelombang, sawah terasering, hingga hutan yang lebat. Kabupaten ini menjadi surga bagi para pencinta alam sekaligus tempat pelarian yang tenang dari hiruk pikuk kehidupan perkotaan. Taman Nasional Gunung Gede Pangrango yang ikonis wajib dikunjungi, dengan jalur pendakian yang mengarah ke titik pandang panorama dan air terjun yang masih asri, termasuk Curug Cigamea yang megah.',
+                'Sukabumi terkenal dengan bentang alamnya yang menakjubkan, mulai dari perbukitan yang bergelombang, sawah terasering, hingga hutan yang lebat. Kabupaten ini menjadi surga bagi para pencinta alam sekaligus tempat pelarian yang tenang dari hiruk pikuk kehidupan perkotaan. Taman Nasional Gunung Gede Pangrango yang ikonis wajib dikunjungi, dengan jalur pendakian yang mengarah ke titik pandang panorama dan air terjun yang masih asri, termasuk Curug Cibeureum yang megah.',
             ],
             'overview_items' => [
                 [
@@ -361,7 +311,7 @@ return [
                 ],
                 [
                     'title' => 'Bentang Alam yang Memukau',
-                    'text' => 'Kabupaten ini terkenal dengan keindahan alamnya yang memukau. Taman Nasional Gunung Gede Pangrango menjadi destinasi utama bagi para pendaki dan pencinta alam. Curug Cigamea, Curug Sawer, dan Situ Gunung merupakan beberapa destinasi wisata alam populer di Sukabumi.',
+                    'text' => 'Kabupaten ini terkenal dengan keindahan alamnya yang memukau. Taman Nasional Gunung Gede Pangrango menjadi destinasi utama bagi para pendaki dan pencinta alam. Curug Sawer, Curug Cikaso, Situ Gunung, dan Geopark Ciletuh merupakan beberapa destinasi wisata alam populer di Sukabumi.',
                 ],
                 [
                     'title' => 'Perkebunan Teh',
@@ -390,7 +340,7 @@ return [
                         ],
                         [
                             'title' => 'Air Terjun yang Menyegarkan',
-                            'text' => 'Curug Cigamea dan Curug Sawer adalah dua air terjun memesona dengan aliran airnya yang menyegarkan. Berkunjung ke tempat ini akan membuat Anda terpukau oleh keindahan alam yang masih alami dan menakjubkan.',
+                            'text' => 'Curug Sawer dan Curug Cikaso adalah dua air terjun memesona dengan aliran airnya yang menyegarkan. Berkunjung ke tempat ini akan membuat Anda terpukau oleh keindahan alam yang masih alami dan menakjubkan.',
                         ],
                         [
                             'title' => 'Pesona Danau Situ Gunung',
@@ -420,7 +370,7 @@ return [
                         ],
                         [
                             'title' => 'Warisan Sejarah',
-                            'text' => 'Sukabumi menyimpan warisan sejarah yang kaya, tercermin dari arsitektur kolonial, candi kuno, dan situs-situs bersejarah. Setiap sudut kota memancarkan nuansa masa lalu yang menginspirasi.',
+                            'text' => 'Sukabumi menyimpan warisan sejarah yang kaya, tercermin dari arsitektur kolonial dan situs-situs bersejarah. Setiap sudut kota memancarkan nuansa masa lalu yang menginspirasi.',
                         ],
                     ],
                 ],
@@ -429,7 +379,7 @@ return [
                     'items' => [
                         [
                             'title' => 'Kuliner Khas Sukabumi',
-                            'text' => 'Perjalanan Anda belum lengkap tanpa mencicipi kuliner khas Sukabumi. Sate Maranggi, batagor, dan nasi liwet adalah beberapa sajian lezat yang wajib dicoba.',
+                            'text' => 'Perjalanan Anda belum lengkap tanpa mencicipi kuliner khas Sukabumi. Mochi Sukabumi, bandros, dan nasi liwet adalah beberapa sajian lezat yang wajib dicoba.',
                         ],
                         [
                             'title' => 'Petualangan Seru',
@@ -450,7 +400,7 @@ return [
                         ],
                         [
                             'title' => 'Air Terjun dan Danau yang Eksotis',
-                            'text' => 'Curug Cigamea dan Curug Sawer merupakan dua dari sekian banyak air terjun eksotis yang tersebar di sekitar kota. Gemuruh air yang jatuh menghadirkan nuansa alami, sementara Situ Gunung menawarkan kesempatan untuk menikmati danau alami yang indah.',
+                            'text' => 'Curug Sawer dan Curug Cikaso merupakan dua dari sekian banyak air terjun eksotis di wilayah Sukabumi. Gemuruh air yang jatuh menghadirkan nuansa alami, sementara Situ Gunung menawarkan kesempatan untuk menikmati danau alami yang indah.',
                         ],
                         [
                             'title' => 'Hamparan Perkebunan Teh yang Luas',
@@ -528,7 +478,7 @@ return [
                 ],
                 [
                     'title' => 'Akomodasi Mahasiswa',
-                    'text' => 'Jika Anda seorang mahasiswa, khususnya yang berkuliah di universitas setempat seperti Nusa Putra University Sukabumi, tersedia kemungkinan pilihan hunian di dalam kampus maupun di luar kampus yang berlokasi dekat. Silakan hubungi bagian layanan hunian universitas untuk informasi lebih lanjut.',
+                    'text' => 'Jika Anda seorang mahasiswa, khususnya yang berkuliah di universitas setempat seperti Nusa Putra University Sukabumi, tersedia banyak pilihan rumah kos dan kontrakan di sekitar kampus Cibolang, Cisaat. Untuk informasi lebih lanjut, hubungi info@nusaputra.ac.id.',
                 ],
                 [
                     'title' => 'Apartemen Sewa',
@@ -572,7 +522,7 @@ return [
             'home_cards' => [
                 [
                     'title' => 'Do What You Love',
-                    'text' => 'Pick and choose from over 100 student clubs and societies to create your own amazing NPU Experiences.',
+                    'text' => 'Pick and choose from over 50 student clubs and organizations to create your own amazing NPU Experiences.',
                     'image' => 'card-do-what-you-love',
                     'link' => 'scau',
                 ],
@@ -608,22 +558,21 @@ return [
             'community_eyebrow' => 'Proud to be a Member of',
             'community_title' => 'Genusian Community',
             'community_text' => 'GENUSIAN is the designation for all campus residents of Nusa Putra University, signifying "Generasi Nusa Putra Brilian" (the generation of Nusa Putra who are knowledgeable and faithful). GENUSIAN also means origin. In terms associated with Nusa Putra University, GENUSIAN means the origin of knowledge or can also represent the origin of success.',
-            'community_stats_intro' => 'Be proud to be a part of more than:',
+            'community_stats_intro' => 'Be proud to be part of a community with:',
             'stats' => [
                 [
-                    'value' => '10,000',
-                    'label' => 'Active Students',
+                    'value' => '80+',
+                    'label' => 'Student Origin Countries',
                 ],
                 [
-                    'value' => '300',
-                    'label' => 'International Students',
+                    'value' => '50+',
+                    'label' => 'Student Clubs',
                 ],
                 [
-                    'value' => '400',
-                    'label' => 'Lecturers',
+                    'value' => '234+',
+                    'label' => 'Faculty Researchers',
                 ],
             ],
-            'testimonials_title' => 'What Our Students Say',
         ],
         'study' => [
             'title' => 'Study at NPU',
@@ -646,26 +595,26 @@ return [
             'quality' => [
                 [
                     'title' => 'Accredited',
-                    'text' => 'All study programs at Nusa Putra University have been accredited by both national (BAN PT) and international accreditation institutions (AQAS – EQAR Germany).',
+                    'text' => 'Nusa Putra University holds Excellent (Unggul) institutional accreditation from BAN-PT. Study programs in the Business & Humanities (Law, Management, Accounting), Engineering (Mechanical, Electrical, Civil), and Computer & Design (Informatics, Information Systems, VCD) clusters are also internationally accredited by AQAS, Germany.',
                 ],
                 [
                     'title' => 'Good Relation',
                     'text' => 'We have many collaborations with our strategic partners from all over the world. The collaboration that we develop focuses on academic development, increasing innovation, carrying out joint research projects, student exchanges and other activities that benefit both parties.',
                 ],
                 [
-                    'title' => 'ISO Certified',
-                    'text' => 'ISO certification verifies that our university has met the requirements related to quality process standards as established by the International Standards Organization (ISO).',
+                    'title' => 'ISO 21001:2018 Certified',
+                    'text' => 'Nusa Putra University has implemented an educational organization management system meeting the international standard ISO 21001:2018, certified by PT Sucofindo (KAN-accredited) under certificate No. EOMS 00003.',
                 ],
             ],
             'lecturers_title' => 'Taught by Professional Lecturers from Home and Abroad',
             'lecturers' => 'We have lecturers who are professionals in their fields both from within and outside the country. They are not only experts in the field of learning but also actively carry out research according to the latest issues. Our lecturers will be happy to receive your messages to discuss interesting research topics according to their expertise.',
             'stats' => [
                 [
-                    'value' => 'Top 20',
-                    'label' => 'Best University in West Java, Indonesia',
+                    'value' => 'Unggul',
+                    'label' => 'BAN-PT Institutional Accreditation',
                 ],
                 [
-                    'value' => '55+',
+                    'value' => '80+',
                     'label' => 'Students\' Countries of Origin',
                 ],
                 [
@@ -733,8 +682,8 @@ return [
                 ],
                 [
                     'date' => 'January 2007',
-                    'title' => 'STIT Nusa Putra',
-                    'text' => 'The Foundation manages the College by establishing the Nusa Putra Technology College (STIT Nusa Putra).',
+                    'title' => 'STT Nusa Putra',
+                    'text' => 'The Foundation manages the College by establishing the Nusa Putra School of Technology (STT Nusa Putra).',
                 ],
                 [
                     'date' => 'January 2008',
@@ -780,7 +729,7 @@ return [
             'overview_title' => 'Discovering the Enchanting Beauty of Sukabumi, West Java',
             'overview' => [
                 'Nestled amidst the lush landscapes of West Java, Indonesia, Sukabumi stands as a hidden gem waiting to be explored. This picturesque regency, surrounded by verdant mountains, tea plantations, and cascading waterfalls, offers a unique blend of natural beauty, cultural richness, and historical significance.',
-                'Sukabumi is renowned for its stunning landscapes, featuring rolling hills, terraced rice fields, and dense forests. The regency is a haven for nature enthusiasts, providing a serene escape from the hustle and bustle of urban life. The iconic Mount Gede Pangrango National Park is a must-visit, offering hiking trails that lead to panoramic viewpoints and pristine waterfalls, including the majestic Curug Cigamea.',
+                'Sukabumi is renowned for its stunning landscapes, featuring rolling hills, terraced rice fields, and dense forests. The regency is a haven for nature enthusiasts, providing a serene escape from the hustle and bustle of urban life. The iconic Mount Gede Pangrango National Park is a must-visit, offering hiking trails that lead to panoramic viewpoints and pristine waterfalls, including the majestic Curug Cibeureum.',
             ],
             'overview_items' => [
                 [
@@ -789,7 +738,7 @@ return [
                 ],
                 [
                     'title' => 'Breathtaking Natural Landscapes',
-                    'text' => 'The regency is renowned for its breathtaking natural beauty. Mount Gede Pangrango National Park is a primary destination for hikers and nature lovers. Curug Cigamea, Curug Sawer, and Situ Gunung are some popular natural destinations in Sukabumi.',
+                    'text' => 'The regency is renowned for its breathtaking natural beauty. Mount Gede Pangrango National Park is a primary destination for hikers and nature lovers. Curug Sawer, Curug Cikaso, Situ Gunung, and Ciletuh Geopark are some popular natural destinations in Sukabumi.',
                 ],
                 [
                     'title' => 'Tea Plantations',
@@ -818,7 +767,7 @@ return [
                         ],
                         [
                             'title' => 'Refreshing Waterfalls',
-                            'text' => 'Curug Cigamea and Curug Sawer are two entrancing waterfalls with their refreshing cascades. A visit to these locations will leave you enthralled by the untouched and awe-inspiring beauty of nature.',
+                            'text' => 'Curug Sawer and Curug Cikaso are two entrancing waterfalls with their refreshing cascades. A visit to these locations will leave you enthralled by the untouched and awe-inspiring beauty of nature.',
                         ],
                         [
                             'title' => 'Charming Situ Gunung Lake',
@@ -848,7 +797,7 @@ return [
                         ],
                         [
                             'title' => 'Historical Heritage',
-                            'text' => 'Sukabumi holds a rich historical legacy, reflected in colonial architecture, ancient temples, and historical sites. Every corner of the city exudes an aura of the past that inspires.',
+                            'text' => 'Sukabumi holds a rich historical legacy, reflected in colonial architecture and historical sites. Every corner of the city exudes an aura of the past that inspires.',
                         ],
                     ],
                 ],
@@ -857,7 +806,7 @@ return [
                     'items' => [
                         [
                             'title' => 'Sukabumi\'s Culinary Delights',
-                            'text' => 'Your journey is incomplete without savoring Sukabumi\'s distinctive cuisine. Sate Maranggi, batagor, and nasi liwet are some culinary delights that must be sampled.',
+                            'text' => 'Your journey is incomplete without savoring Sukabumi\'s distinctive cuisine. Mochi Sukabumi, bandros, and nasi liwet are some culinary delights that must be sampled.',
                         ],
                         [
                             'title' => 'Adventurous Expeditions',
@@ -878,7 +827,7 @@ return [
                         ],
                         [
                             'title' => 'Exotic Waterfalls and Lakes',
-                            'text' => 'Curug Cigamea and Curug Sawer are two of the many exotic waterfalls scattered around the city. The thunderous sound of falling water provides a natural ambiance, while Situ Gunung offers the opportunity to enjoy a beautiful natural lake.',
+                            'text' => 'Curug Sawer and Curug Cikaso are two of the many exotic waterfalls across the Sukabumi region. The thunderous sound of falling water provides a natural ambiance, while Situ Gunung offers the opportunity to enjoy a beautiful natural lake.',
                         ],
                         [
                             'title' => 'Expansive Tea Plantations',
@@ -956,7 +905,7 @@ return [
                 ],
                 [
                     'title' => 'Student Accommodation',
-                    'text' => 'If you are a student, particularly attending a local university such as Nusa Putra University Sukabumi, there may be on-campus or nearby off-campus housing options available. Check with the university\'s housing office for more information.',
+                    'text' => 'If you are a student, particularly attending a local university such as Nusa Putra University Sukabumi, there are many boarding houses (kos) and rentals around the Cibolang, Cisaat campus. For more information, contact info@nusaputra.ac.id.',
                 ],
                 [
                     'title' => 'Rental Apartments',
@@ -972,25 +921,6 @@ return [
         'stories' => [
             'title' => 'Genusian Stories',
             'subtitle' => 'Campus life stories of the Genusian community, straight from Nusa Putra Media.',
-            'testimonials_title' => 'Testimonials',
-            'testimonials_intro' => 'We have great programs that help students from all over the world achieve their goals. Learn what past students have to say about their experience.',
-            'testimonials' => [
-                [
-                    'name' => 'Jane',
-                    'image' => 'testimonial-jane',
-                    'text' => 'Valuable experience can go to Indonesia and also do an internship at the University of Nusa Putra, I can get to know the culture of education there and also the culture.',
-                ],
-                [
-                    'name' => 'Celline',
-                    'image' => 'testimonial-celline',
-                    'text' => 'I recommend Nusa Putra University to everyone, and I hope you, friends, can experience the culture at Nusa Putra University.',
-                ],
-                [
-                    'name' => 'Bastian',
-                    'image' => 'testimonial-bastian',
-                    'text' => 'I recommend Nusa Putra University to everyone, and I hope you, friends, can experience the culture at Nusa Putra University.',
-                ],
-            ],
             'articles_title' => 'Latest Genusian Stories',
         ],
         'faq' => [
@@ -1001,38 +931,17 @@ return [
             'items' => [
                 [
                     'q' => 'How to register as a new student?',
+                    'text' => 'Registration is done online through the official admission portal at https://admission.nusaputra.ac.id in 4 stages:',
                     'steps' => [
-                        'Registrants choose the registration path in the course selection menu.',
-                        'Once you have chosen your course, click the register button; you will be directed to the registration page.',
-                        'Applicants fill in their identity, parental data, school origin and choose their major.',
-                        'Click register.',
-                        'Make payments through Bank / Indomaret Virtual Accounts.',
-                        'Registrant login.',
-                        'Complete the biodata.',
-                        'Upload administration files (registration requirements).',
-                        'Perform data validation.',
-                        'View the selection schedule.',
-                        'Print exam cards.',
-                        'Print verification evidence (if needed).',
-                        'Re-registration (after passing the selection).',
+                        'Exploration & preparation: choose your faculty and study program, review tuition fees and scholarship schemes, and prepare your documents (ID card, Family Card, diploma/SKL, report cards, NPSN & NISN, photo, active WhatsApp number, and email).',
+                        'Online application: create an applicant account for your admission track (Entrance Exam, Report Card Assessment, or Executive Class), complete the registration fee payment (if applicable), fill in your biodata, and upload your documents.',
+                        'Assessment & results: take the selection exam or portfolio evaluation as scheduled; results are published on your PMB dashboard, WhatsApp, and official email.',
+                        'Re-registration: complete your administrative re-registration before the batch deadline, receive your Student Identification Number (NIM), and get ready for the Genusian Campus Life Induction program.',
                     ],
                 ],
                 [
-                    'q' => 'How to re-register?',
-                    'text' => 'Re-registration can be done after being declared PASS the selection test.',
-                    'steps' => [
-                        'Pay the re-registration fee through a Bank / Indomaret virtual account.',
-                        'Bring the necessary re-registration files to the Nusa Putra University campus.',
-                        'Print the Student Identity Card.',
-                    ],
-                ],
-                [
-                    'q' => 'How do I pay through a bank virtual account or Indomaret?',
-                    'text' => 'The Virtual Account Number is sent via the registrant email.',
-                    'steps' => [
-                        'Bank Virtual Account: pay via ATM / bank teller, enter the Virtual Account number as the account number, then enter the amount to be paid.',
-                        'Indomaret Virtual Account: come to the nearest Indomaret, tell the cashier to pay the tuition fee on behalf of Nusa Putra University, provide the virtual account number, and pay according to the amount that must be paid.',
-                    ],
+                    'q' => 'How do I re-register and pay?',
+                    'text' => 'Re-registration is done after you are declared PASSED the selection and before the batch deadline. Billing details and payment instructions are sent via your PMB dashboard and official email. For tuition and payment consultation, contact pmb@nusaputra.ac.id.',
                 ],
                 [
                     'q' => 'What if my school name is not available in the online registration form?',
@@ -1040,26 +949,16 @@ return [
                 ],
                 [
                     'q' => 'How to find out the school\'s NPSN number?',
-                    'text' => 'You can search through the Ministry of Education reference data website: http://reference.data.kemdikbud.go.id/index11.php',
+                    'text' => 'You can search through the Ministry of Primary and Secondary Education reference data website: https://referensi.data.kemendikdasmen.go.id',
                 ],
             ],
             'admission_cta' => 'Visit Admission Portal',
-            'locations_title' => 'Our Locations',
-            'locations' => [
-                [
-                    'name' => 'Nusa Putra University Building A',
-                ],
-                [
-                    'name' => 'Nusa Putra University Building B',
-                ],
-                [
-                    'name' => 'Nusa Putra University Auditorium',
-                ],
-            ],
-            'address' => 'Jl. Raya Cibolang No.21 Cisaat Sukabumi 43152, Indonesia',
+            'location_title' => 'Campus Location',
+            'campus_name' => 'Nusa Putra University Main Campus',
+            'address' => 'Jl. Raya Cibolang No.21, Cibolang Kaler, Cisaat, Sukabumi, West Java 43152, Indonesia',
             'contact_title' => 'We Love to Hear From You',
-            'contact_intro' => 'Please call or email us and we will be happy to assist you.',
-            'hours' => 'Open Monday to Sunday, 07.00 – 18.00.',
+            'contact_intro' => 'Please call, WhatsApp, or email us during service hours and we will be happy to assist you.',
+            'hours' => 'Monday – Friday, 08:00 AM – 04:00 PM (GMT+7).',
             'labels' => [
                 'address' => 'Address',
                 'email' => 'Email',
@@ -1069,6 +968,7 @@ return [
             ],
             'email' => 'info@nusaputra.ac.id',
             'admission_email' => 'pmb@nusaputra.ac.id',
+            'phones' => ['+62 821-8888-9903', '+62 821-8888-9904 (WhatsApp)'],
             'maps' => 'https://www.google.com/maps/search/?api=1&query=Nusa+Putra+University+Sukabumi',
         ],
     ],

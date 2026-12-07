@@ -775,7 +775,7 @@ class FoundationTest extends TestCase
             '/explore-npu' => ['id' => 'LP2NSP', 'en' => 'Our History'],
             '/life-in-sukabumi' => ['id' => 'Bumi Serambi Madinah', 'en' => 'Sukabumi Accommodation'],
             '/stories' => ['id' => 'Genusian Stories Terbaru', 'en' => 'Latest Genusian Stories'],
-            '/faq-contact' => ['id' => 'pmb@nusaputra.ac.id', 'en' => 'How to re-register?'],
+            '/faq-contact' => ['id' => 'pmb@nusaputra.ac.id', 'en' => 'How do I re-register and pay?'],
         ];
 
         foreach ($pages as $path => $expect) {
@@ -784,8 +784,7 @@ class FoundationTest extends TestCase
                 $response->assertStatus(200)
                     ->assertSee($expect[$locale])
                     ->assertSee('/campus-life/faq-contact', false)
-                    ->assertDontSee('Lorem ipsum')
-                    ->assertDontSee('8888-9903');
+                    ->assertDontSee('Lorem ipsum');
             }
         }
 
@@ -866,5 +865,29 @@ class FoundationTest extends TestCase
 
         $this->get('/id/campus-life/stories/the-meaning-of-divine-love-in-the-nusa-putra-trilogy')->assertStatus(404);
         $this->assertNull(config('campus_life.articles'));
+    }
+
+    public function test_campus_life_content_matches_official_nusaputra_sources(): void
+    {
+        Http::fake(['*' => Http::response(['data' => []], 200)]);
+
+        $dummy = ['10,000', 'Top 20', '55+', 'STIT', 'Cigamea', 'Maranggi', 'Indomaret', 'kemdikbud.go.id',
+            'Building A', 'Gedung A', '07.00', 'Jane', 'Celline', 'Bastian', '100 klub', '100 student clubs', 'candi kuno', 'ancient temples'];
+
+        foreach (['id', 'en'] as $locale) {
+            $html = '';
+            foreach (['', '/study-at-npu', '/explore-npu', '/life-in-sukabumi', '/faq-contact'] as $path) {
+                $html .= $this->get("/{$locale}/campus-life{$path}")->assertStatus(200)->getContent();
+            }
+            foreach ($dummy as $text) {
+                $this->assertStringNotContainsString($text, $html, "{$locale}: {$text}");
+            }
+            foreach (['80+', '234+', 'ISO 21001:2018', 'EOMS 00003', 'AQAS', 'STT Nusa Putra', '+62 821-8888-9903', 'admission.nusaputra.ac.id', 'referensi.data.kemendikdasmen.go.id'] as $text) {
+                $this->assertStringContainsString($text, $html, "{$locale}: {$text}");
+            }
+        }
+
+        $this->get('/id/campus-life/faq-contact')->assertSee('Senin – Jumat, pukul 08.00 – 16.00 WIB.');
+        $this->get('/en/campus-life/faq-contact')->assertSee('Monday – Friday, 08:00 AM – 04:00 PM (GMT+7).');
     }
 }

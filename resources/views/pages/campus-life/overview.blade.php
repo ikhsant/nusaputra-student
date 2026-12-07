@@ -103,25 +103,4 @@
         </div>
     </section>
 
-    {{-- Testimonials teaser --}}
-    @php($stories = config('campus_life.'.app()->getLocale().'.stories'))
-    <section class="py-16 sm:py-20 bg-slate-50 border-t border-border-hairline">
-        <div class="{{ $wrap }} space-y-8">
-            <div class="flex flex-wrap items-end justify-between gap-4">
-                <h2 class="text-2xl sm:text-4xl font-serif font-black text-slate-900">{{ $page['testimonials_title'] }}</h2>
-                <a href="{{ route('campus-life.stories') }}" class="text-xs font-bold uppercase tracking-wider text-brand-maroon hover:underline">{{ $ui['explore_more'] }} →</a>
-            </div>
-            <div class="grid md:grid-cols-3 gap-6">
-                @foreach($stories['testimonials'] as $t)
-                    <figure class="rounded-3xl bg-white border border-border-hairline p-6 space-y-4">
-                        <blockquote class="text-sm text-slate-600 leading-relaxed italic">“{{ $t['text'] }}”</blockquote>
-                        <figcaption class="flex items-center gap-3">
-                            <img src="{{ asset('assets/img/campus-life/'.$t['image'].'.webp') }}" alt="{{ $t['name'] }}" loading="lazy" class="h-11 w-11 rounded-full object-cover">
-                            <span class="font-bold text-slate-900">{{ $t['name'] }}</span>
-                        </figcaption>
-                    </figure>
-                @endforeach
-            </div>
-        </div>
-    </section>
 @endsection
