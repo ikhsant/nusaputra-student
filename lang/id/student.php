@@ -38,6 +38,7 @@ return [
         'events' => 'Agenda Kampus',
     ],
     'nav' => [
+        'profile' => 'Profil',
         'home' => 'Beranda',
         'about' => 'Tentang Kami',
         'unit_center' => 'Unit Center',

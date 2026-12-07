@@ -38,6 +38,7 @@ return [
         'events' => 'Campus Events',
     ],
     'nav' => [
+        'profile' => 'Profile',
         'home' => 'Home',
         'about' => 'About Us',
         'unit_center' => 'Unit Center',

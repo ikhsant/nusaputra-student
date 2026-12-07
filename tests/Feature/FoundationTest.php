@@ -810,4 +810,28 @@ class FoundationTest extends TestCase
 
         $this->get('/id/campus-life/stories/tidak-ada')->assertStatus(404);
     }
+
+    public function test_simplified_main_menu_keeps_every_menu_and_submenu_link(): void
+    {
+        Http::fake(['*' => Http::response(['data' => []], 200)]);
+
+        $response = $this->get('/id')->assertStatus(200)
+            ->assertSee('Profil')
+            ->assertSee('Unit Center')
+            ->assertSee('Informasi')
+            ->assertSee('Campus Life');
+
+        $paths = [
+            '/id/about', '/id/attributes', '/id/guidelines',
+            '/id/units/scau', '/id/units/csu', '/id/units/aru', '/id/units/icu', '/id/units/scu', '/id/units/eu',
+            '/id/announcements', '/id/events', '/id/news',
+            '/id/campus-life', '/id/campus-life/study-at-npu', '/id/campus-life/explore-npu',
+            '/id/campus-life/life-in-sukabumi', '/id/campus-life/stories', '/id/campus-life/faq-contact',
+        ];
+
+        foreach ($paths as $path) {
+            // each link appears in both the desktop dropdown and the mobile accordion
+            $this->assertGreaterThanOrEqual(2, substr_count($response->getContent(), '"'.url($path).'"'), $path);
+        }
+    }
 }
