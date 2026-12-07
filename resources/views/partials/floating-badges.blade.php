@@ -54,7 +54,7 @@
                class="py-2 sm:py-2.5 md:py-3 first:pt-0.5 last:pb-0.5 flex items-center justify-center group/logo transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-maroon">
                 <img src="{{ asset('assets/logo/'.$item['img']) }}"
                      alt="{{ __('student.recognition.'.$item['key']) }}"
-                     class="w-14 h-9 sm:w-16 sm:h-11 md:w-20 md:h-12 object-contain drop-shadow-xs" loading="lazy" decoding="async">
+                     class="w-12 h-9 sm:w-[60px] sm:h-10 md:w-[72px] md:h-12 object-contain drop-shadow-xs" loading="lazy" decoding="async">
             </a>
         @endforeach
     </div>

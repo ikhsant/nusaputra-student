@@ -965,6 +965,6 @@ class FoundationTest extends TestCase
             ->assertSee("window.matchMedia('(min-width: 768px)')", false)
             ->assertDontSee('rounded-l-premium', false)
             ->assertDontSee('md:w-16 h-auto', false)
-            ->assertSee('w-14 h-9 sm:w-16 sm:h-11 md:w-20 md:h-12 object-contain', false);
+            ->assertSee('w-12 h-9 sm:w-[60px] sm:h-10 md:w-[72px] md:h-12 object-contain', false);
     }
 }
