@@ -764,4 +764,50 @@ class FoundationTest extends TestCase
         $this->assertSame('https://nusaputra.ac.id/news', SafeUrl::sanitize('https://nusaputra.ac.id/news'));
         $this->assertSame('/id/news', SafeUrl::sanitize('/id/news'));
     }
+
+    public function test_campus_life_pages_render_bilingual_without_template_placeholders(): void
+    {
+        Http::fake(['*' => Http::response(['data' => []], 200)]);
+
+        $pages = [
+            '' => ['id' => 'Rasakan Kehidupan Kampus di NPU', 'en' => 'Experience Campus Life at NPU'],
+            '/study-at-npu' => ['id' => 'Kuliah di NPU', 'en' => 'Study at NPU'],
+            '/explore-npu' => ['id' => 'LP2NSP', 'en' => 'Our History'],
+            '/life-in-sukabumi' => ['id' => 'Bumi Serambi Madinah', 'en' => 'Sukabumi Accommodation'],
+            '/stories' => ['id' => 'Slimani Laila', 'en' => 'Testimonials'],
+            '/faq-contact' => ['id' => 'pmb@nusaputra.ac.id', 'en' => 'How to re-register?'],
+        ];
+
+        foreach ($pages as $path => $expect) {
+            foreach (['id', 'en'] as $locale) {
+                $response = $this->get("/{$locale}/campus-life{$path}");
+                $response->assertStatus(200)
+                    ->assertSee($expect[$locale])
+                    ->assertSee('/campus-life/faq-contact', false)
+                    ->assertDontSee('Lorem ipsum')
+                    ->assertDontSee('8888-9903');
+            }
+        }
+
+        $this->get('/id')->assertSee('Campus Life')->assertSee('/id/campus-life/life-in-sukabumi', false);
+    }
+
+    public function test_all_campus_life_stories_render_and_unknown_slug_404s(): void
+    {
+        Http::fake(['*' => Http::response(['data' => []], 200)]);
+
+        $articles = config('campus_life.articles');
+        $this->assertCount(6, $articles);
+
+        foreach ($articles as $article) {
+            foreach (['id', 'en'] as $locale) {
+                $this->get("/{$locale}/campus-life/stories/{$article['slug']}")
+                    ->assertStatus(200)
+                    ->assertSee(e($article['title'][$locale]), false);
+            }
+            $this->assertFileExists(public_path('assets/img/campus-life/'.$article['image'].'.webp'));
+        }
+
+        $this->get('/id/campus-life/stories/tidak-ada')->assertStatus(404);
+    }
 }

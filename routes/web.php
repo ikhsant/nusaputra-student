@@ -4,6 +4,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\AnnouncementsController;
 use App\Http\Controllers\AruController;
 use App\Http\Controllers\AttributesController;
+use App\Http\Controllers\CampusLifeController;
 use App\Http\Controllers\CsuController;
 use App\Http\Controllers\EuController;
 use App\Http\Controllers\EventsController;
@@ -45,6 +46,17 @@ Route::prefix('{locale}')
         Route::get('/announcements', AnnouncementsController::class)->name('announcements');
         Route::get('/events', EventsController::class)->name('events');
         Route::get('/news', NewsController::class)->name('news');
+
+        // Campus Life (migrated from campuslife.nusaputra.ac.id)
+        Route::prefix('campus-life')->name('campus-life.')->controller(CampusLifeController::class)->group(function (): void {
+            Route::get('/', 'index')->name('index');
+            Route::get('/study-at-npu', 'study')->name('study');
+            Route::get('/explore-npu', 'explore')->name('explore');
+            Route::get('/life-in-sukabumi', 'sukabumi')->name('sukabumi');
+            Route::get('/stories', 'stories')->name('stories');
+            Route::get('/stories/{slug}', 'story')->where('slug', '[a-z0-9-]+')->name('story');
+            Route::get('/faq-contact', 'faq')->name('faq');
+        });
     });
 
 // Dynamic Robots.txt matching active environment domain
