@@ -954,4 +954,15 @@ class FoundationTest extends TestCase
             }
         }
     }
+
+    public function test_recognition_dock_is_collapsed_by_default_on_mobile(): void
+    {
+        Http::fake(['*' => Http::response(['data' => []], 200)]);
+
+        $this->get('/id/campus-life')->assertStatus(200)
+            ->assertSee('data-recognition-dock', false)
+            ->assertSee('max-md:translate-x-full', false)
+            ->assertSee("window.matchMedia('(min-width: 768px)')", false)
+            ->assertDontSee('rounded-l-premium', false);
+    }
 }
