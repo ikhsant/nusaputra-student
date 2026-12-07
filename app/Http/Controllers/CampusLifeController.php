@@ -13,9 +13,16 @@ use Illuminate\Http\Request;
  */
 class CampusLifeController extends Controller
 {
-    public function index(string $locale): View
+    /**
+     * Campus Life main page. The news section is fed by the Media API
+     * (category "campus-life"), 6 per page, paged on the portal side.
+     */
+    public function index(Request $request, MediaApiService $media, string $locale): View
     {
-        return $this->page('overview', $locale);
+        return $this->page('overview', $locale, [
+            'news' => $media->paginate($media->getCampusLifeNews(), 6, $request)->fragment('campus-news'),
+            'newsCategoryUrl' => portal_url('media', 'news?category='.MediaApiService::CAMPUS_LIFE_CATEGORY),
+        ]);
     }
 
     public function sukabumi(string $locale): View

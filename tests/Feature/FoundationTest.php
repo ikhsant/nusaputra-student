@@ -907,4 +907,35 @@ class FoundationTest extends TestCase
         $home = $this->get('/id')->getContent();
         $this->assertSame(2, preg_match_all('~<a href="'.preg_quote(url('/id/campus-life'), '~').'"[^>]*>\s*(<span>)?Campus Life~', $home));
     }
+
+    public function test_campus_life_page_shows_media_news_six_per_page(): void
+    {
+        $items = [];
+        for ($i = 1; $i <= 8; $i++) {
+            $items[] = [
+                'title' => "Kabar Kampus {$i}",
+                'url' => "https://media.nusaputra.ac.id/news/kabar-kampus-{$i}",
+                'excerpt' => 'Ringkasan kabar.',
+                'category' => 'Campus Life',
+                'image' => 'https://media.nusaputra.ac.id/storage/1/x.jpg',
+                'published_at_formatted' => '05 Des 2026',
+            ];
+        }
+        Http::fake(['*category=campus-life*' => Http::response(['data' => $items], 200), '*' => Http::response(['data' => []], 200)]);
+
+        $page1 = $this->get('/id/campus-life')->assertStatus(200)
+            ->assertSee('Berita Campus Life')
+            ->assertSee('data-source="media-api"', false)
+            ->assertSee('Kabar Kampus 1')->assertSee('Kabar Kampus 6')
+            ->assertDontSee('Kabar Kampus 7')
+            ->assertSee('page=2#campus-news', false)
+            ->getContent();
+        $this->assertStringNotContainsString('rounded-3xl', $page1);
+
+        $this->get('/id/campus-life?page=2')->assertStatus(200)
+            ->assertSee('Kabar Kampus 7')->assertSee('Kabar Kampus 8')
+            ->assertDontSee('Kabar Kampus 1<', false);
+
+        $this->get('/en/campus-life')->assertStatus(200)->assertSee('Campus Life News');
+    }
 }

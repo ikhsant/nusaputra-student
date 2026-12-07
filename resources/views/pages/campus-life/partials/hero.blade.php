@@ -34,7 +34,7 @@
 {{-- Compact sub-navigation across all Campus Life pages --}}
 <nav aria-label="{{ __('student.nav.campus_life') }}" class="bg-white border-b border-border-hairline">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 xl:px-[100px] 2xl:px-[160px]">
-        <div class="flex gap-1.5 overflow-x-auto py-3 text-xs font-bold uppercase tracking-wider whitespace-nowrap">
+        <div class="flex gap-8 overflow-x-auto text-[11px] font-bold uppercase tracking-[0.2em] whitespace-nowrap">
             @foreach([
                 'campus-life.index' => 'main',
                 'campus-life.sukabumi' => 'sukabumi',
@@ -44,7 +44,7 @@
                 @php($active = request()->routeIs($routeName))
                 <a href="{{ route($routeName) }}"
                    @if($active) aria-current="page" @endif
-                   class="px-3.5 py-2 rounded-full transition-colors {{ $active ? 'bg-brand-maroon text-white' : 'text-slate-600 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
+                   class="-mb-px py-4 border-b-2 transition-colors {{ $active ? 'border-brand-maroon text-brand-maroon' : 'border-transparent text-slate-500 hover:text-brand-maroon hover:border-brand-gold' }}">
                     {{ __('student.nav.campus_life_menu.'.$key) }}
                 </a>
             @endforeach

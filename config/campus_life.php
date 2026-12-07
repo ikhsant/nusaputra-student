@@ -14,6 +14,11 @@
 return [
     'id' => [
         'ui' => [
+            'news_kicker' => 'Kabar Kampus',
+            'news_title' => 'Berita Campus Life',
+            'news_intro' => 'Kabar terbaru kegiatan dan kehidupan kampus Genusian, langsung dari Nusa Putra Media.',
+            'news_empty' => 'Belum ada berita Campus Life saat ini.',
+            'values_kicker' => 'Nilai Luhur',
             'stories_empty' => 'Belum ada Genusian Stories saat ini. Kunjungi Nusa Putra Media untuk berita kampus terbaru.',
             'all_on_media' => 'Lihat semua di Nusa Putra Media',
             'eyebrow' => 'Kehidupan Kampus',
@@ -351,6 +356,11 @@ return [
     ],
     'en' => [
         'ui' => [
+            'news_kicker' => 'Campus News',
+            'news_title' => 'Campus Life News',
+            'news_intro' => 'The latest on Genusian activities and campus life, straight from Nusa Putra Media.',
+            'news_empty' => 'No Campus Life news at the moment.',
+            'values_kicker' => 'Core Values',
             'stories_empty' => 'No Genusian Stories available right now. Visit Nusa Putra Media for the latest campus news.',
             'all_on_media' => 'See all on Nusa Putra Media',
             'eyebrow' => 'Campus Life',
