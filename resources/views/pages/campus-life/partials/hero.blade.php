@@ -36,9 +36,7 @@
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 xl:px-[100px] 2xl:px-[160px]">
         <div class="flex gap-1.5 overflow-x-auto py-3 text-xs font-bold uppercase tracking-wider whitespace-nowrap">
             @foreach([
-                'campus-life.index' => 'overview',
-                'campus-life.study' => 'study',
-                'campus-life.explore' => 'explore',
+                'campus-life.index' => 'main',
                 'campus-life.sukabumi' => 'sukabumi',
                 'campus-life.stories' => 'stories',
                 'campus-life.faq' => 'faq',

@@ -50,8 +50,6 @@ Route::prefix('{locale}')
         // Campus Life (migrated from campuslife.nusaputra.ac.id)
         Route::prefix('campus-life')->name('campus-life.')->controller(CampusLifeController::class)->group(function (): void {
             Route::get('/', 'index')->name('index');
-            Route::get('/study-at-npu', 'study')->name('study');
-            Route::get('/explore-npu', 'explore')->name('explore');
             Route::get('/life-in-sukabumi', 'sukabumi')->name('sukabumi');
             Route::get('/stories', 'stories')->name('stories');
             Route::get('/faq-contact', 'faq')->name('faq');

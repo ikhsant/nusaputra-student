@@ -20,7 +20,7 @@
                 <div class="rounded-2xl border-l-4 border-brand-gold bg-slate-50 p-5">
                     <p class="font-serif text-lg font-bold text-brand-maroon leading-snug">{{ $page['diversity_title'] }}</p>
                 </div>
-                <a href="{{ route('campus-life.explore') }}" class="inline-flex items-center gap-2 rounded-full bg-brand-maroon px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-maroon/90 transition-colors">
+                <a href="{{ route('about') }}" class="inline-flex items-center gap-2 rounded-full bg-brand-maroon px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-maroon/90 transition-colors">
                     {{ $page['profile_cta'] }} <span aria-hidden="true">→</span>
                 </a>
             </div>
@@ -50,8 +50,8 @@
                 @foreach($page['home_cards'] as $card)
                     @php($href = match ($card['link']) {
                         'scau' => route('units.scau'),
-                        'study-at-npu' => route('campus-life.study'),
-                        default => route('campus-life.explore'),
+                        'admission' => 'https://admission.nusaputra.ac.id',
+                        default => route('about'),
                     })
                     <a href="{{ $href }}" class="group overflow-hidden rounded-3xl border border-border-hairline bg-white shadow-sm hover:shadow-xl transition-shadow">
                         <img src="{{ asset('assets/img/campus-life/'.$card['image'].'.webp') }}" alt="{{ $card['title'] }}" loading="lazy" class="h-56 w-full object-cover group-hover:scale-105 transition-transform duration-500">

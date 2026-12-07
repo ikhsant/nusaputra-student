@@ -24,59 +24,6 @@ return [
             'apply' => 'Daftar Sekarang',
             'original' => 'Artikel asli',
         ],
-        'study' => [
-            'title' => 'Kuliah di NPU',
-            'subtitle' => 'Sebuah masyarakat yang penuh pengertian.',
-            'intro_title' => 'Masyarakat yang Penuh Pengertian',
-            'intro' => 'Berada di lingkungan yang nyaman dengan komunitas yang sangat beragam, Nusa Putra menawarkan keunggulan baik untuk kegiatan akademik yang unggul maupun lingkungan hidup alami yang menyenangkan. Mencakup wilayah utara dan selatan Sukabumi, Nusa Putra juga memiliki suasana yang sangat ramah dan semangat kebersamaan yang hidup.',
-            'highlights' => [
-                [
-                    'title' => 'Program Unggulan',
-                    'text' => 'Dikenal memiliki banyak mahasiswa internasional dan program internasional yang unggul, Nusa Putra menawarkan prospek karier yang cerah dan menantang bagi para lulusannya.',
-                ],
-                [
-                    'title' => 'Alumni Sukses',
-                    'text' => 'Banyak lulusan kami menduduki posisi puncak di dunia usaha dan organisasi publik. Bergabung dengan Nusa Putra berarti memastikan Anda berada di garis depan pasar kerja yang kompetitif saat ini.',
-                ],
-            ],
-            'reputation_title' => 'Institusi Bereputasi',
-            'reputation' => 'Institusi ini telah lama menjaga reputasinya dalam menjalin hubungan yang inovatif dan proaktif dengan dunia industri dan layanan publik. Berbagai karya akademik dan kontribusi sosial yang dihasilkan oleh mahasiswa, lulusan, dan dosen Nusa Putra telah didedikasikan bagi masyarakat dan dunia industri untuk membantu mereka memperoleh manfaat ekonomi dan sosial secara maksimal. Tradisi saling percaya dan kerja sama ini telah dijalankan untuk mewujudkan visi institusi dalam pengabdian dan kerja sosial.',
-            'quality_title' => 'Kualitas Kami',
-            'quality' => [
-                [
-                    'title' => 'Terakreditasi',
-                    'text' => 'Universitas Nusa Putra meraih Akreditasi Institusi Unggul dari BAN-PT. Program studi klaster Bisnis & Humaniora (Hukum, Manajemen, Akuntansi), Teknik (Mesin, Elektro, Sipil), serta Komputer & Desain (Informatika, Sistem Informasi, DKV) juga terakreditasi internasional oleh AQAS, Jerman.',
-                ],
-                [
-                    'title' => 'Hubungan yang Baik',
-                    'text' => 'Kami memiliki banyak kerja sama dengan mitra strategis dari seluruh dunia. Kerja sama yang kami kembangkan berfokus pada pengembangan akademik, peningkatan inovasi, pelaksanaan proyek penelitian bersama, pertukaran mahasiswa, serta kegiatan lain yang bermanfaat bagi kedua belah pihak.',
-                ],
-                [
-                    'title' => 'Bersertifikat ISO 21001:2018',
-                    'text' => 'Universitas Nusa Putra telah menerapkan sistem manajemen organisasi pendidikan berstandar internasional ISO 21001:2018, tersertifikasi oleh PT Sucofindo (terakreditasi KAN) dengan nomor sertifikat EOMS 00003.',
-                ],
-            ],
-            'lecturers_title' => 'Diajar oleh Dosen Profesional dari Dalam dan Luar Negeri',
-            'lecturers' => 'Kami memiliki dosen-dosen yang profesional di bidangnya, baik dari dalam maupun luar negeri. Mereka tidak hanya ahli dalam bidang pembelajaran, tetapi juga aktif melakukan penelitian sesuai dengan isu-isu terkini. Dosen kami akan dengan senang hati menerima pesan Anda untuk berdiskusi mengenai topik penelitian yang menarik sesuai dengan keahlian mereka.',
-            'stats' => [
-                [
-                    'value' => 'Unggul',
-                    'label' => 'Akreditasi Institusi BAN-PT',
-                ],
-                [
-                    'value' => '80+',
-                    'label' => 'Negara Asal Mahasiswa',
-                ],
-                [
-                    'value' => '20+',
-                    'label' => 'Tahun Pengalaman',
-                ],
-            ],
-            'international_title' => 'Mulailah Pengalaman Internasional Anda',
-            'international' => 'Lingkungan kelas yang multikultural dan belajar bersama mahasiswa internasional dari berbagai negara sangat ideal bagi Anda yang menyukai tantangan dan mencari lebih dari sekadar kuliah.',
-            'class_title' => 'Bergabunglah dengan Kelas Internasional Kami',
-            'class' => 'Kelas internasional dilengkapi dengan berbagai kegiatan internasional yang semakin memperkaya pengalaman belajar mahasiswa. Kelas-kelas ini diajar oleh dosen profesional, baik dari dalam maupun luar negeri.',
-        ],
         'overview' => [
             'title' => 'Rasakan Kehidupan Kampus di NPU',
             'subtitle' => 'Selalu ada hal menarik di NPU, mulai dari suasana belajar hingga kehidupan sosial.',
@@ -103,13 +50,13 @@ return [
                     'title' => 'Membangun Masa Depan Anda',
                     'text' => 'Menjadi mahasiswa Universitas Nusa Putra berarti Anda mulai membangun masa depan Anda di tingkat global.',
                     'image' => 'card-build-your-future',
-                    'link' => 'study-at-npu',
+                    'link' => 'admission',
                 ],
                 [
                     'title' => 'NPU untuk Anda',
                     'text' => 'NPU adalah tempat di mana keberagaman dihargai dan setiap orang berhak menjadi lebih baik.',
                     'image' => 'card-npu-for-you',
-                    'link' => 'explore-npu',
+                    'link' => 'about',
                 ],
             ],
             'trilogy_intro' => 'Universitas Nusa Putra menjunjung tinggi nilai-nilai luhur yang sekaligus menjadi manifesto dalam mewujudkan visi dan misinya. Nilai-nilai ini disebut Trilogi Nusa Putra, yang harus dijunjung tinggi dan menjadi bagian tak terpisahkan dari kehidupan seluruh sivitas Nusa Putra.',
@@ -144,96 +91,6 @@ return [
                 [
                     'value' => '234+',
                     'label' => 'Dosen Peneliti',
-                ],
-            ],
-        ],
-        'explore' => [
-            'title' => 'Jelajahi NPU',
-            'subtitle' => 'Temukan keluarga kedua Anda di NPU.',
-            'intro_title' => 'Temukan Keluarga Kedua Anda di NPU',
-            'intro' => 'Kami adalah komunitas akademisi berwawasan global yang memiliki visi untuk menciptakan nilai bagi masyarakat dan para pemangku kepentingan. Tujuan kami adalah membangun masyarakat yang berlandaskan kepercayaan dan sikap saling menghormati. Kami mengajak Anda untuk bergabung bersama kami dalam membangun masa depan Anda dengan merasakan dan berbagi nilai pendidikan multikultural.',
-            'pillars' => [
-                [
-                    'title' => 'Akademik',
-                    'text' => 'Temukan program studi yang tepat dan lihat apa yang membuat studi bersama kami berbeda.',
-                    'link' => 'academic',
-                ],
-                [
-                    'title' => 'Riset',
-                    'text' => 'Temukan riset unggulan, sumber daya, pakar, dan fasilitas.',
-                    'link' => 'research',
-                ],
-                [
-                    'title' => 'Informasi',
-                    'text' => 'Dapatkan informasi tentang Universitas Nusa Putra.',
-                    'link' => 'main',
-                ],
-                [
-                    'title' => 'Acara',
-                    'text' => 'Terhubung dengan komunitas Anda melalui acara virtual maupun tatap muka.',
-                    'link' => 'events',
-                ],
-            ],
-            'generation_title' => 'Generasi Nusa Putra yang Berilmu dan Beriman',
-            'generation' => 'Kami adalah komunitas akademisi berwawasan global. Tujuan kami adalah mencetak insan yang cerdas, kreatif, inovatif, dan religius serta tangguh demi masa depan dunia yang lebih baik.',
-            'quote' => 'Universitas Nusa Putra didirikan sebagai buah dari idealisme yang diwujudkan melalui perjuangan moral yang nyata dan berkesinambungan untuk menyempurnakan akhlak menuju masyarakat madani, yang tercermin dalam Cinta kepada Tuhan, Cinta kepada Orang Tua, dan Cinta kepada Sesama.',
-            'vision_title' => 'Visi Kami',
-            'vision' => 'Menjadi institusi pendidikan nasional yang unggul pada tahun 2030 dan menjadi universitas kelas dunia pada tahun 2045 di bidang ilmu pengetahuan, teknologi, dan kemasyarakatan yang tangguh sebagai ujung tombak dalam menghasilkan sumber daya manusia yang cerdas, kreatif, inovatif, dan religius.',
-            'mission_title' => 'Misi Kami',
-            'mission' => [
-                'Memajukan ilmu pengetahuan dan teknologi melalui pendidikan dan pembelajaran yang unggul dan berkualitas tinggi.',
-                'Memajukan ilmu pengetahuan dan teknologi melalui kajian, penelitian, publikasi, serta paten hasil penelitian yang unggul dan berkualitas tinggi.',
-                'Memajukan ilmu pengetahuan dan teknologi yang mampu memberikan jawaban yang unggul dan berkualitas tinggi atas berbagai permasalahan dan tantangan masyarakat.',
-                'Mengembangkan organisasi yang kuat dan inovatif dengan memanfaatkan potensi sumber daya secara optimal sehingga mampu berkontribusi dalam mencerdaskan kehidupan bangsa.',
-                'Mendorong tumbuhnya penguasaan ilmu pengetahuan dan teknologi di Indonesia guna mewujudkan kemandirian bangsa.',
-            ],
-            'history_title' => 'Sejarah Kami',
-            'history_intro' => 'Bagaimana semuanya bermula.',
-            'history' => [
-                [
-                    'date' => 'Agustus 2002',
-                    'title' => 'LP2NSP',
-                    'text' => 'Mendirikan LP2NSP (Lembaga Pendidikan dan Pelatihan Nusa Putra), sebuah lembaga kursus komputer dan warung internet.',
-                ],
-                [
-                    'date' => 'Maret 2004',
-                    'title' => 'LPI NSP',
-                    'text' => 'Pendirian Yayasan Nusa Putra, yang kemudian diikuti dengan pendirian Lembaga Pendidikan Informatika Nusa Putra (LPI NSP).',
-                ],
-                [
-                    'date' => 'Januari 2007',
-                    'title' => 'STT Nusa Putra',
-                    'text' => 'Yayasan mulai mengelola perguruan tinggi dengan mendirikan Sekolah Tinggi Teknologi Nusa Putra (STT Nusa Putra).',
-                ],
-                [
-                    'date' => 'Januari 2008',
-                    'title' => 'SMK Plus Nusa Putra',
-                    'text' => 'Yayasan mendirikan Sekolah Menengah Kejuruan: SMK Plus Nusa Putra.',
-                ],
-                [
-                    'date' => 'Maret 2015',
-                    'title' => 'SMK Eka Nusa Putra',
-                    'text' => 'Yayasan mendirikan Sekolah Menengah Kejuruan: SMK Eka Nusa Putra.',
-                ],
-                [
-                    'date' => 'Januari 2018',
-                    'title' => 'Universitas Nusa Putra',
-                    'text' => 'Pendirian Universitas Nusa Putra.',
-                ],
-                [
-                    'date' => 'Maret 2019',
-                    'title' => 'Program Magister Ilmu Komputer',
-                    'text' => 'Pembukaan Program Magister Ilmu Komputer.',
-                ],
-                [
-                    'date' => 'Januari 2020',
-                    'title' => 'Kelas Internasional',
-                    'text' => 'Pembukaan Kelas Internasional.',
-                ],
-                [
-                    'date' => 'Januari 2022',
-                    'title' => 'Program Doktor Ilmu Komputer dan Akreditasi Internasional',
-                    'text' => 'Pembukaan Program Doktor Ilmu Komputer dan perolehan Akreditasi Internasional.',
                 ],
             ],
         ],
@@ -530,13 +387,13 @@ return [
                     'title' => 'Building Your Future',
                     'text' => 'Becoming a student at Nusa Putra University means you are starting to build your future at a global level.',
                     'image' => 'card-build-your-future',
-                    'link' => 'study-at-npu',
+                    'link' => 'admission',
                 ],
                 [
                     'title' => 'NPU is For You',
                     'text' => 'NPU is a place where diversity is valued and everyone has the right to be better.',
                     'image' => 'card-npu-for-you',
-                    'link' => 'explore-npu',
+                    'link' => 'about',
                 ],
             ],
             'trilogy_intro' => 'Nusa Putra University upholds noble values that also serve as a manifesto in its pursuit of its vision and mission. These values are referred to as Nusa Putra Trilogy which must be held in high regard and become an integral part of the lives of all members of the Nusa Putra community.',
@@ -571,149 +428,6 @@ return [
                 [
                     'value' => '234+',
                     'label' => 'Faculty Researchers',
-                ],
-            ],
-        ],
-        'study' => [
-            'title' => 'Study at NPU',
-            'subtitle' => 'A society where there is understanding.',
-            'intro_title' => 'Society Where There is Understanding',
-            'intro' => 'Being in a comfortable environment with a highly diverse community, Nusa Putra offers advantages for both outstanding academic activities and pleasant natural living environment. Encompassing areas both north and south of Sukabumi, Nusa Putra also boasts a very friendly atmosphere and a vibrant community spirit.',
-            'highlights' => [
-                [
-                    'title' => 'Excellent Programs',
-                    'text' => 'Known for having many International students and excellent international programs, Nusa Putra offers great and challenging career prospects to its graduates.',
-                ],
-                [
-                    'title' => 'Successful Alumni',
-                    'text' => 'Many of our graduates hold top positions in businesses and public organizations. Joining Nusa Putra means ensuring that you are at the forefront of the current competitive job market.',
-                ],
-            ],
-            'reputation_title' => 'Reputable Institution',
-            'reputation' => 'This institution has long been maintaining its reputation for innovative and proactive relationship with industries and the public services. Various academic works and social contributions produced by Nusa Putra\'s students, graduates, and faculty members have been dedicated to the community and industrial world to help them derive maximum economic and social benefits. This tradition of mutual trust and cooperation has been carried out to fulfill the institution\'s vision of dedication and social work.',
-            'quality_title' => 'Our Quality',
-            'quality' => [
-                [
-                    'title' => 'Accredited',
-                    'text' => 'Nusa Putra University holds Excellent (Unggul) institutional accreditation from BAN-PT. Study programs in the Business & Humanities (Law, Management, Accounting), Engineering (Mechanical, Electrical, Civil), and Computer & Design (Informatics, Information Systems, VCD) clusters are also internationally accredited by AQAS, Germany.',
-                ],
-                [
-                    'title' => 'Good Relation',
-                    'text' => 'We have many collaborations with our strategic partners from all over the world. The collaboration that we develop focuses on academic development, increasing innovation, carrying out joint research projects, student exchanges and other activities that benefit both parties.',
-                ],
-                [
-                    'title' => 'ISO 21001:2018 Certified',
-                    'text' => 'Nusa Putra University has implemented an educational organization management system meeting the international standard ISO 21001:2018, certified by PT Sucofindo (KAN-accredited) under certificate No. EOMS 00003.',
-                ],
-            ],
-            'lecturers_title' => 'Taught by Professional Lecturers from Home and Abroad',
-            'lecturers' => 'We have lecturers who are professionals in their fields both from within and outside the country. They are not only experts in the field of learning but also actively carry out research according to the latest issues. Our lecturers will be happy to receive your messages to discuss interesting research topics according to their expertise.',
-            'stats' => [
-                [
-                    'value' => 'Unggul',
-                    'label' => 'BAN-PT Institutional Accreditation',
-                ],
-                [
-                    'value' => '80+',
-                    'label' => 'Students\' Countries of Origin',
-                ],
-                [
-                    'value' => '20+',
-                    'label' => 'Years of Experience',
-                ],
-            ],
-            'international_title' => 'Begin Your International Experiences',
-            'international' => 'A multicultural classroom environment and learning alongside international students from various countries are ideal for those who enjoy challenges and seek more than just studying.',
-            'class_title' => 'Join Our International Class',
-            'class' => 'International classes are complemented by various international activities that further enrich students\' learning experiences. These classes are taught by professional lecturers, both from within and outside the country.',
-        ],
-        'explore' => [
-            'title' => 'Explore NPU',
-            'subtitle' => 'Find your second family in NPU.',
-            'intro_title' => 'Find Your Second Family in NPU',
-            'intro' => 'We are a community of globally thinking scholars with a vision of creating value for the community and stakeholders. Our goal is to build a society based on trust and mutual respect. We invite you to join us in building your future through experiencing and sharing the multicultural educational value.',
-            'pillars' => [
-                [
-                    'title' => 'Academic',
-                    'text' => 'Find the right course and see what makes studying with us different.',
-                    'link' => 'academic',
-                ],
-                [
-                    'title' => 'Research',
-                    'text' => 'Discover outstanding research, resources, experts and facilities.',
-                    'link' => 'research',
-                ],
-                [
-                    'title' => 'Information',
-                    'text' => 'Get information about Nusa Putra University.',
-                    'link' => 'main',
-                ],
-                [
-                    'title' => 'Events',
-                    'text' => 'Connect with your community through virtual and in-person events.',
-                    'link' => 'events',
-                ],
-            ],
-            'generation_title' => 'The Generation of Nusa Putra with Knowledge and Faith',
-            'generation' => 'We are a community of global thinking scholars. Our goal is to create intelligent, creative, innovative and religious people who are strong for a better future of the world.',
-            'quote' => 'Nusa Putra University was founded as the result of Idealism which translated with concrete moral struggle continuously to perfect the morals towards the civil society, which translated into Divine Love, Parental Love and love for each other.',
-            'vision_title' => 'Our Vision',
-            'vision' => 'To become a superior National educational institution in 2030 and to become a world class University in 2045 for science, technology and society which is tough as the spearhead to produce human resources who are smart, creative, innovative and religious.',
-            'mission_title' => 'Our Mission',
-            'mission' => [
-                'Advancing science and technology through superior and high quality education, teaching and learning.',
-                'Advancing science and technology, through high quality and superior study, research, publication and patenting and research results.',
-                'Advancing science and technology, which is able to provide superior and high quality answers to the problems and challenges of society.',
-                'Developing a strong and innovative organization by optimally utilizing potential resources so that it can contribute in educating the life of the nation.',
-                'Encouraging the growth of mastery of science and technology in Indonesia to create national independence.',
-            ],
-            'history_title' => 'Our History',
-            'history_intro' => 'How it all started.',
-            'history' => [
-                [
-                    'date' => 'August 2002',
-                    'title' => 'LP2NSP',
-                    'text' => 'Established LP2NSP (Nusa Putra Education and Training Institute), an Institute for Computer Courses and Internet Cafes.',
-                ],
-                [
-                    'date' => 'March 2004',
-                    'title' => 'LPI NSP',
-                    'text' => 'The establishment of the Nusa Putra Foundation, which was followed by the establishment of the Nusa Putra Informatics Education Institute (LPI NSP).',
-                ],
-                [
-                    'date' => 'January 2007',
-                    'title' => 'STT Nusa Putra',
-                    'text' => 'The Foundation manages the College by establishing the Nusa Putra School of Technology (STT Nusa Putra).',
-                ],
-                [
-                    'date' => 'January 2008',
-                    'title' => 'SMK Plus Nusa Putra',
-                    'text' => 'The Foundation establishes a Vocational High School: SMK Plus Nusa Putra.',
-                ],
-                [
-                    'date' => 'March 2015',
-                    'title' => 'SMK Eka Nusa Putra',
-                    'text' => 'The Foundation establishes a Vocational High School: SMK Eka Nusa Putra.',
-                ],
-                [
-                    'date' => 'January 2018',
-                    'title' => 'Nusa Putra University',
-                    'text' => 'Established Nusa Putra University.',
-                ],
-                [
-                    'date' => 'March 2019',
-                    'title' => 'Computer Science Postgraduate Program',
-                    'text' => 'Opening of the Computer Science Postgraduate Program.',
-                ],
-                [
-                    'date' => 'January 2020',
-                    'title' => 'International Class',
-                    'text' => 'Opening of the International Class.',
-                ],
-                [
-                    'date' => 'January 2022',
-                    'title' => 'Doctoral Program in Computer Science and International Accreditation',
-                    'text' => 'Opening of the Doctoral Program in Computer Science and International Accreditation.',
                 ],
             ],
         ],

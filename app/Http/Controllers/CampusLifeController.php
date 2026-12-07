@@ -18,16 +18,6 @@ class CampusLifeController extends Controller
         return $this->page('overview', $locale);
     }
 
-    public function study(string $locale): View
-    {
-        return $this->page('study', $locale);
-    }
-
-    public function explore(string $locale): View
-    {
-        return $this->page('explore', $locale);
-    }
-
     public function sukabumi(string $locale): View
     {
         return $this->page('sukabumi', $locale);

@@ -771,8 +771,6 @@ class FoundationTest extends TestCase
 
         $pages = [
             '' => ['id' => 'Rasakan Kehidupan Kampus di NPU', 'en' => 'Experience Campus Life at NPU'],
-            '/study-at-npu' => ['id' => 'Kuliah di NPU', 'en' => 'Study at NPU'],
-            '/explore-npu' => ['id' => 'LP2NSP', 'en' => 'Our History'],
             '/life-in-sukabumi' => ['id' => 'Bumi Serambi Madinah', 'en' => 'Sukabumi Accommodation'],
             '/stories' => ['id' => 'Genusian Stories Terbaru', 'en' => 'Latest Genusian Stories'],
             '/faq-contact' => ['id' => 'pmb@nusaputra.ac.id', 'en' => 'How do I re-register and pay?'],
@@ -805,7 +803,7 @@ class FoundationTest extends TestCase
             '/id/about', '/id/attributes', '/id/guidelines',
             '/id/units/scau', '/id/units/csu', '/id/units/aru', '/id/units/icu', '/id/units/scu', '/id/units/eu',
             '/id/announcements', '/id/events', '/id/news',
-            '/id/campus-life', '/id/campus-life/study-at-npu', '/id/campus-life/explore-npu',
+            '/id/campus-life',
             '/id/campus-life/life-in-sukabumi', '/id/campus-life/stories', '/id/campus-life/faq-contact',
         ];
 
@@ -876,18 +874,37 @@ class FoundationTest extends TestCase
 
         foreach (['id', 'en'] as $locale) {
             $html = '';
-            foreach (['', '/study-at-npu', '/explore-npu', '/life-in-sukabumi', '/faq-contact'] as $path) {
+            foreach (['', '/life-in-sukabumi', '/faq-contact'] as $path) {
                 $html .= $this->get("/{$locale}/campus-life{$path}")->assertStatus(200)->getContent();
             }
             foreach ($dummy as $text) {
                 $this->assertStringNotContainsString($text, $html, "{$locale}: {$text}");
             }
-            foreach (['80+', '234+', 'ISO 21001:2018', 'EOMS 00003', 'AQAS', 'STT Nusa Putra', '+62 821-8888-9903', 'admission.nusaputra.ac.id', 'referensi.data.kemendikdasmen.go.id'] as $text) {
+            foreach (['80+', '234+', 'ISO 21001:2018', '+62 821-8888-9903', 'admission.nusaputra.ac.id', 'referensi.data.kemendikdasmen.go.id'] as $text) {
                 $this->assertStringContainsString($text, $html, "{$locale}: {$text}");
             }
         }
 
         $this->get('/id/campus-life/faq-contact')->assertSee('Senin – Jumat, pukul 08.00 – 16.00 WIB.');
         $this->get('/en/campus-life/faq-contact')->assertSee('Monday – Friday, 08:00 AM – 04:00 PM (GMT+7).');
+    }
+
+    public function test_campus_life_main_menu_links_to_overview_and_removed_pages_404(): void
+    {
+        Http::fake(['*' => Http::response(['data' => []], 200)]);
+
+        foreach (['id', 'en'] as $locale) {
+            $html = $this->get("/{$locale}/campus-life")->assertStatus(200)->getContent();
+            $this->assertStringNotContainsString('Ikhtisar', $html);
+            $this->assertStringNotContainsString('Overview', $html);
+            $this->assertStringNotContainsString('study-at-npu', $html);
+            $this->assertStringNotContainsString('explore-npu', $html);
+            $this->get("/{$locale}/campus-life/study-at-npu")->assertNotFound();
+            $this->get("/{$locale}/campus-life/explore-npu")->assertNotFound();
+        }
+
+        // main "Campus Life" menu itself is the link to the Campus Life page (desktop + mobile)
+        $home = $this->get('/id')->getContent();
+        $this->assertSame(2, preg_match_all('~<a href="'.preg_quote(url('/id/campus-life'), '~').'"[^>]*>\s*(<span>)?Campus Life~', $home));
     }
 }

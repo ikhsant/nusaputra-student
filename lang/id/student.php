@@ -60,9 +60,7 @@ return [
         ],
         'campus_life' => 'Campus Life',
         'campus_life_menu' => [
-            'overview' => 'Ikhtisar Campus Life',
-            'study' => 'Studi di NPU',
-            'explore' => 'Jelajahi NPU & Sejarah',
+            'main' => 'Campus Life',
             'sukabumi' => 'Hidup di Sukabumi',
             'stories' => 'Genusian Stories',
             'faq' => 'FAQ & Kontak',

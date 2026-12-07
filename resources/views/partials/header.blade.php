@@ -218,23 +218,14 @@
 
                     <!-- campus dropdown -->
                     <div class="relative group/campus h-full flex items-center">
-                        <button type="button" aria-haspopup="true" class="inline-flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider transition-colors py-7 focus:outline-none {{ request()->routeIs('campus-life.index','campus-life.study','campus-life.explore','campus-life.sukabumi','campus-life.stories','campus-life.faq') ? 'text-brand-maroon font-black border-b-2 border-brand-maroon' : 'text-slate-700 hover:text-brand-maroon' }}">
+                        <a href="{{ route('campus-life.index') }}" aria-haspopup="true" class="inline-flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider transition-colors py-7 focus:outline-none {{ request()->routeIs('campus-life.*') ? 'text-brand-maroon font-black border-b-2 border-brand-maroon' : 'text-slate-700 hover:text-brand-maroon' }}">
                             <span>{{ __('student.nav.campus_life') }}</span>
                             <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover/campus:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
-                        </button>
+                        </a>
 
                         <div class="absolute top-full right-0 w-64 bg-white text-dark-text shadow-xl rounded-b-2xl border border-slate-100 p-2.5 opacity-0 invisible translate-y-2 group-hover/campus:opacity-100 group-hover/campus:visible group-hover/campus:translate-y-0 group-focus-within/campus:opacity-100 group-focus-within/campus:visible group-focus-within/campus:translate-y-0 transition-all duration-200 pointer-events-none group-hover/campus:pointer-events-auto group-focus-within/campus:pointer-events-auto">
-                            <a href="{{ route('campus-life.index') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('campus-life.index') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
-                                {{ __('student.nav.campus_life_menu.overview') }}
-                            </a>
-                            <a href="{{ route('campus-life.study') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('campus-life.study') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
-                                {{ __('student.nav.campus_life_menu.study') }}
-                            </a>
-                            <a href="{{ route('campus-life.explore') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('campus-life.explore') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
-                                {{ __('student.nav.campus_life_menu.explore') }}
-                            </a>
                             <a href="{{ route('campus-life.sukabumi') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('campus-life.sukabumi') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
                                 {{ __('student.nav.campus_life_menu.sukabumi') }}
                             </a>
@@ -348,15 +339,12 @@
                         <a href="{{ route('news') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('news') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.info_menu.news') }}</a>
                     </div>
                 </details>
-                <details class="group rounded-xl" @if(request()->routeIs('campus-life.index','campus-life.study','campus-life.explore','campus-life.sukabumi','campus-life.stories','campus-life.faq')) open @endif>
-                    <summary class="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('campus-life.index','campus-life.study','campus-life.explore','campus-life.sukabumi','campus-life.stories','campus-life.faq') ? 'text-brand-gold' : 'text-white' }}">
-                        <span>{{ __('student.nav.campus_life') }}</span>
+                <details class="group rounded-xl" @if(request()->routeIs('campus-life.*')) open @endif>
+                    <summary class="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('campus-life.*') ? 'text-brand-gold' : 'text-white' }}">
+                        <a href="{{ route('campus-life.index') }}" @click="mobileDrawerOpen = false" class="flex-1">{{ __('student.nav.campus_life') }}</a>
                         <svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </summary>
                     <div class="mt-1 ml-3 pl-2 border-l border-white/15 space-y-0.5">
-                        <a href="{{ route('campus-life.index') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('campus-life.index') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.campus_life_menu.overview') }}</a>
-                        <a href="{{ route('campus-life.study') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('campus-life.study') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.campus_life_menu.study') }}</a>
-                        <a href="{{ route('campus-life.explore') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('campus-life.explore') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.campus_life_menu.explore') }}</a>
                         <a href="{{ route('campus-life.sukabumi') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('campus-life.sukabumi') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.campus_life_menu.sukabumi') }}</a>
                         <a href="{{ route('campus-life.stories') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('campus-life.stories') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.campus_life_menu.stories') }}</a>
                         <a href="{{ route('campus-life.faq') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('campus-life.faq') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.campus_life_menu.faq') }}</a>
