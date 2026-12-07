@@ -8,8 +8,8 @@ use Illuminate\Http\Request;
 
 /**
  * Campus Life section — content migrated from campuslife.nusaputra.ac.id
- * (see config/campus_life.php). Six compact sub-pages cover every page
- * of the legacy site.
+ * (see config/campus_life.php). Genusian Stories is fed live from the
+ * Nusa Putra Media API.
  */
 class CampusLifeController extends Controller
 {
@@ -34,35 +34,15 @@ class CampusLifeController extends Controller
     }
 
     /**
-     * Genusian Stories: live feed from media.nusaputra.ac.id (category
-     * "genusian-stories"); falls back to the migrated campuslife archive
-     * when the category is empty or the API is unreachable.
+     * Genusian Stories: fully driven by the Media API (category
+     * "genusian-stories"), 6 per page. The API caps results at 24 and
+     * ignores page/offset, so paging happens on the portal side.
      */
     public function stories(Request $request, MediaApiService $media, string $locale): View
     {
-        $apiStories = $media->getGenusianStories();
-
         return $this->page('stories', $locale, [
-            'stories' => $media->paginate($apiStories, 9, $request)->fragment('articles'),
-            'usingApi' => $apiStories !== [],
-            'articles' => $this->articles($locale),
+            'stories' => $media->paginate($media->getGenusianStories(), 6, $request)->fragment('articles'),
             'mediaCategoryUrl' => portal_url('media', 'news?category='.MediaApiService::GENUSIAN_STORIES_CATEGORY),
-        ]);
-    }
-
-    public function story(string $locale, string $slug): View
-    {
-        $article = collect($this->articles($locale))->firstWhere('slug', $slug);
-
-        if ($article === null) {
-            abort(404);
-        }
-
-        return view('pages.campus-life.story', [
-            'ui' => config("campus_life.{$locale}.ui"),
-            'section' => config("campus_life.{$locale}.stories"),
-            'article' => $article,
-            'others' => collect($this->articles($locale))->where('slug', '!=', $slug)->take(3)->values()->all(),
         ]);
     }
 
@@ -81,23 +61,5 @@ class CampusLifeController extends Controller
             'page' => config("campus_life.{$locale}.{$key}"),
             'overview' => config("campus_life.{$locale}.overview"),
         ], $extra));
-    }
-
-    /**
-     * @return array<int, array<string, mixed>>
-     */
-    private function articles(string $locale): array
-    {
-        return array_map(static function (array $article) use ($locale): array {
-            return [
-                'slug' => $article['slug'],
-                'image' => $article['image'],
-                'date' => $article['date'],
-                'category' => $article['category'],
-                'source' => $article['source'],
-                'title' => $article['title'][$locale],
-                'body' => $article['body'][$locale],
-            ];
-        }, config('campus_life.articles', []));
     }
 }

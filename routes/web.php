@@ -54,7 +54,6 @@ Route::prefix('{locale}')
             Route::get('/explore-npu', 'explore')->name('explore');
             Route::get('/life-in-sukabumi', 'sukabumi')->name('sukabumi');
             Route::get('/stories', 'stories')->name('stories');
-            Route::get('/stories/{slug}', 'story')->where('slug', '[a-z0-9-]+')->name('story');
             Route::get('/faq-contact', 'faq')->name('faq');
         });
     });

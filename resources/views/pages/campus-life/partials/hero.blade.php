@@ -43,7 +43,7 @@
                 'campus-life.stories' => 'stories',
                 'campus-life.faq' => 'faq',
             ] as $routeName => $key)
-                @php($active = request()->routeIs($routeName) || ($key === 'stories' && request()->routeIs('campus-life.story')))
+                @php($active = request()->routeIs($routeName))
                 <a href="{{ route($routeName) }}"
                    @if($active) aria-current="page" @endif
                    class="px-3.5 py-2 rounded-full transition-colors {{ $active ? 'bg-brand-maroon text-white' : 'text-slate-600 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
