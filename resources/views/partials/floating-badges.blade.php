@@ -1,9 +1,9 @@
 @php
     $recognitions = [
-        ['portal' => 'unggul_accreditation', 'img' => 'logo_unggul.png', 'key' => 'unggul', 'size' => 'w-16 h-16'],
-        ['portal' => 'qs_ranking', 'img' => 'logo-qs.png', 'key' => 'qs', 'size' => 'w-16 h-16'],
-        ['portal' => 'the_ranking', 'img' => 'logo-the.png', 'key' => 'the', 'size' => 'w-16 h-auto'],
-        ['portal' => 'sdgs', 'img' => 'logo-sdgs.png', 'key' => 'sdgs', 'size' => 'w-16 h-auto'],
+        ['portal' => 'unggul_accreditation', 'img' => 'logo_unggul.png', 'key' => 'unggul'],
+        ['portal' => 'qs_ranking', 'img' => 'logo-qs.png', 'key' => 'qs'],
+        ['portal' => 'the_ranking', 'img' => 'logo-the.png', 'key' => 'the'],
+        ['portal' => 'sdgs', 'img' => 'logo-sdgs.png', 'key' => 'sdgs'],
     ];
 @endphp
 <aside id="institutional-recognition-dock"
@@ -54,7 +54,7 @@
                class="py-2 sm:py-2.5 md:py-3 first:pt-0.5 last:pb-0.5 flex items-center justify-center group/logo transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-maroon">
                 <img src="{{ asset('assets/logo/'.$item['img']) }}"
                      alt="{{ __('student.recognition.'.$item['key']) }}"
-                     class="w-9 h-9 sm:w-13 sm:h-13 md:{{ $item['size'] }} object-contain drop-shadow-xs" loading="lazy" decoding="async">
+                     class="w-14 h-9 sm:w-16 sm:h-11 md:w-20 md:h-12 object-contain drop-shadow-xs" loading="lazy" decoding="async">
             </a>
         @endforeach
     </div>
