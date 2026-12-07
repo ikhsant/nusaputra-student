@@ -43,11 +43,6 @@ class CampusLifeController extends Controller
         ]);
     }
 
-    public function faq(string $locale): View
-    {
-        return $this->page('faq', $locale);
-    }
-
     /**
      * @param  array<string, mixed>  $extra
      */

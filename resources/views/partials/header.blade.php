@@ -232,9 +232,6 @@
                             <a href="{{ route('campus-life.stories') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('campus-life.stories') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
                                 {{ __('student.nav.campus_life_menu.stories') }}
                             </a>
-                            <a href="{{ route('campus-life.faq') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('campus-life.faq') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
-                                {{ __('student.nav.campus_life_menu.faq') }}
-                            </a>
                         </div>
                     </div>
                 </div>
@@ -347,7 +344,6 @@
                     <div class="mt-1 ml-3 pl-2 border-l border-white/15 space-y-0.5">
                         <a href="{{ route('campus-life.sukabumi') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('campus-life.sukabumi') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.campus_life_menu.sukabumi') }}</a>
                         <a href="{{ route('campus-life.stories') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('campus-life.stories') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.campus_life_menu.stories') }}</a>
-                        <a href="{{ route('campus-life.faq') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('campus-life.faq') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.campus_life_menu.faq') }}</a>
                     </div>
                 </details>
             </nav>

@@ -52,7 +52,6 @@ Route::prefix('{locale}')
             Route::get('/', 'index')->name('index');
             Route::get('/life-in-sukabumi', 'sukabumi')->name('sukabumi');
             Route::get('/stories', 'stories')->name('stories');
-            Route::get('/faq-contact', 'faq')->name('faq');
         });
     });
 

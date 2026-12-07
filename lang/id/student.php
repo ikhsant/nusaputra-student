@@ -63,7 +63,6 @@ return [
             'main' => 'Campus Life',
             'sukabumi' => 'Hidup di Sukabumi',
             'stories' => 'Genusian Stories',
-            'faq' => 'FAQ & Kontak',
         ],
         'main_site' => 'Portal Utama',
         'skip_to_content' => 'Langsung ke konten utama',

@@ -39,7 +39,6 @@
                 'campus-life.index' => 'main',
                 'campus-life.sukabumi' => 'sukabumi',
                 'campus-life.stories' => 'stories',
-                'campus-life.faq' => 'faq',
             ] as $routeName => $key)
                 @php($active = request()->routeIs($routeName))
                 <a href="{{ route($routeName) }}"
