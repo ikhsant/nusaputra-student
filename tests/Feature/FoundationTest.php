@@ -834,4 +834,38 @@ class FoundationTest extends TestCase
             $this->assertGreaterThanOrEqual(2, substr_count($response->getContent(), '"'.url($path).'"'), $path);
         }
     }
+
+    public function test_genusian_stories_load_from_media_api_category(): void
+    {
+        Http::fake([
+            '*/api/v1/news*' => Http::response(['data' => [[
+                'title' => 'Cerita Genusian dari API',
+                'url' => 'https://media.nusaputra.ac.id/news/cerita-genusian-dari-api',
+                'excerpt' => 'Ringkasan cerita.',
+                'category' => 'Genusian Stories',
+                'image' => 'https://media.nusaputra.ac.id/storage/1/x.jpg',
+                'published_at_formatted' => '05 Des 2026',
+            ]]], 200),
+            '*' => Http::response(['data' => []], 200),
+        ]);
+
+        $this->get('/id/campus-life/stories')->assertStatus(200)
+            ->assertSee('data-source="media-api"', false)
+            ->assertSee('Cerita Genusian dari API')
+            ->assertSee('https://media.nusaputra.ac.id/news/cerita-genusian-dari-api', false)
+            ->assertSee('news?category=genusian-stories', false)
+            ->assertDontSee('data-source="archive"', false);
+
+        Http::assertSent(fn ($request) => str_contains($request->url(), '/api/v1/news')
+            && $request['category'] === 'genusian-stories');
+    }
+
+    public function test_genusian_stories_fall_back_to_archive_when_api_empty(): void
+    {
+        Http::fake(['*' => Http::response(['data' => []], 200)]);
+
+        $this->get('/en/campus-life/stories')->assertStatus(200)
+            ->assertSee('data-source="archive"', false)
+            ->assertSee('/en/campus-life/stories/the-meaning-of-divine-love-in-the-nusa-putra-trilogy', false);
+    }
 }

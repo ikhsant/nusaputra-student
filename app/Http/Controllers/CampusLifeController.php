@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\MediaApiService;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
 
 /**
  * Campus Life section — content migrated from campuslife.nusaputra.ac.id
@@ -31,10 +33,20 @@ class CampusLifeController extends Controller
         return $this->page('sukabumi', $locale);
     }
 
-    public function stories(string $locale): View
+    /**
+     * Genusian Stories: live feed from media.nusaputra.ac.id (category
+     * "genusian-stories"); falls back to the migrated campuslife archive
+     * when the category is empty or the API is unreachable.
+     */
+    public function stories(Request $request, MediaApiService $media, string $locale): View
     {
+        $apiStories = $media->getGenusianStories();
+
         return $this->page('stories', $locale, [
+            'stories' => $media->paginate($apiStories, 9, $request)->fragment('articles'),
+            'usingApi' => $apiStories !== [],
             'articles' => $this->articles($locale),
+            'mediaCategoryUrl' => portal_url('media', 'news?category='.MediaApiService::GENUSIAN_STORIES_CATEGORY),
         ]);
     }
 

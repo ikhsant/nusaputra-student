@@ -14,6 +14,7 @@
 return [
     'id' => [
         'ui' => [
+            'all_on_media' => 'Lihat semua di Nusa Putra Media',
             'eyebrow' => 'Kehidupan Kampus',
             'source_note' => 'Konten dipindahkan dari campuslife.nusaputra.ac.id',
             'read_more' => 'Baca selengkapnya',
@@ -550,6 +551,7 @@ return [
     ],
     'en' => [
         'ui' => [
+            'all_on_media' => 'See all on Nusa Putra Media',
             'eyebrow' => 'Campus Life',
             'source_note' => 'Content migrated from campuslife.nusaputra.ac.id',
             'read_more' => 'Read more',
