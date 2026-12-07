@@ -872,7 +872,7 @@ class FoundationTest extends TestCase
         Http::fake(['*' => Http::response(['data' => []], 200)]);
 
         $dummy = ['10,000', 'Top 20', '55+', 'STIT', 'Cigamea', 'Maranggi', 'Indomaret', 'kemdikbud.go.id',
-            'Building A', 'Gedung A', '07.00', 'Jane', 'Celline', 'Bastian', '100 klub', '100 student clubs', 'candi kuno', 'ancient temples'];
+            'Building A', 'Gedung A', '07.00', 'Jane', 'Celline', 'Bastian', '100 klub', '100 student clubs', 'candi kuno', 'ancient temples', 'Cibeureum'];
 
         foreach (['id', 'en'] as $locale) {
             $html = '';

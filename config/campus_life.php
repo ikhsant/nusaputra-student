@@ -302,7 +302,7 @@ return [
             'overview_title' => 'Menjelajahi Keindahan Sukabumi, Jawa Barat yang Memikat',
             'overview' => [
                 'Terletak di tengah bentang alam Jawa Barat yang hijau dan subur, Sukabumi merupakan permata tersembunyi yang menanti untuk dijelajahi. Kabupaten yang indah ini, dikelilingi pegunungan hijau, perkebunan teh, dan air terjun yang bertingkat, menawarkan perpaduan unik antara keindahan alam, kekayaan budaya, dan nilai sejarah.',
-                'Sukabumi terkenal dengan bentang alamnya yang menakjubkan, mulai dari perbukitan yang bergelombang, sawah terasering, hingga hutan yang lebat. Kabupaten ini menjadi surga bagi para pencinta alam sekaligus tempat pelarian yang tenang dari hiruk pikuk kehidupan perkotaan. Taman Nasional Gunung Gede Pangrango yang ikonis wajib dikunjungi, dengan jalur pendakian yang mengarah ke titik pandang panorama dan air terjun yang masih asri, termasuk Curug Cibeureum yang megah.',
+                'Sukabumi terkenal dengan bentang alamnya yang menakjubkan, mulai dari perbukitan yang bergelombang, sawah terasering, hingga hutan yang lebat. Kabupaten ini menjadi surga bagi para pencinta alam sekaligus tempat pelarian yang tenang dari hiruk pikuk kehidupan perkotaan. Taman Nasional Gunung Gede Pangrango yang ikonis wajib dikunjungi, dengan jalur pendakian yang mengarah ke titik pandang panorama dan air terjun yang masih asri.',
             ],
             'overview_items' => [
                 [
@@ -729,7 +729,7 @@ return [
             'overview_title' => 'Discovering the Enchanting Beauty of Sukabumi, West Java',
             'overview' => [
                 'Nestled amidst the lush landscapes of West Java, Indonesia, Sukabumi stands as a hidden gem waiting to be explored. This picturesque regency, surrounded by verdant mountains, tea plantations, and cascading waterfalls, offers a unique blend of natural beauty, cultural richness, and historical significance.',
-                'Sukabumi is renowned for its stunning landscapes, featuring rolling hills, terraced rice fields, and dense forests. The regency is a haven for nature enthusiasts, providing a serene escape from the hustle and bustle of urban life. The iconic Mount Gede Pangrango National Park is a must-visit, offering hiking trails that lead to panoramic viewpoints and pristine waterfalls, including the majestic Curug Cibeureum.',
+                'Sukabumi is renowned for its stunning landscapes, featuring rolling hills, terraced rice fields, and dense forests. The regency is a haven for nature enthusiasts, providing a serene escape from the hustle and bustle of urban life. The iconic Mount Gede Pangrango National Park is a must-visit, offering hiking trails that lead to panoramic viewpoints and pristine waterfalls.',
             ],
             'overview_items' => [
                 [
