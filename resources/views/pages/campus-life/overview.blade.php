@@ -65,14 +65,14 @@
                         'admission' => 'https://admission.nusaputra.ac.id',
                         default => route('about'),
                     })
-                    <a href="{{ $href }}" @if($card['link'] === 'admission') target="_blank" rel="noopener" @endif class="group block">
+                    <a href="{{ $href }}" @if($card['link'] === 'admission') target="_blank" rel="noopener" @endif class="group flex flex-col">
                         <div class="overflow-hidden">
                             <img src="{{ asset('assets/img/campus-life/'.$card['image'].'.webp') }}" alt="{{ $card['title'] }}" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]">
                         </div>
-                        <div class="mt-6 pt-5 border-t-2 border-slate-900 group-hover:border-brand-maroon transition-colors space-y-3">
+                        <div class="mt-6 pt-5 border-t-2 border-slate-900 group-hover:border-brand-maroon transition-colors flex flex-1 flex-col gap-3">
                             <h3 class="font-serif text-2xl font-bold text-slate-900 group-hover:text-brand-maroon transition-colors">{{ $card['title'] }}</h3>
                             <p class="text-slate-600 leading-relaxed">{{ $card['text'] }}</p>
-                            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-maroon">
+                            <span class="mt-auto pt-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-maroon">
                                 {{ $ui['read_more'] }} <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
                             </span>
                         </div>

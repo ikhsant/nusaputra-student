@@ -12,63 +12,77 @@
 @section('content')
     @include('pages.campus-life.partials.hero', ['title' => $page['title'], 'subtitle' => $page['subtitle'], 'image' => 'sukabumi-wide', 'crumb' => $page['title']])
 
-    {{-- In-page anchors replacing the legacy sub-pages --}}
-    <div class="bg-slate-50 border-b border-border-hairline">
-        <div class="{{ $wrap }} flex flex-wrap gap-2 py-4">
-            @foreach(['overview' => 'sukabumi-overview', 'explore' => 'explore-sukabumi', 'madinah' => 'bumi-serambi-madinah', 'accommodation' => 'accommodation'] as $key => $anchor)
-                <a href="#{{ $anchor }}" class="rounded-full border border-brand-maroon/20 bg-white px-4 py-2 text-xs font-bold text-brand-maroon hover:bg-brand-maroon hover:text-white transition-colors">{{ $page['tabs'][$key] }}</a>
+    @php($anchors = ['overview' => 'sukabumi-overview', 'explore' => 'explore-sukabumi', 'madinah' => 'bumi-serambi-madinah', 'accommodation' => 'accommodation'])
+
+    {{-- In-page anchors: numbered underline tabs --}}
+    <nav class="bg-stone-50 border-b border-border-hairline" aria-label="{{ $page['title'] }}">
+        <div class="{{ $wrap }} flex gap-8 overflow-x-auto whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.2em]">
+            @foreach($anchors as $key => $anchor)
+                <a href="#{{ $anchor }}" class="-mb-px py-4 border-b-2 border-transparent text-slate-500 hover:text-brand-maroon hover:border-brand-gold transition-colors">
+                    <span class="font-serif text-sm tracking-normal text-brand-gold mr-2">0{{ $loop->iteration }}</span>{{ $page['tabs'][$key] }}
+                </a>
             @endforeach
         </div>
-    </div>
+    </nav>
 
-    <section id="sukabumi-overview" class="py-16 sm:py-20 bg-white scroll-mt-28">
-        <div class="{{ $wrap }} space-y-10">
-            <div class="grid lg:grid-cols-2 gap-10 items-center">
-                <div class="space-y-4">
-                    <h2 class="text-2xl sm:text-4xl font-serif font-black text-slate-900 leading-tight">{{ $page['overview_title'] }}</h2>
-                    @foreach($page['overview'] as $p)
-                        <p class="text-slate-600 leading-relaxed">{{ $p }}</p>
-                    @endforeach
+    {{-- 01 · Overview --}}
+    <section id="sukabumi-overview" class="py-20 sm:py-28 bg-white scroll-mt-28">
+        <div class="{{ $wrap }} space-y-16">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    @include('pages.campus-life.partials.kicker', ['no' => '01', 'label' => $page['tabs']['overview']])
+                    <h2 class="text-3xl sm:text-5xl font-serif font-black text-slate-900 leading-[1.1]">{{ $page['overview_title'] }}</h2>
+                    <div class="space-y-5 text-[17px] text-slate-600 leading-relaxed">
+                        @foreach($page['overview'] as $p)
+                            <p>{{ $p }}</p>
+                        @endforeach
+                    </div>
                 </div>
-                <img src="{{ asset('assets/img/campus-life/sukabumi.webp') }}" alt="Sukabumi" loading="lazy" class="w-full rounded-3xl shadow-lg">
+                <figure class="lg:col-span-6">
+                    <img src="{{ asset('assets/img/campus-life/sukabumi.webp') }}" alt="Sukabumi" loading="lazy" class="w-full aspect-[4/3] object-cover">
+                </figure>
             </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+            <dl class="grid sm:grid-cols-2 lg:grid-cols-4 border-t border-slate-900">
                 @foreach($page['overview_items'] as $item)
-                    <div class="rounded-3xl border border-border-hairline bg-slate-50 p-6 space-y-2">
-                        <h3 class="font-serif text-lg font-bold text-brand-maroon">{{ $item['title'] }}</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">{{ $item['text'] }}</p>
+                    <div class="py-8 sm:pr-8 lg:px-8 lg:first:pl-0 lg:last:pr-0 border-b lg:border-b-0 border-border-hairline lg:border-l lg:first:border-l-0 space-y-3">
+                        <dt class="font-serif text-xl font-bold text-brand-maroon">{{ $item['title'] }}</dt>
+                        <dd class="text-slate-600 leading-relaxed">{{ $item['text'] }}</dd>
                     </div>
                 @endforeach
-            </div>
-            <div class="rounded-3xl border-l-4 border-brand-gold bg-slate-50 p-6 space-y-2">
-                <h3 class="font-serif text-lg font-bold text-slate-900">{{ $page['conclusion_title'] }}</h3>
-                <p class="text-slate-600 leading-relaxed">{{ $page['conclusion'] }}</p>
-            </div>
+            </dl>
+
+            <blockquote class="max-w-4xl border-l-2 border-brand-gold pl-8 space-y-3">
+                <p class="font-serif text-2xl font-bold text-slate-900">{{ $page['conclusion_title'] }}</p>
+                <p class="text-lg text-slate-600 leading-relaxed">{{ $page['conclusion'] }}</p>
+            </blockquote>
         </div>
     </section>
 
+    {{-- 02 · Explore · 03 · Bumi Serambi Madinah: ruled accordions --}}
     @foreach([
-        ['id' => 'explore-sukabumi', 'title' => $page['explore_title'], 'intro' => $page['explore_intro'], 'groups' => $page['explore_groups'], 'bg' => 'bg-slate-50 border-y border-border-hairline'],
-        ['id' => 'bumi-serambi-madinah', 'title' => $page['madinah_title'], 'intro' => $page['madinah_intro'], 'groups' => $page['madinah_groups'], 'bg' => 'bg-white'],
+        ['id' => 'explore-sukabumi', 'no' => '02', 'tab' => $page['tabs']['explore'], 'title' => $page['explore_title'], 'intro' => $page['explore_intro'], 'groups' => $page['explore_groups'], 'bg' => 'bg-stone-50 border-y border-border-hairline'],
+        ['id' => 'bumi-serambi-madinah', 'no' => '03', 'tab' => $page['tabs']['madinah'], 'title' => $page['madinah_title'], 'intro' => $page['madinah_intro'], 'groups' => $page['madinah_groups'], 'bg' => 'bg-white'],
     ] as $block)
-        <section id="{{ $block['id'] }}" class="py-16 sm:py-20 {{ $block['bg'] }} scroll-mt-28">
-            <div class="{{ $wrap }} space-y-8">
-                <div class="max-w-3xl space-y-3">
-                    <h2 class="text-2xl sm:text-4xl font-serif font-black text-slate-900 leading-tight">{{ $block['title'] }}</h2>
+        <section id="{{ $block['id'] }}" class="py-20 sm:py-28 {{ $block['bg'] }} scroll-mt-28">
+            <div class="{{ $wrap }} grid lg:grid-cols-12 gap-12 lg:gap-20">
+                <div class="lg:col-span-4 space-y-6">
+                    @include('pages.campus-life.partials.kicker', ['no' => $block['no'], 'label' => $block['tab']])
+                    <h2 class="text-3xl sm:text-4xl font-serif font-black text-slate-900 leading-[1.1]">{{ $block['title'] }}</h2>
                     <p class="text-slate-600 leading-relaxed">{{ $block['intro'] }}</p>
                 </div>
-                <div class="grid md:grid-cols-2 gap-5">
+                <div class="lg:col-span-8 border-t border-slate-900">
                     @foreach($block['groups'] as $group)
-                        <details class="group rounded-3xl border border-border-hairline bg-white p-6 open:shadow-md" @if($loop->first) open @endif>
-                            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-serif text-lg font-bold text-brand-maroon">
+                        <details class="group border-b border-border-hairline" @if($loop->first) open @endif>
+                            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-serif text-xl sm:text-2xl font-bold text-slate-900 hover:text-brand-maroon transition-colors">
                                 {{ $group['title'] }}
-                                <span class="text-brand-gold transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                                <span class="text-2xl font-light text-brand-gold transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                             </summary>
-                            <dl class="mt-4 space-y-4">
+                            <dl class="grid sm:grid-cols-2 gap-x-10 gap-y-6 pb-8">
                                 @foreach($group['items'] as $item)
-                                    <div>
-                                        <dt class="font-bold text-slate-900">{{ $item['title'] }}</dt>
-                                        <dd class="text-sm text-slate-600 leading-relaxed">{{ $item['text'] }}</dd>
+                                    <div class="space-y-1.5">
+                                        <dt class="text-sm font-bold uppercase tracking-[0.12em] text-brand-maroon">{{ $item['title'] }}</dt>
+                                        <dd class="text-slate-600 leading-relaxed">{{ $item['text'] }}</dd>
                                     </div>
                                 @endforeach
                             </dl>
@@ -79,21 +93,25 @@
         </section>
     @endforeach
 
-    <section id="accommodation" class="py-16 sm:py-20 bg-brand-maroon text-white scroll-mt-28">
-        <div class="{{ $wrap }} space-y-8">
-            <div class="max-w-3xl space-y-3">
-                <h2 class="text-2xl sm:text-4xl font-serif font-black">{{ $page['accommodation_title'] }}</h2>
-                <p class="text-white/85 leading-relaxed">{{ $page['accommodation_intro'] }}</p>
+    {{-- 04 · Accommodation: ruled columns on maroon --}}
+    <section id="accommodation" class="bg-brand-maroon text-white scroll-mt-28">
+        <div class="{{ $wrap }} py-20 sm:py-28 space-y-14">
+            <div class="grid lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-5 space-y-6">
+                    @include('pages.campus-life.partials.kicker', ['no' => '04', 'label' => $page['tabs']['accommodation'], 'dark' => true])
+                    <h2 class="text-3xl sm:text-5xl font-serif font-black leading-[1.1]">{{ $page['accommodation_title'] }}</h2>
+                </div>
+                <p class="lg:col-span-6 lg:col-start-7 self-end text-lg text-white/80 leading-relaxed">{{ $page['accommodation_intro'] }}</p>
             </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="grid md:grid-cols-3 border-t border-white/25 md:divide-x divide-white/20">
                 @foreach($page['accommodation_items'] as $item)
-                    <div class="rounded-3xl bg-white/10 border border-white/15 p-6 space-y-2">
-                        <h3 class="font-serif text-lg font-bold text-brand-gold">{{ $item['title'] }}</h3>
-                        <p class="text-sm text-white/85 leading-relaxed">{{ $item['text'] }}</p>
+                    <div class="py-10 md:px-10 md:first:pl-0 md:last:pr-0 space-y-4 border-b md:border-b-0 border-white/20">
+                        <h3 class="font-serif text-2xl font-bold text-brand-gold">{{ $item['title'] }}</h3>
+                        <p class="text-white/80 leading-relaxed">{{ $item['text'] }}</p>
                     </div>
                 @endforeach
             </div>
-            <p class="max-w-4xl text-sm text-white/80 leading-relaxed">{{ $page['accommodation_closing'] }}</p>
+            <p class="max-w-4xl border-l-2 border-brand-gold pl-6 text-white/80 leading-relaxed">{{ $page['accommodation_closing'] }}</p>
         </div>
     </section>
 @endsection

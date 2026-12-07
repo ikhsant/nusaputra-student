@@ -938,4 +938,20 @@ class FoundationTest extends TestCase
 
         $this->get('/en/campus-life')->assertStatus(200)->assertSee('Campus Life News');
     }
+
+    public function test_campus_life_pages_use_editorial_style_without_cards(): void
+    {
+        Http::fake(['*' => Http::response(['data' => []], 200)]);
+
+        foreach (['id', 'en'] as $locale) {
+            foreach (['', '/life-in-sukabumi', '/stories', '/faq-contact'] as $path) {
+                $html = $this->get("/{$locale}/campus-life{$path}")->assertStatus(200)->getContent();
+                $main = substr($html, strpos($html, '<main') ?: 0);
+                $main = substr($main, 0, strpos($main, '</main>') ?: strlen($main));
+                foreach (['rounded-3xl', 'rounded-2xl', 'shadow-md', 'shadow-lg', 'shadow-xl', 'border-dashed', '•'] as $bad) {
+                    $this->assertStringNotContainsString($bad, $main, "{$locale}/campus-life{$path} still contains {$bad}");
+                }
+            }
+        }
+    }
 }
