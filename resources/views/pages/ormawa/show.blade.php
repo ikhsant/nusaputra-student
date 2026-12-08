@@ -47,5 +47,6 @@
 @section('content')
     @include('pages.ormawa.partials.hero')
     @include('pages.ormawa.partials.profile')
+    @include('pages.ormawa.partials.structure')
     @include('pages.ormawa.partials.programs')
 @endsection

@@ -123,6 +123,34 @@ class MediaApiService
     }
 
     /**
+     * Media category slug feeding Campus Life > Genusian Stories.
+     */
+    public const GENUSIAN_STORIES_CATEGORY = 'genusian-stories';
+
+    /**
+     * Media category slug feeding the news section of the Campus Life page.
+     */
+    public const CAMPUS_LIFE_CATEGORY = 'campus-life';
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    public function getCampusLifeNews(int $limit = 24): array
+    {
+        return $this->getLatestNews(limit: $limit, category: self::CAMPUS_LIFE_CATEGORY);
+    }
+
+    /**
+     * Fetch every article in the "Genusian Stories" category (API caps at 24).
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getGenusianStories(int $limit = 24): array
+    {
+        return $this->getLatestNews(limit: $limit, category: self::GENUSIAN_STORIES_CATEGORY);
+    }
+
+    /**
      * Known department slugs for SCAU on Nusa Putra Media.
      *
      * @var array<int, string>

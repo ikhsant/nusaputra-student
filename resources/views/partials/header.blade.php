@@ -135,76 +135,105 @@
                     </a>
                 </div>
 
-                <!-- Desktop Navigation Links -->
-                <div class="hidden xl:flex items-center space-x-6 h-full">
+                <!-- Desktop Navigation Links (simplified: 5 top-level items, all sub-pages grouped) -->
+                <div class="hidden xl:flex items-center space-x-7 h-full">
                     <a href="{{ route('home') }}" class="font-bold text-xs uppercase tracking-wider transition-colors {{ request()->routeIs('home') ? 'text-brand-maroon font-black border-b-2 border-brand-maroon py-7' : 'text-slate-700 hover:text-brand-maroon py-7' }}">
                         {{ __('student.nav.home') }}
                     </a>
 
-                    <a href="{{ route('about') }}" class="font-bold text-xs uppercase tracking-wider transition-colors {{ request()->routeIs('about') ? 'text-brand-maroon font-black border-b-2 border-brand-maroon py-7' : 'text-slate-700 hover:text-brand-maroon py-7' }}">
-                        {{ __('student.nav.about') }}
-                    </a>
+                    <!-- profile dropdown -->
+                    <div class="relative group/profile h-full flex items-center">
+                        <button type="button" aria-haspopup="true" class="inline-flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider transition-colors py-7 focus:outline-none {{ request()->routeIs('about','attributes','guidelines') ? 'text-brand-maroon font-black border-b-2 border-brand-maroon' : 'text-slate-700 hover:text-brand-maroon' }}">
+                            <span>{{ __('student.nav.profile') }}</span>
+                            <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover/profile:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
 
-                    <!-- Unit Center Dropdown -->
+                        <div class="absolute top-full left-0 w-60 bg-white text-dark-text shadow-xl rounded-b-2xl border border-slate-100 p-2.5 opacity-0 invisible translate-y-2 group-hover/profile:opacity-100 group-hover/profile:visible group-hover/profile:translate-y-0 group-focus-within/profile:opacity-100 group-focus-within/profile:visible group-focus-within/profile:translate-y-0 transition-all duration-200 pointer-events-none group-hover/profile:pointer-events-auto group-focus-within/profile:pointer-events-auto">
+                            <a href="{{ route('about') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('about') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
+                                {{ __('student.nav.about') }}
+                            </a>
+                            <a href="{{ route('attributes') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('attributes') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
+                                {{ __('student.nav.attributes') }}
+                            </a>
+                            <a href="{{ route('guidelines') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('guidelines') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
+                                {{ __('student.nav.guidelines') }}
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- units dropdown -->
                     <div class="relative group/units h-full flex items-center">
-                        <button type="button" class="inline-flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider text-slate-700 hover:text-brand-maroon transition-colors py-7 focus:outline-none">
+                        <button type="button" aria-haspopup="true" class="inline-flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider transition-colors py-7 focus:outline-none {{ request()->routeIs('units.scau','ormawa.*','units.csu','units.aru','units.icu','units.scu','units.eu') ? 'text-brand-maroon font-black border-b-2 border-brand-maroon' : 'text-slate-700 hover:text-brand-maroon' }}">
                             <span>{{ __('student.nav.unit_center') }}</span>
                             <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover/units:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
 
-                        <div class="absolute top-full left-0 w-80 bg-white text-dark-text shadow-xl rounded-b-2xl border border-slate-100 p-2.5 opacity-0 invisible translate-y-2 group-hover/units:opacity-100 group-hover/units:visible group-hover/units:translate-y-0 transition-all duration-200 pointer-events-none group-hover/units:pointer-events-auto">
-                            <a href="{{ route('units.scau') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                        <div class="absolute top-full left-0 w-80 bg-white text-dark-text shadow-xl rounded-b-2xl border border-slate-100 p-2.5 opacity-0 invisible translate-y-2 group-hover/units:opacity-100 group-hover/units:visible group-hover/units:translate-y-0 group-focus-within/units:opacity-100 group-focus-within/units:visible group-focus-within/units:translate-y-0 transition-all duration-200 pointer-events-none group-hover/units:pointer-events-auto group-focus-within/units:pointer-events-auto">
+                            <a href="{{ route('units.scau') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('units.scau','ormawa.*') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
                                 {{ __('student.nav.units_menu.scau') }}
                             </a>
-                            <a href="{{ route('units.csu') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                            <a href="{{ route('units.csu') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('units.csu') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
                                 {{ __('student.nav.units_menu.csu') }}
                             </a>
-                            <a href="{{ route('units.aru') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                            <a href="{{ route('units.aru') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('units.aru') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
                                 {{ __('student.nav.units_menu.aru') }}
                             </a>
-                            <a href="{{ route('units.icu') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                            <a href="{{ route('units.icu') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('units.icu') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
                                 {{ __('student.nav.units_menu.icu') }}
                             </a>
-                            <a href="{{ route('units.scu') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                            <a href="{{ route('units.scu') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('units.scu') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
                                 {{ __('student.nav.units_menu.scu') }}
                             </a>
-                            <a href="{{ route('units.eu') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                            <a href="{{ route('units.eu') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('units.eu') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
                                 {{ __('student.nav.units_menu.eu') }}
                             </a>
                         </div>
                     </div>
 
-                    <a href="{{ route('attributes') }}" class="font-bold text-xs uppercase tracking-wider transition-colors {{ request()->routeIs('attributes') ? 'text-brand-maroon font-black border-b-2 border-brand-maroon py-7' : 'text-slate-700 hover:text-brand-maroon py-7' }}">
-                        {{ __('student.nav.attributes') }}
-                    </a>
-
-                    <a href="{{ route('guidelines') }}" class="font-bold text-xs uppercase tracking-wider transition-colors {{ request()->routeIs('guidelines') ? 'text-brand-maroon font-black border-b-2 border-brand-maroon py-7' : 'text-slate-700 hover:text-brand-maroon py-7' }}">
-                        {{ __('student.nav.guidelines') }}
-                    </a>
-
-                    <!-- Informasi Dropdown -->
+                    <!-- info dropdown -->
                     <div class="relative group/info h-full flex items-center">
-                        <button type="button" class="inline-flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider text-slate-700 hover:text-brand-maroon transition-colors py-7 focus:outline-none">
+                        <button type="button" aria-haspopup="true" class="inline-flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider transition-colors py-7 focus:outline-none {{ request()->routeIs('announcements','events','achievements','news') ? 'text-brand-maroon font-black border-b-2 border-brand-maroon' : 'text-slate-700 hover:text-brand-maroon' }}">
                             <span>{{ __('student.nav.information') }}</span>
                             <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover/info:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
 
-                        <div class="absolute top-full left-0 w-56 bg-white text-dark-text shadow-xl rounded-b-2xl border border-slate-100 p-2.5 opacity-0 invisible translate-y-2 group-hover/info:opacity-100 group-hover/info:visible group-hover/info:translate-y-0 transition-all duration-200 pointer-events-none group-hover/info:pointer-events-auto">
-                            <a href="{{ route('announcements') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                        <div class="absolute top-full left-0 w-56 bg-white text-dark-text shadow-xl rounded-b-2xl border border-slate-100 p-2.5 opacity-0 invisible translate-y-2 group-hover/info:opacity-100 group-hover/info:visible group-hover/info:translate-y-0 group-focus-within/info:opacity-100 group-focus-within/info:visible group-focus-within/info:translate-y-0 transition-all duration-200 pointer-events-none group-hover/info:pointer-events-auto group-focus-within/info:pointer-events-auto">
+                            <a href="{{ route('announcements') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('announcements') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
                                 {{ __('student.nav.info_menu.announcements') }}
                             </a>
-                            <a href="{{ route('events') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                            <a href="{{ route('events') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('events') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
                                 {{ __('student.nav.info_menu.schedule') }}
                             </a>
-                            <a href="{{ route('achievements') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                            <a href="{{ route('achievements') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('achievements') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
                                 {{ __('student.nav.info_menu.achievements') }}
                             </a>
-                            <a href="{{ route('news') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                            <a href="{{ route('news') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('news') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
                                 {{ __('student.nav.info_menu.news') }}
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- campus dropdown -->
+                    <div class="relative group/campus h-full flex items-center">
+                        <a href="{{ route('campus-life.index') }}" aria-haspopup="true" class="inline-flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider transition-colors py-7 focus:outline-none {{ request()->routeIs('campus-life.*') ? 'text-brand-maroon font-black border-b-2 border-brand-maroon' : 'text-slate-700 hover:text-brand-maroon' }}">
+                            <span>{{ __('student.nav.campus_life') }}</span>
+                            <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover/campus:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+
+                        <div class="absolute top-full right-0 w-64 bg-white text-dark-text shadow-xl rounded-b-2xl border border-slate-100 p-2.5 opacity-0 invisible translate-y-2 group-hover/campus:opacity-100 group-hover/campus:visible group-hover/campus:translate-y-0 group-focus-within/campus:opacity-100 group-focus-within/campus:visible group-focus-within/campus:translate-y-0 transition-all duration-200 pointer-events-none group-hover/campus:pointer-events-auto group-focus-within/campus:pointer-events-auto">
+                            <a href="{{ route('campus-life.sukabumi') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('campus-life.sukabumi') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
+                                {{ __('student.nav.campus_life_menu.sukabumi') }}
+                            </a>
+                            <a href="{{ route('campus-life.stories') }}" class="block px-3 py-2 text-xs font-semibold rounded-xl transition-colors {{ request()->routeIs('campus-life.stories') ? 'bg-brand-maroon/5 text-brand-maroon' : 'text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon' }}">
+                                {{ __('student.nav.campus_life_menu.stories') }}
                             </a>
                         </div>
                     </div>
@@ -270,36 +299,58 @@
                 </div>
             </div>
 
-            <!-- SAAC Navigation -->
-            <div class="space-y-1">
+            <!-- Main Navigation (accordion groups) -->
+            <nav class="space-y-1.5" aria-label="{{ __('student.nav.student_nav') }}">
                 <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold px-2">{{ __('student.nav.student_nav') }}</span>
                 <a href="{{ route('home') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('home') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white' }}">{{ __('student.nav.home') }}</a>
-                <a href="{{ route('about') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('about') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white' }}">{{ __('student.nav.about') }}</a>
-                <a href="{{ route('attributes') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('attributes') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white' }}">{{ __('student.nav.attributes') }}</a>
-                <a href="{{ route('guidelines') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('guidelines') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white' }}">{{ __('student.nav.guidelines') }}</a>
-            </div>
-
-            <!-- Unit Center Submenu on Mobile -->
-            <div class="space-y-1.5 pt-2 border-t border-white/10">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold px-2">{{ __('student.nav.unit_center') }}</span>
-                <a href="{{ route('units.scau') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.scau') }}</a>
-                <a href="{{ route('units.csu') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.csu') }}</a>
-                <a href="{{ route('units.aru') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.aru') }}</a>
-                <a href="{{ route('units.icu') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.icu') }}</a>
-                <a href="{{ route('units.scu') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.scu') }}</a>
-                <a href="{{ route('units.eu') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-white/90">{{ __('student.nav.units_menu.eu') }}</a>
-            </div>
-
-            <!-- Information Submenu on Mobile -->
-            <div class="space-y-1.5 pt-2 border-t border-white/10">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold px-2">{{ __('student.nav.information') }}</span>
-                <div class="grid grid-cols-2 gap-1.5">
-                    <a href="{{ route('announcements') }}" @click="mobileDrawerOpen = false" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-center text-white/90">{{ __('student.nav.info_menu.announcements') }}</a>
-                    <a href="{{ route('events') }}" @click="mobileDrawerOpen = false" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-center text-white/90">{{ __('student.nav.info_menu.schedule') }}</a>
-                    <a href="{{ route('achievements') }}" @click="mobileDrawerOpen = false" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-center text-white/90">{{ __('student.nav.info_menu.achievements') }}</a>
-                    <a href="{{ route('news') }}" @click="mobileDrawerOpen = false" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-center text-white/90">{{ __('student.nav.info_menu.news') }}</a>
-                </div>
-            </div>
+                <details class="group rounded-xl" @if(request()->routeIs('about','attributes','guidelines')) open @endif>
+                    <summary class="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('about','attributes','guidelines') ? 'text-brand-gold' : 'text-white' }}">
+                        <span>{{ __('student.nav.profile') }}</span>
+                        <svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <div class="mt-1 ml-3 pl-2 border-l border-white/15 space-y-0.5">
+                        <a href="{{ route('about') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('about') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.about') }}</a>
+                        <a href="{{ route('attributes') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('attributes') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.attributes') }}</a>
+                        <a href="{{ route('guidelines') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('guidelines') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.guidelines') }}</a>
+                    </div>
+                </details>
+                <details class="group rounded-xl" @if(request()->routeIs('units.scau','ormawa.*','units.csu','units.aru','units.icu','units.scu','units.eu')) open @endif>
+                    <summary class="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('units.scau','ormawa.*','units.csu','units.aru','units.icu','units.scu','units.eu') ? 'text-brand-gold' : 'text-white' }}">
+                        <span>{{ __('student.nav.unit_center') }}</span>
+                        <svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <div class="mt-1 ml-3 pl-2 border-l border-white/15 space-y-0.5">
+                        <a href="{{ route('units.scau') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('units.scau','ormawa.*') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.units_menu.scau') }}</a>
+                        <a href="{{ route('units.csu') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('units.csu') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.units_menu.csu') }}</a>
+                        <a href="{{ route('units.aru') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('units.aru') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.units_menu.aru') }}</a>
+                        <a href="{{ route('units.icu') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('units.icu') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.units_menu.icu') }}</a>
+                        <a href="{{ route('units.scu') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('units.scu') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.units_menu.scu') }}</a>
+                        <a href="{{ route('units.eu') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('units.eu') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.units_menu.eu') }}</a>
+                    </div>
+                </details>
+                <details class="group rounded-xl" @if(request()->routeIs('announcements','events','achievements','news')) open @endif>
+                    <summary class="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('announcements','events','achievements','news') ? 'text-brand-gold' : 'text-white' }}">
+                        <span>{{ __('student.nav.information') }}</span>
+                        <svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <div class="mt-1 ml-3 pl-2 border-l border-white/15 space-y-0.5">
+                        <a href="{{ route('announcements') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('announcements') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.info_menu.announcements') }}</a>
+                        <a href="{{ route('events') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('events') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.info_menu.schedule') }}</a>
+                        <a href="{{ route('achievements') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('achievements') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.info_menu.achievements') }}</a>
+                        <a href="{{ route('news') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('news') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.info_menu.news') }}</a>
+                    </div>
+                </details>
+                <details class="group rounded-xl" @if(request()->routeIs('campus-life.*')) open @endif>
+                    <summary class="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold {{ request()->routeIs('campus-life.*') ? 'text-brand-gold' : 'text-white' }}">
+                        <a href="{{ route('campus-life.index') }}" @click="mobileDrawerOpen = false" class="flex-1">{{ __('student.nav.campus_life') }}</a>
+                        <svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <div class="mt-1 ml-3 pl-2 border-l border-white/15 space-y-0.5">
+                        <a href="{{ route('campus-life.sukabumi') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('campus-life.sukabumi') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.campus_life_menu.sukabumi') }}</a>
+                        <a href="{{ route('campus-life.stories') }}" @click="mobileDrawerOpen = false" class="block px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 {{ request()->routeIs('campus-life.stories') ? 'bg-white/10 text-brand-gold font-bold' : 'text-white/90' }}">{{ __('student.nav.campus_life_menu.stories') }}</a>
+                    </div>
+                </details>
+            </nav>
 
             <!-- University Ecosystem Links -->
             <div class="space-y-2 pt-3 border-t border-white/10">

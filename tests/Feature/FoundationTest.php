@@ -294,7 +294,7 @@ class FoundationTest extends TestCase
         ])->all();
 
         Http::fake([
-            '*/api/v1/events*category=scau*' => Http::response([
+            '*/api/v1/events*department=SCAU*' => Http::response([
                 'data' => $scauEvents,
             ], 200),
             '*/api/v1/events*' => Http::response([
@@ -577,6 +577,57 @@ class FoundationTest extends TestCase
             ->assertSee('EU Scope of Work');
     }
 
+    public function test_event_api_filters_by_department_not_category(): void
+    {
+        config(['portals.event' => 'https://event.nusaputra.ac.id']);
+
+        Http::fake(function ($request) {
+            $department = (string) ($request['department'] ?? '');
+
+            $titles = [
+                'SCAU' => 'Agenda SCAU Departemen',
+                'HME' => 'Agenda HME Departemen',
+                'UKM-MENWA' => 'Agenda MENWA Departemen',
+            ];
+
+            if (isset($titles[$department]) && ! isset($request['category'])) {
+                return Http::response(['data' => [[
+                    'id' => crc32($department),
+                    'title' => $titles[$department],
+                    'url' => 'https://event.nusaputra.ac.id/events/'.strtolower($department),
+                    'event_date' => '2026-12-20',
+                    'event_date_formatted' => '20 Des 2026',
+                    'location' => 'Universitas Nusa Putra',
+                    'is_upcoming' => true,
+                ]]], 200);
+            }
+
+            return Http::response(['data' => []], 200);
+        });
+
+        $this->get('/id')->assertStatus(200)->assertSee('Agenda SCAU Departemen');
+        $this->get('/id/events')->assertStatus(200)->assertSee('Agenda SCAU Departemen');
+        $this->get('/id/units/scau')->assertStatus(200)->assertSee('Agenda SCAU Departemen');
+
+        $this->get('/id/ormawa/hme')
+            ->assertStatus(200)
+            ->assertSee('Agenda HME Departemen')
+            ->assertDontSee('Agenda MENWA Departemen');
+
+        $this->get('/id/ormawa/menwa')
+            ->assertStatus(200)
+            ->assertSee('Agenda MENWA Departemen')
+            ->assertDontSee('Agenda HME Departemen');
+
+        $this->get('/id/events?ormawa=menwa')
+            ->assertStatus(200)
+            ->assertSee('Agenda MENWA Departemen')
+            ->assertDontSee('Agenda SCAU Departemen');
+
+        Http::assertNotSent(fn ($request) => str_contains($request->url(), '/api/v1/events')
+            && isset($request['category']));
+    }
+
     public function test_ormawa_detail_page_renders_hme_and_404_for_unknown_slug(): void
     {
         config([
@@ -645,12 +696,13 @@ class FoundationTest extends TestCase
             ->assertSee('announcements?ormawa=hme')
             ->assertSee('Berita &amp; Agenda', false)
             ->assertDontSee('Warta &amp; Kegiatan SCAU', false)
-            ->assertDontSee('Susunan Bidang &amp; Departemen', false)
+            ->assertSee('Susunan Bidang &amp; Departemen', false)
             ->assertSee('Inovasi Robotik HME Nusa Putra')
             ->assertSee('Seminar Nasional Teknik Elektro HME')
             ->assertSee('news?ormawa=hme')
             ->assertSee('events?ormawa=hme')
-            ->assertSee('Coming Soon — Data untuk bagian ini sedang disiapkan.')
+            ->assertSee('Elektro Jaya Elektro Jaya')
+            ->assertSee('LED (LEADERSHIP OF ELECTRICAL DEDICATION)')
             ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
 
         $this->get('/en/ormawa/hme')
@@ -664,7 +716,8 @@ class FoundationTest extends TestCase
             ->assertSee('All Announcements')
             ->assertSee('News &amp; Events', false)
             ->assertDontSee('SCAU News &amp; Events', false)
-            ->assertSee('Coming Soon — Data for this section is currently being prepared.');
+            ->assertSee('Boards &amp; Departments', false)
+            ->assertSee('Being Compiled');
 
         $this->get('/id/ormawa/bem')
             ->assertStatus(200)
@@ -674,6 +727,65 @@ class FoundationTest extends TestCase
 
         $this->get('/id/ormawa/unknown-org')
             ->assertStatus(404);
+    }
+
+    public function test_ormawa_detail_page_renders_hmsi_profile_from_config(): void
+    {
+        Http::fake(fn () => Http::response(['data' => []], 200));
+
+        $this->get('/id/ormawa/hmsi')
+            ->assertStatus(200)
+            ->assertSee('Himpunan Mahasiswa Sistem Informasi (HMSI)')
+            ->assertSee('NEVER GIVE UP AND STAY STRONG!!!')
+            ->assertSee('HMSI merupakan wadah pemersatu bagi pengembang intelektual')
+            ->assertSee('laboratorium pengembangan diri yang semakin progresif')
+            ->assertSee('Mengembangkan HMSI sebagai ruang kreasi, inovasi, dan aktualisasi diri bagi setiap anggotanya.')
+            ->assertSee('Dies Natalis HMSI')
+            ->assertSee('Kunjungan Wisata Industri')
+            ->assertSee('Terlaksana')
+            ->assertSee('<meta name="description" content="HMSI merupakan wadah pemersatu', false);
+
+        $this->get('/en/ormawa/hmsi')
+            ->assertStatus(200)
+            ->assertSee('Information Systems Student Association (HMSI)')
+            ->assertSee('HMSI is a unifying forum for intellectual development')
+            ->assertSee('self-development laboratory')
+            ->assertSee('Industrial Visit')
+            ->assertSee('Completed');
+
+        $this->get('/id/ormawa/hme')
+            ->assertStatus(200)
+            ->assertDontSee('HMSI merupakan wadah pemersatu')
+            ->assertSee('Coming Soon — Data untuk bagian ini sedang disiapkan.');
+    }
+
+    public function test_ormawa_pages_render_synced_saac_data_without_template_placeholders(): void
+    {
+        Http::fake([
+            '*' => Http::response(['data' => []], 200),
+        ]);
+
+        $this->get('/id/ormawa/bem')
+            ->assertStatus(200)
+            ->assertSee('#KABINET NAWASENA')
+            ->assertSee('Festival Demokrasi Kampus');
+
+        $this->get('/id/ormawa/hima-pgsd')
+            ->assertStatus(200)
+            ->assertSee('Coming Soon');
+
+        foreach (['kpum', 'basketball', 'rudal-fc'] as $slug) {
+            $this->get("/id/ormawa/{$slug}")
+                ->assertStatus(200)
+                ->assertDontSee('About This Organization')
+                ->assertDontSee('Ormawa Name Tagline')
+                ->assertDontSee('(Visi)')
+                ->assertDontSee('(Misi)');
+        }
+
+        foreach (array_keys(config('ormawa')) as $slug) {
+            $this->get("/en/ormawa/{$slug}")->assertStatus(200);
+        }
     }
 
     public function test_all_30_ormawa_detail_pages_render_with_coming_soon(): void
@@ -691,7 +803,13 @@ class FoundationTest extends TestCase
                 $this->get("/id/ormawa/{$slug}")
                     ->assertStatus(200)
                     ->assertSee($item['abbr'])
-                    ->assertSee('Coming Soon');
+                    ->assertSee('Coming Soon')
+                    ->assertSee('Susunan Bidang &amp; Departemen', false)
+                    ->assertSee('Sedang Disusun');
+                $this->get("/en/ormawa/{$slug}")
+                    ->assertStatus(200)
+                    ->assertSee('Boards &amp; Departments', false)
+                    ->assertSee('Being Compiled');
                 $count++;
             }
         }
@@ -852,5 +970,208 @@ class FoundationTest extends TestCase
         $this->assertNull(SafeUrl::sanitize('data:text/html,<script>alert(1)</script>'));
         $this->assertSame('https://nusaputra.ac.id/news', SafeUrl::sanitize('https://nusaputra.ac.id/news'));
         $this->assertSame('/id/news', SafeUrl::sanitize('/id/news'));
+    }
+
+    public function test_campus_life_pages_render_bilingual_without_template_placeholders(): void
+    {
+        Http::fake(['*' => Http::response(['data' => []], 200)]);
+
+        $pages = [
+            '' => ['id' => 'Rasakan Kehidupan Kampus di NPU', 'en' => 'Experience Campus Life at NPU'],
+            '/life-in-sukabumi' => ['id' => 'Bumi Serambi Madinah', 'en' => 'Sukabumi Accommodation'],
+            '/stories' => ['id' => 'Genusian Stories Terbaru', 'en' => 'Latest Genusian Stories'],
+        ];
+
+        foreach ($pages as $path => $expect) {
+            foreach (['id', 'en'] as $locale) {
+                $response = $this->get("/{$locale}/campus-life{$path}");
+                $response->assertStatus(200)
+                    ->assertSee($expect[$locale])
+                    ->assertSee('/campus-life/stories', false)
+                    ->assertDontSee('/campus-life/faq-contact', false)
+                    ->assertDontSee('Lorem ipsum');
+            }
+        }
+
+        $this->get('/id')->assertSee('Campus Life')->assertSee('/id/campus-life/life-in-sukabumi', false);
+    }
+
+    public function test_simplified_main_menu_keeps_every_menu_and_submenu_link(): void
+    {
+        Http::fake(['*' => Http::response(['data' => []], 200)]);
+
+        $response = $this->get('/id')->assertStatus(200)
+            ->assertSee('Profil')
+            ->assertSee('Unit Center')
+            ->assertSee('Informasi')
+            ->assertSee('Campus Life');
+
+        $paths = [
+            '/id/about', '/id/attributes', '/id/guidelines',
+            '/id/units/scau', '/id/units/csu', '/id/units/aru', '/id/units/icu', '/id/units/scu', '/id/units/eu',
+            '/id/announcements', '/id/events', '/id/news',
+            '/id/campus-life',
+            '/id/campus-life/life-in-sukabumi', '/id/campus-life/stories',
+        ];
+
+        foreach ($paths as $path) {
+            // each link appears in both the desktop dropdown and the mobile accordion
+            $this->assertGreaterThanOrEqual(2, substr_count($response->getContent(), '"'.url($path).'"'), $path);
+        }
+    }
+
+    public function test_genusian_stories_come_only_from_media_api_with_six_per_page(): void
+    {
+        $items = [];
+        for ($i = 1; $i <= 8; $i++) {
+            $items[] = [
+                'title' => "Cerita Genusian {$i}",
+                'url' => "https://media.nusaputra.ac.id/news/cerita-genusian-{$i}",
+                'excerpt' => 'Ringkasan cerita.',
+                'category' => 'Genusian Stories',
+                'image' => 'https://media.nusaputra.ac.id/storage/1/x.jpg',
+                'published_at_formatted' => '05 Des 2026',
+            ];
+        }
+
+        Http::fake([
+            '*/api/v1/news*' => Http::response(['data' => $items], 200),
+            '*' => Http::response(['data' => []], 200),
+        ]);
+
+        $first = $this->get('/id/campus-life/stories')->assertStatus(200)
+            ->assertSee('data-source="media-api"', false)
+            ->assertSee('Cerita Genusian 1')
+            ->assertSee('Cerita Genusian 6')
+            ->assertDontSee('Cerita Genusian 7')
+            ->assertSee('page=2', false)
+            ->assertSee('https://media.nusaputra.ac.id/news/cerita-genusian-1', false)
+            ->assertDontSee('Slimani Laila')
+            ->assertDontSee('Testimoni');
+        $this->assertSame(6, substr_count($first->getContent(), 'https://media.nusaputra.ac.id/news/cerita-genusian-'));
+
+        $this->get('/id/campus-life/stories?page=2')->assertStatus(200)
+            ->assertSee('Cerita Genusian 7')
+            ->assertSee('Cerita Genusian 8')
+            ->assertDontSee('Cerita Genusian 6<', false);
+
+        Http::assertSent(fn ($request) => str_contains($request->url(), '/api/v1/news')
+            && $request['category'] === 'genusian-stories');
+    }
+
+    public function test_genusian_stories_static_content_removed(): void
+    {
+        Http::fake(['*' => Http::response(['data' => []], 200)]);
+
+        $this->get('/en/campus-life/stories')->assertStatus(200)
+            ->assertSee('data-source="empty"', false)
+            ->assertSee('news?category=genusian-stories', false)
+            ->assertDontSee('the-meaning-of-divine-love', false);
+
+        $this->get('/id/campus-life/stories/the-meaning-of-divine-love-in-the-nusa-putra-trilogy')->assertStatus(404);
+        $this->assertNull(config('campus_life.articles'));
+    }
+
+    public function test_campus_life_content_matches_official_nusaputra_sources(): void
+    {
+        Http::fake(['*' => Http::response(['data' => []], 200)]);
+
+        $dummy = ['10,000', 'Top 20', '55+', 'STIT', 'Cigamea', 'Maranggi', 'Indomaret', 'kemdikbud.go.id',
+            'Building A', 'Gedung A', '07.00', 'Jane', 'Celline', 'Bastian', '100 klub', '100 student clubs', 'candi kuno', 'ancient temples', 'Cibeureum'];
+
+        foreach (['id', 'en'] as $locale) {
+            $html = '';
+            foreach (['', '/life-in-sukabumi'] as $path) {
+                $html .= $this->get("/{$locale}/campus-life{$path}")->assertStatus(200)->getContent();
+            }
+            foreach ($dummy as $text) {
+                $this->assertStringNotContainsString($text, $html, "{$locale}: {$text}");
+            }
+            foreach (['80+', '234+', 'admission.nusaputra.ac.id'] as $text) {
+                $this->assertStringContainsString($text, $html, "{$locale}: {$text}");
+            }
+        }
+    }
+
+    public function test_campus_life_main_menu_links_to_overview_and_removed_pages_404(): void
+    {
+        Http::fake(['*' => Http::response(['data' => []], 200)]);
+
+        foreach (['id', 'en'] as $locale) {
+            $html = $this->get("/{$locale}/campus-life")->assertStatus(200)->getContent();
+            $this->assertStringNotContainsString('Ikhtisar', $html);
+            $this->assertStringNotContainsString('Overview', $html);
+            $this->assertStringNotContainsString('study-at-npu', $html);
+            $this->assertStringNotContainsString('explore-npu', $html);
+            $this->get("/{$locale}/campus-life/study-at-npu")->assertNotFound();
+            $this->get("/{$locale}/campus-life/explore-npu")->assertNotFound();
+            $this->get("/{$locale}/campus-life/faq-contact")->assertNotFound();
+            $this->assertStringNotContainsString('faq-contact', $html);
+            $this->assertStringNotContainsString('FAQ &amp;', $html);
+        }
+
+        // main "Campus Life" menu itself is the link to the Campus Life page (desktop + mobile)
+        $home = $this->get('/id')->getContent();
+        $this->assertSame(2, preg_match_all('~<a href="'.preg_quote(url('/id/campus-life'), '~').'"[^>]*>\s*(<span>)?Campus Life~', $home));
+    }
+
+    public function test_campus_life_page_shows_media_news_six_per_page(): void
+    {
+        $items = [];
+        for ($i = 1; $i <= 8; $i++) {
+            $items[] = [
+                'title' => "Kabar Kampus {$i}",
+                'url' => "https://media.nusaputra.ac.id/news/kabar-kampus-{$i}",
+                'excerpt' => 'Ringkasan kabar.',
+                'category' => 'Campus Life',
+                'image' => 'https://media.nusaputra.ac.id/storage/1/x.jpg',
+                'published_at_formatted' => '05 Des 2026',
+            ];
+        }
+        Http::fake(['*category=campus-life*' => Http::response(['data' => $items], 200), '*' => Http::response(['data' => []], 200)]);
+
+        $page1 = $this->get('/id/campus-life')->assertStatus(200)
+            ->assertSee('Berita Campus Life')
+            ->assertSee('data-source="media-api"', false)
+            ->assertSee('Kabar Kampus 1')->assertSee('Kabar Kampus 6')
+            ->assertDontSee('Kabar Kampus 7')
+            ->assertSee('page=2#campus-news', false)
+            ->getContent();
+        $this->assertStringNotContainsString('rounded-3xl', $page1);
+
+        $this->get('/id/campus-life?page=2')->assertStatus(200)
+            ->assertSee('Kabar Kampus 7')->assertSee('Kabar Kampus 8')
+            ->assertDontSee('Kabar Kampus 1<', false);
+
+        $this->get('/en/campus-life')->assertStatus(200)->assertSee('Campus Life News');
+    }
+
+    public function test_campus_life_pages_use_editorial_style_without_cards(): void
+    {
+        Http::fake(['*' => Http::response(['data' => []], 200)]);
+
+        foreach (['id', 'en'] as $locale) {
+            foreach (['', '/life-in-sukabumi', '/stories'] as $path) {
+                $html = $this->get("/{$locale}/campus-life{$path}")->assertStatus(200)->getContent();
+                $main = substr($html, strpos($html, '<main') ?: 0);
+                $main = substr($main, 0, strpos($main, '</main>') ?: strlen($main));
+                foreach (['rounded-3xl', 'rounded-2xl', 'shadow-md', 'shadow-lg', 'shadow-xl', 'border-dashed', '•'] as $bad) {
+                    $this->assertStringNotContainsString($bad, $main, "{$locale}/campus-life{$path} still contains {$bad}");
+                }
+            }
+        }
+    }
+
+    public function test_recognition_dock_is_collapsed_by_default_on_mobile(): void
+    {
+        Http::fake(['*' => Http::response(['data' => []], 200)]);
+
+        $this->get('/id/campus-life')->assertStatus(200)
+            ->assertSee('data-recognition-dock', false)
+            ->assertSee('max-md:translate-x-full', false)
+            ->assertSee("window.matchMedia('(min-width: 768px)')", false)
+            ->assertDontSee('rounded-l-premium', false)
+            ->assertDontSee('md:w-16 h-auto', false)
+            ->assertSee('w-12 h-9 sm:w-[60px] sm:h-10 md:w-[72px] md:h-12 object-contain', false);
     }
 }
