@@ -200,6 +200,9 @@
                             <a href="{{ route('events') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
                                 {{ __('student.nav.info_menu.schedule') }}
                             </a>
+                            <a href="{{ route('achievements') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
+                                {{ __('student.nav.info_menu.achievements') }}
+                            </a>
                             <a href="{{ route('news') }}" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-maroon/5 hover:text-brand-maroon rounded-xl transition-colors">
                                 {{ __('student.nav.info_menu.news') }}
                             </a>
@@ -290,9 +293,10 @@
             <!-- Information Submenu on Mobile -->
             <div class="space-y-1.5 pt-2 border-t border-white/10">
                 <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold px-2">{{ __('student.nav.information') }}</span>
-                <div class="grid grid-cols-3 gap-1.5">
+                <div class="grid grid-cols-2 gap-1.5">
                     <a href="{{ route('announcements') }}" @click="mobileDrawerOpen = false" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-center text-white/90">{{ __('student.nav.info_menu.announcements') }}</a>
                     <a href="{{ route('events') }}" @click="mobileDrawerOpen = false" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-center text-white/90">{{ __('student.nav.info_menu.schedule') }}</a>
+                    <a href="{{ route('achievements') }}" @click="mobileDrawerOpen = false" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-center text-white/90">{{ __('student.nav.info_menu.achievements') }}</a>
                     <a href="{{ route('news') }}" @click="mobileDrawerOpen = false" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-center text-white/90">{{ __('student.nav.info_menu.news') }}</a>
                 </div>
             </div>

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\AchievementsController;
 use App\Http\Controllers\AnnouncementsController;
 use App\Http\Controllers\AruController;
 use App\Http\Controllers\AttributesController;
@@ -44,6 +45,7 @@ Route::prefix('{locale}')
         Route::get('/units/eu', EuController::class)->name('units.eu');
         Route::get('/announcements', AnnouncementsController::class)->name('announcements');
         Route::get('/events', EventsController::class)->name('events');
+        Route::get('/achievements', AchievementsController::class)->name('achievements');
         Route::get('/news', NewsController::class)->name('news');
     });
 

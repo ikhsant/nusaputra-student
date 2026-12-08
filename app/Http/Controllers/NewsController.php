@@ -14,14 +14,11 @@ class NewsController extends Controller
 
         $latestNews = $filters['hasActiveFilter']
             ? []
-            : $mediaApiService->getLatestNews(
-                limit: 4,
-                excludeCategory: 'announcements,pengumuman',
-            );
+            : $mediaApiService->getAllPostsExcludingScau(limit: 4);
 
         $scauItems = $filters['departmentFilter'] !== ''
             ? $mediaApiService->getOrmawaNews($filters['departmentFilter'], limit: 24)
-            : $mediaApiService->getScauNews(limit: 24);
+            : $mediaApiService->getScauGeneralNews(limit: 24);
 
         if ($filters['search'] !== '') {
             $scauItems = $mediaApiService->filterBySearch($scauItems, $filters['search']);

@@ -10,13 +10,18 @@ class HomeController extends Controller
 {
     public function __invoke(MediaApiService $mediaApiService, EventApiService $eventApiService): View
     {
+        $upcomingEvents = $eventApiService->getScauEvents(timeline: 'upcoming', limit: 4);
+
+        if ($upcomingEvents === []) {
+            $upcomingEvents = $eventApiService->getScauEvents(limit: 4);
+        }
+
         return view('pages.home.index', [
-            'latestNews' => $mediaApiService->getLatestNews(
-                limit: 3,
-                excludeCategory: 'announcements,pengumuman',
-            ),
             'scauAnnouncements' => array_slice($mediaApiService->getScauAnnouncements(limit: 6), 0, 3),
-            'upcomingEvents' => $eventApiService->getScauEvents(timeline: 'upcoming', limit: 4),
+            'upcomingEvents' => $upcomingEvents,
+            'scauAchievements' => array_slice($mediaApiService->getScauAchievements(limit: 6), 0, 3),
+            'scauNews' => $mediaApiService->getScauGeneralNews(limit: 3),
+            'allPosts' => $mediaApiService->getAllPostsExcludingScau(limit: 4),
         ]);
     }
 }

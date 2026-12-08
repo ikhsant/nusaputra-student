@@ -1,4 +1,4 @@
-<!-- SCAU Events Editorial Feed (Borderless Broadsheet Layout) -->
+<!-- Student Events Editorial Feed (Borderless Broadsheet Layout) -->
 <section class="bg-white py-16 sm:py-24">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 xl:px-[100px] 2xl:px-[160px] space-y-12">
 
@@ -58,7 +58,7 @@
             </a>
         </div>
 
-        <!-- SCAU Events Grid -->
+        <!-- Student Events Grid -->
         <div class="space-y-8">
             <div class="space-y-1.5">
                 <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-maroon">
@@ -86,7 +86,7 @@
 
                                 <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                                     <span class="font-bold uppercase tracking-wider text-brand-maroon">
-                                        {{ $event['category'] ?? 'SCAU' }}
+                                        {{ $event['category'] ?? __('student.events_page.hero_eyebrow') }}
                                     </span>
                                     @if(isset($event['is_upcoming']))
                                         <span class="font-semibold {{ $event['is_upcoming'] ? 'text-brand-maroon' : 'text-muted-text' }}">
@@ -129,7 +129,7 @@
                             </div>
 
                             <div class="flex items-center justify-between text-xs text-muted-text pt-1">
-                                <span class="truncate max-w-[55%]">{{ $event['department_code'] ?? 'SCAU' }}</span>
+                                <span class="truncate max-w-[55%]">{{ $event['department_code'] ?? 'SAAC' }}</span>
                                 <a href="{{ $eventLink }}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-maroon hover:underline shrink-0">
                                     {{ __('student.events_page.view_detail') }} &rarr;
                                 </a>

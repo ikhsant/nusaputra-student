@@ -1,4 +1,4 @@
-<!-- News Editorial Feed (Latest News + SCAU Category News) -->
+<!-- News Editorial Feed (Latest News + Student Affairs Archive) -->
 <section class="bg-white py-16 sm:py-24">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 xl:px-[100px] 2xl:px-[160px] space-y-16">
 
@@ -129,7 +129,7 @@
         </div>
         @endunless
 
-        <!-- 2. SCAU Category News Section (Borderless Editorial Grid + Compact Pagination) -->
+        <!-- 2. Student Affairs News Archive (Borderless Editorial Grid + Compact Pagination) -->
         <div class="space-y-8">
             <div class="space-y-1.5">
                 <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-maroon">
@@ -177,7 +177,7 @@
                             </div>
 
                             <div class="flex items-center justify-between text-xs text-muted-text pt-1">
-                                <span class="truncate max-w-[55%]">{{ $article['byline'] ?? 'SCAU' }}</span>
+                                <span class="truncate max-w-[55%]">{{ $article['byline'] ?? 'Nusa Putra Media' }}</span>
                                 <a href="{{ $article['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-maroon hover:underline shrink-0">
                                     {{ __('student.news_page.read_more') }} &rarr;
                                 </a>

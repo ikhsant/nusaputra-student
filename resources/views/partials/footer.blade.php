@@ -16,7 +16,7 @@
         <!-- 4-Column Balanced Grid Layout for Desktop -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 mb-12">
 
-            <!-- Col 1: Brand, SAAC Identity, Trilogy & Socials (Spans 4 cols) -->
+            <!-- Col 1: Brand, SAAC Identity & Socials (Spans 4 cols) -->
             <div class="lg:col-span-4 flex flex-col">
                 <a href="{{ route('home') }}" title="{{ __('student.brand.subtitle') }}" class="inline-block focus:outline-none mb-3">
                     <img src="{{ asset('assets/logo/logo_putih_with_text.png') }}" alt="Nusa Putra University" class="h-12 w-auto">
@@ -26,19 +26,9 @@
                     {{ __('student.footer.badge') }}
                 </span>
 
-                <p class="text-white/80 leading-relaxed font-sans text-xs sm:text-sm pr-4 mb-5">
+                <p class="text-white/80 leading-relaxed font-sans text-xs sm:text-sm pr-4 mb-6">
                     {{ __('student.footer.description') }}
                 </p>
-
-                <!-- University Trilogy Badges -->
-                <div class="mb-6">
-                    <span class="block text-brand-gold text-xs font-bold uppercase tracking-widest mb-2">{{ __('student.footer.trilogy') }}</span>
-                    <ul class="flex flex-wrap gap-1.5">
-                        <li class="bg-white/10 px-2.5 py-1 rounded-md text-xs font-bold font-sans">Amor Deus</li>
-                        <li class="bg-white/10 px-2.5 py-1 rounded-md text-xs font-bold font-sans">Amor Parentium</li>
-                        <li class="bg-white/10 px-2.5 py-1 rounded-md text-xs font-bold font-sans">Amor Concervis</li>
-                    </ul>
-                </div>
 
                 <!-- Social Icons -->
                 <div class="flex items-center space-x-2.5 mt-auto flex-wrap">

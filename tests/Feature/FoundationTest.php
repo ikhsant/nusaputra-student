@@ -75,9 +75,15 @@ class FoundationTest extends TestCase
 
         Http::fake(function ($request) use ($scauArticles) {
             $dept = $request['department'] ?? null;
+            $category = strtolower((string) ($request['category'] ?? ''));
+
+            if (in_array($category, ['prestasi', 'achievements', 'achievement', 'announcements', 'pengumuman'], true)) {
+                return Http::response(['data' => []], 200);
+            }
+
             if (in_array($dept, ['student-cerativity-and-activity-unit', 'student-creativity-and-activity-unit', 'scau'], true)
                 || ($request['author'] ?? null) === 'SCAU'
-                || in_array($request['category'] ?? null, ['scau', 'student-creativity-and-activity-unit'], true)) {
+                || in_array($category, ['scau', 'student-creativity-and-activity-unit'], true)) {
                 return Http::response(['data' => $scauArticles], 200);
             }
 
@@ -103,7 +109,7 @@ class FoundationTest extends TestCase
             ->assertSee('Berita Terbaru Prestasi Mahasiswa Nusa Putra')
             ->assertSee('Semua ORMAWA')
             ->assertSee('Cari ORMAWA / HIMA / UKM...')
-            ->assertSee('Student Creativity and Activity Unit (SCAU)')
+            ->assertSee('Arsip Berita Kemahasiswaan')
             ->assertSee('Kegiatan Kreativitas SCAU #1')
             ->assertSee('Kegiatan Kreativitas SCAU #8')
             ->assertSee('Menampilkan')
@@ -116,7 +122,7 @@ class FoundationTest extends TestCase
             ->assertSee('Kemahasiswaan, Alumni &amp; Kerja Sama - Little Step for Wide Vision</title>', false)
             ->assertSee('Himpunan Mahasiswa')
             ->assertSee('Berita HME — Himpunan Mahasiswa Elektro')
-            ->assertDontSee('Berita Student Creativity and Activity Unit (SCAU)')
+            ->assertDontSee('Arsip Berita Kemahasiswaan')
             ->assertDontSee('Berita Terbaru');
 
         $this->get('/id/news?q=kegiatan')
@@ -133,7 +139,76 @@ class FoundationTest extends TestCase
             ->assertSee('Latest News')
             ->assertSee('All ORMAWA')
             ->assertSee('Search ORMAWA / HIMA / UKM...')
-            ->assertSee('Student Creativity and Activity Unit (SCAU) News');
+            ->assertSee('Student Affairs News Archive');
+    }
+
+    public function test_achievements_page_renders_prestasi_articles_with_ormawa_filter_and_pagination(): void
+    {
+        config(['portals.media' => 'https://media.nusaputra.ac.id']);
+
+        $prestasiArticles = collect(range(1, 9))->map(fn (int $index) => [
+            'id' => 400 + $index,
+            'title' => "Juara Nasional Mahasiswa #{$index}",
+            'url' => "https://media.nusaputra.ac.id/news/juara-nasional-{$index}",
+            'excerpt' => 'Capaian gemilang mahasiswa Universitas Nusa Putra di tingkat nasional.',
+            'category' => 'Flash News',
+            'published_at_formatted' => '05 Dec 2026',
+            'byline' => 'Student Cerativity and Activity Unit',
+        ])->all();
+
+        Http::fake(function ($request) use ($prestasiArticles) {
+            $dept = strtolower((string) ($request['department'] ?? ''));
+            $category = strtolower((string) ($request['category'] ?? ''));
+
+            if (in_array($category, ['prestasi', 'achievements', 'achievement'], true)
+                && in_array($dept, ['student-cerativity-and-activity-unit', 'student-creativity-and-activity-unit', 'scau'], true)) {
+                return Http::response(['data' => $prestasiArticles], 200);
+            }
+
+            if ($dept === 'hme' && in_array($category, ['prestasi', 'achievements', 'achievement'], true)) {
+                return Http::response([
+                    'data' => [
+                        [
+                            'id' => 499,
+                            'title' => 'Juara 1 Robotika Nasional HME',
+                            'url' => 'https://media.nusaputra.ac.id/news/juara-robotika-hme',
+                            'category' => 'Prestasi',
+                            'published_at_formatted' => '06 Dec 2026',
+                            'byline' => 'HME',
+                        ],
+                    ],
+                ], 200);
+            }
+
+            return Http::response(['data' => []], 200);
+        });
+
+        $this->get('/id/achievements')
+            ->assertStatus(200)
+            ->assertSee('Prestasi Mahasiswa')
+            ->assertSee('Arsip Prestasi Mahasiswa')
+            ->assertSee('Semua ORMAWA')
+            ->assertSee('Juara Nasional Mahasiswa #1')
+            ->assertSee('Juara Nasional Mahasiswa #8')
+            ->assertDontSee('Juara Nasional Mahasiswa #9')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->get('/id/achievements?ormawa=hme')
+            ->assertStatus(200)
+            ->assertSee('Prestasi HME — Himpunan Mahasiswa Elektro')
+            ->assertSee('Juara 1 Robotika Nasional HME')
+            ->assertDontSee('Arsip Prestasi Mahasiswa');
+
+        $this->get('/id/achievements?page=2')
+            ->assertStatus(200)
+            ->assertSee('Juara Nasional Mahasiswa #9')
+            ->assertDontSee('Juara Nasional Mahasiswa #1');
+
+        $this->get('/en/achievements')
+            ->assertStatus(200)
+            ->assertSee('Student Achievements')
+            ->assertSee('Student Achievements Archive')
+            ->assertSee('All ORMAWA');
     }
 
     public function test_announcements_page_filters_pengumuman_and_scau_with_pagination(): void
@@ -174,7 +249,7 @@ class FoundationTest extends TestCase
 
         $this->get('/id/announcements')
             ->assertStatus(200)
-            ->assertSee('Pengumuman Resmi SCAU')
+            ->assertSee('Daftar Pengumuman Resmi')
             ->assertSee('Semua ORMAWA')
             ->assertSee('Pengumuman Resmi SCAU #1')
             ->assertSee('Pengumuman Resmi SCAU #8')
@@ -187,7 +262,7 @@ class FoundationTest extends TestCase
             ->assertDontSee('student.brand.')
             ->assertSee('Kemahasiswaan, Alumni &amp; Kerja Sama - Little Step for Wide Vision</title>', false)
             ->assertSee('Pengumuman HME — Himpunan Mahasiswa Elektro')
-            ->assertDontSee('Pengumuman Resmi SCAU');
+            ->assertDontSee('Daftar Pengumuman Resmi');
 
         $this->get('/id/announcements?page=2')
             ->assertStatus(200)
@@ -197,7 +272,8 @@ class FoundationTest extends TestCase
         $this->get('/en/announcements')
             ->assertStatus(200)
             ->assertSee('All ORMAWA')
-            ->assertSee('Official SCAU Announcements');
+            ->assertSee('Official Student Announcements')
+            ->assertDontSee('SCAU Announcements');
     }
 
     public function test_events_page_filters_scau_category_with_pagination(): void
@@ -235,7 +311,7 @@ class FoundationTest extends TestCase
 
         $this->get('/id/events')
             ->assertStatus(200)
-            ->assertSee('Kalender Kegiatan SCAU')
+            ->assertSee('Jadwal Kegiatan Mahasiswa')
             ->assertSee('Semua ORMAWA')
             ->assertSee('Agenda Kegiatan SCAU #1')
             ->assertSee('Agenda Kegiatan SCAU #8')
@@ -248,7 +324,7 @@ class FoundationTest extends TestCase
             ->assertDontSee('student.brand.')
             ->assertSee('Kemahasiswaan, Alumni &amp; Kerja Sama - Little Step for Wide Vision</title>', false)
             ->assertSee('Kalender Kegiatan HME — Himpunan Mahasiswa Elektro')
-            ->assertDontSee('Kalender Kegiatan SCAU');
+            ->assertDontSee('Jadwal Kegiatan Mahasiswa');
 
         $this->get('/id/events?page=2')
             ->assertStatus(200)
@@ -258,7 +334,9 @@ class FoundationTest extends TestCase
         $this->get('/en/events')
             ->assertStatus(200)
             ->assertSee('All ORMAWA')
-            ->assertSee('SCAU Events Calendar');
+            ->assertSee('Student Events Calendar')
+            ->assertDontSee('SCAU Events Calendar')
+            ->assertDontSee('SCAU Activities');
     }
 
     public function test_scau_unit_page_renders_editorial_sections_and_live_feeds(): void
@@ -619,6 +697,135 @@ class FoundationTest extends TestCase
         }
 
         $this->assertSame(30, $count);
+    }
+
+    public function test_home_splits_scau_sections_and_excludes_scau_from_all_posts(): void
+    {
+        config([
+            'portals.media' => 'https://media.nusaputra.ac.id',
+            'portals.event' => 'https://event.nusaputra.ac.id',
+        ]);
+
+        Http::fake(function ($request) {
+            $url = $request->url();
+            $department = strtolower((string) ($request['department'] ?? ''));
+            $category = strtolower((string) ($request['category'] ?? ''));
+
+            if (str_contains($url, '/api/v1/events')) {
+                return Http::response([
+                    'data' => [
+                        [
+                            'id' => 910,
+                            'title' => 'Lomba Debat Mahasiswa SCAU',
+                            'url' => 'https://event.nusaputra.ac.id/events/debat-scau',
+                            'category' => 'SCAU',
+                            'event_date' => '2026-12-20',
+                            'location' => 'Auditorium UNsP',
+                        ],
+                    ],
+                ], 200);
+            }
+
+            if (in_array($department, ['student-cerativity-and-activity-unit', 'student-creativity-and-activity-unit', 'scau'], true)) {
+                if (in_array($category, ['announcements', 'pengumuman'], true)) {
+                    return Http::response([
+                        'data' => [
+                            [
+                                'id' => 901,
+                                'title' => 'Pengumuman Resmi Beasiswa SCAU',
+                                'url' => 'https://media.nusaputra.ac.id/news/pengumuman-scau',
+                                'category' => 'Pengumuman',
+                                'byline' => 'Student Cerativity and Activity Unit',
+                            ],
+                        ],
+                    ], 200);
+                }
+
+                if (in_array($category, ['prestasi', 'achievements', 'achievement'], true)) {
+                    return Http::response([
+                        'data' => [
+                            [
+                                'id' => 902,
+                                'title' => 'Prestasi Emas Mahasiswa PORPROV',
+                                'url' => 'https://media.nusaputra.ac.id/news/prestasi-porprov',
+                                'category' => 'Flash News',
+                                'byline' => 'Student Cerativity and Activity Unit',
+                            ],
+                        ],
+                    ], 200);
+                }
+
+                return Http::response([
+                    'data' => [
+                        [
+                            'id' => 902,
+                            'title' => 'Prestasi Emas Mahasiswa PORPROV',
+                            'url' => 'https://media.nusaputra.ac.id/news/prestasi-porprov',
+                            'category' => 'Flash News',
+                            'byline' => 'Student Cerativity and Activity Unit',
+                        ],
+                        [
+                            'id' => 905,
+                            'title' => 'Kolaborasi Akademik Mahasiswa Internasional',
+                            'url' => 'https://media.nusaputra.ac.id/news/kolaborasi-akademik',
+                            'category' => 'Flash News',
+                            'byline' => 'Student Cerativity and Activity Unit',
+                        ],
+                    ],
+                ], 200);
+            }
+
+            return Http::response([
+                'data' => [
+                    [
+                        'id' => 902,
+                        'title' => 'Prestasi Emas Mahasiswa PORPROV',
+                        'url' => 'https://media.nusaputra.ac.id/news/prestasi-porprov',
+                        'category' => 'Flash News',
+                        'byline' => 'Student Cerativity and Activity Unit',
+                    ],
+                    [
+                        'id' => 903,
+                        'title' => 'Artikel Khusus SCAU Tanpa ID Cocok',
+                        'url' => 'https://media.nusaputra.ac.id/news/artikel-scau-byline',
+                        'category' => 'Flash News',
+                        'byline' => 'Student Creativity and Activity Unit',
+                    ],
+                    [
+                        'id' => 904,
+                        'title' => 'Etika AI untuk Mahasiswa Sistem Informasi',
+                        'url' => 'https://media.nusaputra.ac.id/news/etika-ai-si',
+                        'category' => 'Articles',
+                        'byline' => 'Information Systems',
+                    ],
+                ],
+            ], 200);
+        });
+
+        $response = $this->get('/id');
+        $response->assertStatus(200)
+            ->assertSee('Pengumuman Resmi Kemahasiswaan')
+            ->assertSee('Pengumuman Resmi Beasiswa SCAU')
+            ->assertSee('Jadwal Kegiatan Terdekat')
+            ->assertSee('Lomba Debat Mahasiswa SCAU')
+            ->assertSee('Kabar Prestasi Genusian')
+            ->assertSee('Prestasi Emas Mahasiswa PORPROV')
+            ->assertSee('Berita Kemahasiswaan')
+            ->assertSee('Kolaborasi Akademik Mahasiswa Internasional')
+            ->assertSee('All Posts')
+            ->assertSee('Warta Universitas Lainnya')
+            ->assertSee('Etika AI untuk Mahasiswa Sistem Informasi')
+            ->assertDontSee('Artikel Khusus SCAU Tanpa ID Cocok')
+            ->assertDontSee('Pengumuman SCAU')
+            ->assertDontSee('Berita &amp; Prestasi SCAU', false);
+
+        $this->get('/en')
+            ->assertStatus(200)
+            ->assertSee('Official Student Announcements')
+            ->assertSee('Upcoming Student Events')
+            ->assertSee('Genusian Achievements')
+            ->assertSee('Student Affairs News')
+            ->assertSee('Other University Publications');
     }
 
     public function test_robots_txt_disallows_editorial_and_auth_routes(): void

@@ -1,4 +1,4 @@
-<!-- 3. About SAAC & Nusa Putra Trilogy (Visual Editorial Layout) -->
+<!-- 3. About SAAC (Visual Editorial Layout) -->
 <section id="about" class="py-16 sm:py-24 bg-slate-bg border-b border-border-hairline scroll-mt-24">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 xl:px-[100px] 2xl:px-[160px]">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -17,7 +17,7 @@
                 <div class="hidden sm:block absolute -bottom-4 -right-4 w-28 h-28 rounded-2xl bg-brand-maroon/10 -z-10"></div>
             </div>
 
-            <!-- Right Column: Institutional Profile & Trilogy Emblems -->
+            <!-- Right Column: Institutional Profile -->
             <div class="lg:col-span-7 space-y-6">
                 <div class="space-y-3">
                     <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-maroon">
@@ -37,31 +37,6 @@
                             <span>{{ __('student.home_cta.about_more') }}</span>
                             <span aria-hidden="true">&rarr;</span>
                         </a>
-                    </div>
-                </div>
-
-                @php
-                    $trilogyLogos = [
-                        'deus' => 'assets/logo/deus.png',
-                        'parentium' => 'assets/logo/parentum.png',
-                        'concervis' => 'assets/logo/conservis.png',
-                    ];
-                @endphp
-
-                <div class="pt-4 border-t border-border-hairline">
-                    <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-brand-maroon mb-4">
-                        {{ __('student.about.trilogy_title') }}
-                    </h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                        @foreach(__('student.about.trilogy') as $key => $pillar)
-                            <div class="flex items-start gap-3">
-                                <img src="{{ asset($trilogyLogos[$key]) }}" alt="{{ $pillar['title'] }}" class="w-10 h-10 object-contain shrink-0 mt-0.5">
-                                <div class="space-y-1">
-                                    <h4 class="text-sm font-serif font-bold text-dark-text">{{ $pillar['title'] }}</h4>
-                                    <p class="text-xs text-muted-text leading-relaxed">{{ $pillar['desc'] }}</p>
-                                </div>
-                            </div>
-                        @endforeach
                     </div>
                 </div>
             </div>

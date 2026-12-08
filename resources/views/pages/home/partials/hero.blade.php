@@ -10,9 +10,11 @@
 
     <div class="relative z-10 w-full max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 xl:px-[100px] 2xl:px-[160px] pt-36 sm:pt-40 lg:pt-44 pb-20 sm:pb-24">
         <div class="max-w-4xl space-y-6">
-            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-950/60 backdrop-blur-md border border-brand-gold/40 text-brand-gold text-[11px] font-bold tracking-[0.2em] uppercase shadow-md">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
-                <span>{{ __('student.hero.eyebrow') }}</span>
+            <div class="flex items-center gap-3.5">
+                <span class="w-10 h-[2px] bg-brand-gold shrink-0" aria-hidden="true"></span>
+                <span class="text-xs sm:text-[13px] font-bold tracking-[0.22em] uppercase text-brand-gold drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]">
+                    {{ __('student.hero.eyebrow') }}
+                </span>
             </div>
 
             <h1 class="text-3xl sm:text-5xl lg:text-6xl font-serif font-black leading-[1.1] tracking-tight text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.75)]">

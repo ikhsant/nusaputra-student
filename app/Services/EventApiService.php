@@ -68,27 +68,37 @@ class EventApiService
     }
 
     /**
-     * Fetch events strictly filtered to the SCAU category.
+     * Fetch events strictly filtered to the SCAU category or department.
      *
      * @return array<int, array<string, mixed>>
      */
     public function getScauEvents(?string $timeline = null, int $limit = 36): array
     {
-        $events = $this->getEvents(
-            limit: $limit,
-            category: 'scau',
-            timeline: $timeline,
-        );
-
-        if ($events === []) {
+        foreach (['scau', 'student-creativity-and-activity-unit'] as $category) {
             $events = $this->getEvents(
                 limit: $limit,
-                category: 'student-creativity-and-activity-unit',
+                category: $category,
                 timeline: $timeline,
             );
+
+            if ($events !== []) {
+                return $events;
+            }
         }
 
-        return $events;
+        foreach (['student-cerativity-and-activity-unit', 'student-creativity-and-activity-unit', 'scau'] as $department) {
+            $events = $this->getEvents(
+                limit: $limit,
+                timeline: $timeline,
+                department: $department,
+            );
+
+            if ($events !== []) {
+                return $events;
+            }
+        }
+
+        return [];
     }
 
     /**

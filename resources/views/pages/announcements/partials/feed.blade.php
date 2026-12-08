@@ -38,7 +38,7 @@
             </a>
         </div>
 
-        <!-- SCAU Announcements Grid -->
+        <!-- Student Announcements Grid -->
         <div class="space-y-8">
             <div class="space-y-1.5">
                 <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-maroon">
@@ -86,7 +86,7 @@
                             </div>
 
                             <div class="flex items-center justify-between text-xs text-muted-text pt-1">
-                                <span class="truncate max-w-[55%]">{{ $article['byline'] ?? 'SCAU' }}</span>
+                                <span class="truncate max-w-[55%]">{{ $article['byline'] ?? 'Nusa Putra Media' }}</span>
                                 <a href="{{ $article['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-maroon hover:underline shrink-0">
                                     {{ __('student.news_page.read_more') }} &rarr;
                                 </a>

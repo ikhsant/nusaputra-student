@@ -169,6 +169,89 @@ class MediaApiService
     }
 
     /**
+     * Fetch achievement (Prestasi) articles belonging to the SCAU department.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getScauAchievements(int $limit = 6): array
+    {
+        foreach (self::SCAU_DEPARTMENTS as $department) {
+            foreach (['prestasi', 'achievements', 'achievement'] as $category) {
+                $items = $this->getLatestNews(
+                    limit: $limit,
+                    category: $category,
+                    department: $department,
+                    strict: true,
+                );
+
+                if ($items !== []) {
+                    return $items;
+                }
+            }
+        }
+
+        return [];
+    }
+
+    /**
+     * Fetch achievement (Prestasi) articles filtered strictly to a specific ORMAWA department slug.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getOrmawaAchievements(string $department, int $limit = 24): array
+    {
+        foreach (['prestasi', 'achievements', 'achievement'] as $category) {
+            $items = $this->getLatestNews(
+                limit: $limit,
+                category: $category,
+                department: $department,
+                strict: true,
+            );
+
+            if ($items !== []) {
+                return $items;
+            }
+        }
+
+        return [];
+    }
+
+    /**
+     * Fetch general SCAU news excluding both announcements and Prestasi/achievement articles.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getScauGeneralNews(int $limit = 6): array
+    {
+        $allScau = $this->getScauNews(limit: max($limit * 4, 24));
+
+        if ($allScau === []) {
+            return [];
+        }
+
+        $excludedKeys = [];
+        foreach (array_merge($this->getScauAchievements(limit: 24), $this->getScauAnnouncements(limit: 24)) as $excluded) {
+            $key = $excluded['id'] ?? $excluded['url'] ?? null;
+            if ($key !== null) {
+                $excludedKeys[(string) $key] = true;
+            }
+        }
+
+        $filtered = array_values(array_filter($allScau, static function (array $item) use ($excludedKeys): bool {
+            $key = $item['id'] ?? $item['url'] ?? null;
+            if ($key !== null && isset($excludedKeys[(string) $key])) {
+                return false;
+            }
+
+            $category = mb_strtolower((string) ($item['category'] ?? ''));
+
+            return ! in_array($category, ['prestasi', 'achievement', 'achievements', 'announcement', 'announcements', 'pengumuman'], true);
+        }));
+
+        return array_slice($filtered, 0, $limit);
+    }
+
+    /**
      * Fetch SCAU news articles filtered strictly to a specific ORMAWA department slug.
      *
      * @return array<int, array<string, mixed>>
@@ -279,5 +362,54 @@ class MediaApiService
 
             return $key !== null && isset($scauKeys[(string) $key]);
         }));
+    }
+
+    /**
+     * Fetch latest university posts from Nusa Putra Media excluding the SCAU department.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getAllPostsExcludingScau(int $limit = 4): array
+    {
+        $allPosts = $this->getLatestNews(
+            limit: max($limit * 4, 24),
+            excludeCategory: 'announcements,pengumuman',
+        );
+
+        if ($allPosts === []) {
+            return [];
+        }
+
+        $scauKeys = [];
+        foreach ($this->getScauNews(limit: 24) as $scauItem) {
+            $key = $scauItem['id'] ?? $scauItem['url'] ?? null;
+            if ($key !== null) {
+                $scauKeys[(string) $key] = true;
+            }
+        }
+
+        $filtered = array_values(array_filter($allPosts, static function (array $item) use ($scauKeys): bool {
+            $key = $item['id'] ?? $item['url'] ?? null;
+            if ($key !== null && isset($scauKeys[(string) $key])) {
+                return false;
+            }
+
+            $meta = mb_strtolower(implode(' ', [
+                (string) ($item['byline'] ?? ''),
+                (string) ($item['author_name'] ?? ''),
+                (string) ($item['department'] ?? ''),
+                (string) ($item['category'] ?? ''),
+            ]));
+
+            foreach (['scau', 'student creativity and activity unit', 'student cerativity and activity unit'] as $needle) {
+                if (str_contains($meta, $needle)) {
+                    return false;
+                }
+            }
+
+            return true;
+        }));
+
+        return array_slice($filtered, 0, $limit);
     }
 }
